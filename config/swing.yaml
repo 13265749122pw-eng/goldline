@@ -1,0 +1,121 @@
+# 摆动突破策略 (思路来自 Swing_Breakout_30min.mq5)
+#   go run . swing                       模拟: 用实时行情跑策略，不下单
+#   go run . swing -live                 真实下单 (需要 API key)
+#   go run . swing -config 其他文件.yaml
+
+# 交易的品种 (币安 U 本位永续合约)，共用一条 WebSocket 连接
+# 监控全部 USDT 永续合约 (状态为 TRADING 的，含黄金、美股等 TradFi 永续；demo 环境约 558 个)。
+# 为 true 时下面的 symbols 列表不生效；exclude_symbols 里的品种不交易 (两种模式都生效)。
+all_symbols: false
+exclude_symbols: []
+#  - XAUUSDT
+
+# K 线收盘时的日志: all = 每个品种一行；summary = 一行汇总 + 有持仓的品种 (品种多时用这个)
+bar_log: summary
+
+# all_symbols 为 false 时交易这些品种: 币安主网 24h 成交额前 200 (2026-12-06 选取的原始列表)，
+# 均已确认在 demo 环境可交易、1000 USDT 满足下单量；已去掉稳定币和 3 倍杠杆 ETF (SOXL/SOXS)。按成交额从高到低排列，
+# 条件单名额不够时排在前面的品种优先挂单 (见 max_algo_orders)。
+symbols: [
+  BTCUSDT, ETHUSDT, ZECUSDT, SOLUSDT, STRKUSDT, XRPUSDT, HYPEUSDT, CKBUSDT,
+  BNBUSDT, DOGEUSDT, NVDAUSDT, NEARUSDT, 1000PEPEUSDT, ALGOUSDT, MSTRUSDT, XAUUSDT,
+  SKHYNIXUSDT, SUIUSDT, ADAUSDT, ENAUSDT, KORUUSDT, LINKUSDT, MUUSDT, UNIUSDT,
+  QQQUSDT, BCHUSDT, CRCLUSDT, TAOUSDT, WLDUSDT, FIGHTUSDT, MEMEUSDT, TRUMPUSDT,
+  HBARUSDT, LTCUSDT, INJUSDT, AAVEUSDT, XLMUSDT, ARBUSDT, POWERUSDT, XAGUSDT,
+  XMRUSDT, AVAXUSDT, WLFIUSDT, AVAAIUSDT, XPLUSDT, FILUSDT, TRXUSDT, SPCXUSDT,
+  SPYUSDT, ZKUSDT, 1000XECUSDT, APTUSDT, GOOGLUSDT, VVVUSDT, BULLAUSDT, ONDOUSDT,
+  DOTUSDT, RIVERUSDT, COINUSDT, 1000SHIBUSDT, AKEUSDT, PAXGUSDT, ASTERUSDT, ZROUSDT,
+  BLESSUSDT, FETUSDT, QNTUSDT, EULUSDT, COMPUSDT, IDOLUSDT, CRVUSDT, BIGTIMEUSDT,
+  OPUSDT, JELLYJELLYUSDT, PENGUUSDT, ETCUSDT, FARTCOINUSDT, SAMSUNGUSDT, USELESSUSDT, INTCUSDT,
+  ACTUSDT, METUSDT, JUPUSDT, TIAUSDT, TSLAUSDT, XVGUSDT, DASHUSDT, ESPORTSUSDT,
+  VANAUSDT, RAYSOLUSDT, ETHFIUSDT, 1000BONKUSDT, JCTUSDT, PROMUSDT, WIFUSDT, ZETAUSDT,
+  RENDERUSDT, KAVAUSDT, INITUSDT, APEUSDT, AEROUSDT, MERLUSDT, EIGENUSDT, MONUSDT,
+  MORPHOUSDT, SEIUSDT, HOODUSDT, LDOUSDT, ATOMUSDT, ARIAUSDT, NIGHTUSDT, VIRTUALUSDT,
+  NAORISUSDT, STABLEUSDT, MAGICUSDT, PYTHUSDT, 牛来USDT, ZEREBROUSDT, LABUSDT, FHEUSDT,
+  STXUSDT, ORDIUSDT, BERAUSDT, SPACEUSDT, METAUSDT, SKYUSDT, BOMEUSDT, IOTAUSDT,
+  GALAUSDT, ONUSDT, POLUSDT, AGTUSDT, ZENUSDT, GRASSUSDT, PENDLEUSDT, SAHARAUSDT,
+  JTOUSDT, AZTECUSDT, MEGAUSDT, AMZNUSDT, SUSDT, CAKEUSDT, BSVUSDT, ESPUSDT,
+  HOTUSDT, SANDUSDT, KASUSDT, 币安人生USDT, ZAMAUSDT, VETUSDT, ARUSDT, PARTIUSDT,
+  KITEUSDT, SWARMSUSDT, PORTALUSDT, MVLLUSDT, ONEUSDT, LINEAUSDT, PNUTUSDT, MUBARAKUSDT,
+  JSTUSDT, BUSDT, 1000FLOKIUSDT, BANKUSDT, CCUSDT, GWEIUSDT, AINUSDT, SENTUSDT,
+  GIGGLEUSDT, ICNTUSDT, BEAMXUSDT, 1000LUNCUSDT, PIPPINUSDT, HUMAUSDT, SPXUSDT, WUSDT,
+  WOOUSDT, HUSDT, NEIROUSDT, LISTAUSDT, ERAUSDT, RAVEUSDT, ACEUSDT, TAGUSDT,
+  KOMAUSDT, TRBUSDT, AXSUSDT, POLYXUSDT, BEATUSDT, KAITOUSDT, SKYAIUSDT, ENSUSDT,
+  EDUUSDT, BTRUSDT, LSKUSDT, BTCDOMUSDT, INXUSDT, PLTRUSDT, CHZUSDT, OPENAIUSDT
+]
+
+# 每次开仓的价值 (USDT)，所有品种相同；数量 = order_usdt / 价格，按交易所步长向下取整。
+# 注意各品种有最小下单价值 (BTCUSDT 为 100 USDT)，太小会被跳过，启动时会提示。
+order_usdt: 10000
+# 币安限制整个账户同时最多挂这么多张条件单 (入场/止损/止盈都算，手动挂的也算)。
+# 每个有挂单或持仓的品种占 2 张 (空仓时多空两张入场单，持仓时止损+止盈)，所以同一时间最多
+# max_algo_orders / 2 个品种在挂单或持仓 (100 → 50 个)；其余品种有价位也先不挂，等名额空出来，
+# 这样入场单成交时一定有名额挂止损和止盈。
+max_algo_orders: 100
+# 启动时给每个品种设置的杠杆；0 表示不修改
+leverage: 0
+
+# 交易周期，以及启动时从币安拉取的历史 K 线根数 (之后由实时逐笔成交合成)
+interval: 30m
+history: 300       # 300 根足够 EMA50 / ATR14 / 摆动点；<500 根时每次请求的权重更低，品种多时启动更快
+
+# 摆动点: 最高价严格高于左右各 frames 根 K 线 (最低价同理)
+frames: 2
+# 平仓规则与 MT5 EA (Swing_Breakout_30min.mq5) 一致: 只有止损，没有止盈。
+# 止损: 入场价的这个比例 (0.002 = 0.2%，order_usdt 1000 时约亏 2 USDT 离场)
+stop_loss: 0.002
+# 止盈: 入场价的这个比例 (0.01 = 1%)；0 = 不止盈 (EA 没有止盈)
+take_profit: 0
+# 追踪止损: 浮盈达到 stop_loss × trailing_mult 后，止损跟随价格，距离也是 stop_loss × trailing_mult；
+# 0 = 不追踪。EA 是 0.5: 浮盈 0.1% 起止损跟在价格后 0.1% (刚启动时约等于保本)
+trailing_mult: 0.5
+# 交易所上的止损单: 追踪止损比当前止损单至少有利 trail_step (价格的比例) 才改单，
+# 两次改单至少间隔 trail_interval (改单 = 先挂新止损单再撤旧的，控制请求频率)
+trail_step: 0.0002
+trail_interval: 2s
+# 同一个摆动点只交易一次
+once_per_pivot: true
+long: true
+short: true
+
+# 只在 ATR / 价格 处于这个区间时开新仓
+atr:
+  period: 14
+  min_pct: 0.0015
+  max_pct: 0.025
+
+# 方向过滤: ema.interval 上 EMA 的斜率向上只做多，向下只做空，走平时两边都做
+ema:
+  enabled: true
+  interval: 1h
+  period: 50
+  slope_bars: 3      # 比较最近收盘的 K 线和它之前第 3 根的 EMA
+  flat_eps: 0.0002   # 斜率小于价格的这个比例视为走平
+
+# 每天不开新仓的时段 (UTC, HH:MM)，已有持仓照常管理；两个值相同或为空表示不限制
+rest:
+  start: ""
+  end: ""
+
+# 每隔多久打印一次持仓和浮动盈亏 (实盘为币安按标记价格算的数，含不是本程序开的持仓)；0 = 不打印
+position_log: 5s
+
+# 实盘时保存持仓和止损，重启后接着管理
+state_file: var/swing-state.json
+
+# 币安环境。demo 账户 (模拟交易) 和主网的价格、K 线、逐笔都不同，rest 和 ws 必须属于同一个环境，
+# API key 也要用对应环境创建的。
+#   demo:  rest https://demo-fapi.binance.com   ws wss://fstream.binancefuture.com/market
+#   主网:  rest https://fapi.binance.com         ws wss://fstream.binance.com/market
+binance:
+  rest: https://demo-fapi.binance.com
+  ws: wss://fstream.binancefuture.com/market
+  # 账户推送 (成交、持仓变化) 的地址; 留空 = 把 ws 的 /market 换成 /private
+  user_ws: ""
+  # key 和 secret 写在 env_file 里 (已被 git 忽略)，格式:
+  #   BINANCE_API_KEY=你的key
+  #   BINANCE_API_SECRET=你的secret
+  env_file: .env.local
+  # 下面两项是"环境变量的名字"，不是 key 本身，一般不用改
+  api_key_env: BINANCE_API_KEY
+  api_secret_env: BINANCE_API_SECRET

@@ -1,0 +1,802 @@
+{
+  "1000BONKUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "1000FLOKIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "1000LUNCUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "1000PEPEUSDT": {
+    "used_high": "2026-12-06T22:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "1000SHIBUSDT": {
+    "used_high": "2026-12-07T02:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "1000XECUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AAVEUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ACEUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ACTUSDT": {
+    "used_high": "2026-12-06T17:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ADAUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AEROUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AGTUSDT": {
+    "used_high": "2026-12-07T03:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AINUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AKEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T21:00:00Z"
+  },
+  "ALGOUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AMZNUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "APEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T15:30:00Z"
+  },
+  "APTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ARBUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ARIAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "ARUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T14:00:00Z"
+  },
+  "ASTERUSDT": {
+    "used_high": "2026-12-07T02:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ATOMUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AVAAIUSDT": {
+    "used_high": "2026-12-06T11:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AVAXUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AXSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "AZTECUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BANKUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T19:30:00Z"
+  },
+  "BCHUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BEAMXUSDT": {
+    "used_high": "2026-12-06T20:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BEATUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BERAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BIGTIMEUSDT": {
+    "used_high": "2026-12-07T02:00:00Z",
+    "used_low": "2026-12-06T19:00:00Z"
+  },
+  "BLESSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BNBUSDT": {
+    "used_high": "2026-12-06T20:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BOMEUSDT": {
+    "used_high": "2026-12-06T16:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BSVUSDT": {
+    "used_high": "2026-12-06T16:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BTCDOMUSDT": {
+    "used_high": "2026-12-07T00:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BTCUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BTRUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BULLAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "BUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "CAKEUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "CCUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "CHZUSDT": {
+    "used_high": "2026-12-06T19:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "CKBUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "COINUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "COMPUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T14:00:00Z"
+  },
+  "CRCLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "CRVUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "DASHUSDT": {
+    "used_high": "2026-12-06T21:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "DOGEUSDT": {
+    "used_high": "2026-12-06T19:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "DOTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "EDUUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "EIGENUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T15:00:00Z"
+  },
+  "ENAUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ENSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ERAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ESPORTSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ESPUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ETCUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ETHFIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T15:00:00Z"
+  },
+  "ETHUSDT": {
+    "used_high": "2026-12-06T20:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "EULUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "FARTCOINUSDT": {
+    "used_high": "2026-12-07T02:00:00Z",
+    "used_low": "2026-12-06T19:00:00Z"
+  },
+  "FETUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "FHEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "FIGHTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "FILUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "GALAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "GIGGLEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "GOOGLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "GRASSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T15:00:00Z"
+  },
+  "GWEIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T17:30:00Z"
+  },
+  "HBARUSDT": {
+    "used_high": "2026-12-06T21:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "HOODUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "HOTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "HUMAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "HUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "HYPEUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ICNTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "IDOLUSDT": {
+    "used_high": "2026-12-07T01:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "INITUSDT": {
+    "used_high": "2026-12-07T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "INJUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "INTCUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "INXUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "IOTAUSDT": {
+    "used_high": "2026-12-06T22:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "JCTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "JELLYJELLYUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "JSTUSDT": {
+    "used_high": "2026-12-07T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "JTOUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "JUPUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "KAITOUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "KASUSDT": {
+    "used_high": "2026-12-07T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "KAVAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T14:30:00Z"
+  },
+  "KITEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "KOMAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "KORUUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LABUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LDOUSDT": {
+    "used_high": "2026-12-06T19:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LINEAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LINKUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "2026-12-06T19:00:00Z"
+  },
+  "LISTAUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LSKUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "LTCUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "2026-12-06T13:30:00Z"
+  },
+  "MAGICUSDT": {
+    "used_high": "2026-12-06T18:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MEGAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MEMEUSDT": {
+    "used_high": "2026-12-07T02:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MERLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "METAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "METUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MONUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MORPHOUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "MSTRUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MUBARAKUSDT": {
+    "used_high": "2026-12-07T02:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MUUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "MVLLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "NAORISUSDT": {
+    "used_high": "2026-12-06T14:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "NEARUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "2026-12-07T01:30:00Z"
+  },
+  "NEIROUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "NIGHTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "NVDAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ONDOUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "2026-12-06T13:30:00Z"
+  },
+  "ONEUSDT": {
+    "used_high": "2026-12-06T18:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ONUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "OPENAIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "OPUSDT": {
+    "used_high": "2026-12-06T20:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ORDIUSDT": {
+    "used_high": "2026-12-06T16:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PARTIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PAXGUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PENDLEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PENGUUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T19:00:00Z"
+  },
+  "PIPPINUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PLTRUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PNUTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "POLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "POLYXUSDT": {
+    "used_high": "2026-12-06T20:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PORTALUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "POWERUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PROMUSDT": {
+    "used_high": "2026-12-06T19:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "PYTHUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "QNTUSDT": {
+    "used_high": "2026-12-07T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "QQQUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "RAVEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "RAYSOLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "RENDERUSDT": {
+    "used_high": "2026-12-07T03:00:00Z",
+    "used_low": "2026-12-06T13:30:00Z"
+  },
+  "RIVERUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T13:30:00Z"
+  },
+  "SAHARAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SAMSUNGUSDT": {
+    "used_high": "2026-12-06T14:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SANDUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SEIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SENTUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SKHYNIXUSDT": {
+    "used_high": "2026-12-06T22:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SKYAIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SKYUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SOLUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SPACEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SPCXUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "SPXUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SPYUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "STABLEUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "STRKUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "STXUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SUIUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "SWARMSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TAGUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TAOUSDT": {
+    "used_high": "2026-12-07T02:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TIAUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TRBUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TRUMPUSDT": {
+    "used_high": "2026-12-06T13:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TRXUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "TSLAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "UNIUSDT": {
+    "used_high": "2026-12-06T20:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "USELESSUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "VANAUSDT": {
+    "used_high": "2026-12-06T21:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "VETUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "VIRTUALUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-06T13:30:00Z"
+  },
+  "VVVUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "WIFUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "WLDUSDT": {
+    "used_high": "2026-12-06T12:30:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "WLFIUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "WOOUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "WUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XAGUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XAUUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XLMUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XMRUSDT": {
+    "used_high": "2026-12-06T19:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XPLUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XRPUSDT": {
+    "used_high": "2026-12-06T13:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "XVGUSDT": {
+    "used_high": "2026-12-06T15:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZAMAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZECUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T04:00:00Z"
+  },
+  "ZENUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZEREBROUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZETAUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZKUSDT": {
+    "used_high": "2026-12-06T23:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "ZROUSDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "2026-12-07T01:00:00Z"
+  },
+  "币安人生USDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  },
+  "牛来USDT": {
+    "used_high": "0001-01-01T00:00:00Z",
+    "used_low": "0001-01-01T00:00:00Z"
+  }
+}
