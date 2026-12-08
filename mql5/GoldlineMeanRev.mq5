@@ -31,7 +31,7 @@
 //     币安的数据有出入。
 //   - 默认参数是按黄金 M1 交易、M5 做大周期调的 (goldline 是币安 M5/H1)：
 //     InpMinEdge、InpATRMinPct、InpEntryOffset、InpMinTP 按黄金的点差缩小，
-//     按根数算的 InpBWLookback、InpMaxHoldBars、InpCooldownBars 相应放大。
+//     按根数算的 InpBWLookback、InpMaxHoldBars 相应放大；平仓后的冷却期默认关掉。
 //     资金费率过滤默认关闭；交易永续合约时把 InpFundingAvoidMin 设 10，
 //     并把 InpServerUTCOffset 填对。
 //   - 手数按 InpRiskMoney / (止损距离的亏损/手) 算，名义价值按 合约大小 × 价格，
@@ -81,7 +81,7 @@ input double InpBWExpandMax     = 0.2;  // 带宽在 InpBWExpandBars 根内扩�
 input double InpVolZMax         = 3;    // 0 = 不检查成交量
 input double InpKnifeATR        = 2;    // 0 = 不检查振幅
 input int    InpFundingAvoidMin = 0;    // 资金费率结算前后几分钟不开仓，0 = 不检查 (黄金没有资金费率；永续合约设 10)
-input int    InpCooldownBars    = 15;   // 平仓后几根 K 线不开仓
+input int    InpCooldownBars    = 0;    // 平仓后几根 K 线不开仓，0 = 不等 (平仓后马上可以再开)
 
 input group "入场"
 input bool   InpVWAP        = true;
@@ -116,6 +116,53 @@ double gBuyPrice = 0, gBuyStop = 0, gSellPrice = 0, gSellStop = 0;
 double gMid = -1, gUpper = -1, gLower = -1;
 double gADX = -1, gER = -1, gHTFADX = -1, gBWPct = -1, gATRPct = -1;
 string gWhy = "";
+
+// 统计 (测试结束时打印到日志): 每根 K 线收盘时不开仓的原因
+string gStatKeys[];
+int    gStatCounts[];
+int    gBars = 0, gArmedBars = 0, gArmedSides = 0, gVWAPFarther = 0;
+int    gTouched = 0, gOpened = 0, gBTCBlocked = 0;
+double gDistSum = 0; // 入场价离收盘价的距离 (%) 之和
+
+void Stat(string key)
+{
+   int n = ArraySize(gStatKeys);
+   for(int i = 0; i < n; i++)
+      if(gStatKeys[i] == key)
+        {
+         gStatCounts[i]++;
+         return;
+        }
+   ArrayResize(gStatKeys, n + 1);
+   ArrayResize(gStatCounts, n + 1);
+   gStatKeys[n] = key;
+   gStatCounts[n] = 1;
+}
+
+// 原因去掉数字部分，用来归类，例如 "ADX 23.1 ≥ 20" → "ADX"
+string Category(string why)
+{
+   int n = StringLen(why), cut = n;
+   for(int i = 0; i < n; i++)
+     {
+      ushort c = StringGetCharacter(why, i);
+      if(c >= '0' && c <= '9')
+        {
+         cut = i;
+         break;
+        }
+     }
+   string s = StringSubstr(why, 0, cut);
+   while(StringLen(s) > 0)
+     {
+      ushort c = StringGetCharacter(s, StringLen(s) - 1);
+      if(c == ' ' || c == '(' || c == ':' || c == '-')
+         s = StringSubstr(s, 0, StringLen(s) - 1);
+      else
+         break;
+     }
+   return s;
+}
 
 //+------------------------------------------------------------------+
 //| 指标 (和 goldline strategy/meanrev.go 一致；-1 表示算不出)        |
@@ -511,6 +558,7 @@ void UpdateTP(ulong ticket, int side, double sl, double tp, double target)
 
 void Enter(int side, double px)
 {
+   gTouched++;
    double lvl = side > 0 ? gBuyPrice : gSellPrice;
    double stop = side > 0 ? gBuyStop : gSellStop;
    gBuyArmed = false; // 每根 K 线最多开一次
@@ -535,6 +583,7 @@ void Enter(int side, double px)
       PrintFormat("%s 开仓失败: %u %s", _Symbol, trade.ResultRetcode(), trade.ResultRetcodeDescription());
       return;
      }
+   gOpened++;
    PrintFormat("%s 开%s %.2f 手 @ %s (入场价 %s)，止损 %s，止盈(中轨) %s",
                _Symbol, side > 0 ? "多" : "空", lots, DoubleToString(trade.ResultPrice(), _Digits),
                DoubleToString(lvl, _Digits), DoubleToString(sl, _Digits), DoubleToString(tp, _Digits));
@@ -574,6 +623,15 @@ string RangeFilter(const MqlRates &b[], const double &adx[], const double &bw[],
 }
 
 void OnBar()
+{
+   ComputeBar();
+   gBars++;
+   Stat(Category(gWhy));
+   if(gBuyArmed || gSellArmed)
+      gArmedBars++;
+}
+
+void ComputeBar()
 {
    gBuyArmed = false;
    gSellArmed = false;
@@ -674,11 +732,14 @@ void OnBar()
      }
 
    double buy = gLower, sell = gUpper;
+   bool vwBuy = false, vwSell = false; // VWAP 把入场价推得比布林带更远
    if(InpVWAP)
      {
       double vw, vsd;
       if(VWAP(b, InpBBPeriod, vw, vsd))
         {
+         vwBuy = vw - InpVWAPMult * vsd < buy;
+         vwSell = vw + InpVWAPMult * vsd > sell;
          buy = MathMin(buy, vw - InpVWAPMult * vsd);
          sell = MathMax(sell, vw + InpVWAPMult * vsd);
         }
@@ -699,6 +760,20 @@ void OnBar()
       gSellPrice = sell;
       gSellStop = sell + stopDist;
      }
+   if(gBuyArmed)
+     {
+      gArmedSides++;
+      gDistSum += (close - gBuyPrice) / close * 100;
+      if(vwBuy)
+         gVWAPFarther++;
+     }
+   if(gSellArmed)
+     {
+      gArmedSides++;
+      gDistSum += (gSellPrice - close) / close * 100;
+      if(vwSell)
+         gVWAPFarther++;
+     }
    gWhy = (gBuyArmed || gSellArmed) ? "震荡中" : StringFormat("带宽太窄: 到中轨不足 %.2f%%", InpMinEdge * 100);
 }
 
@@ -710,6 +785,33 @@ void ShowStatus()
    s += StringFormat("多 @ %s  空 @ %s\n", gBuyArmed ? DoubleToString(gBuyPrice, _Digits) : "-", gSellArmed ? DoubleToString(gSellPrice, _Digits) : "-");
    s += "状态: " + gWhy;
    Comment(s);
+}
+
+// 测试结束 (或 EA 移除) 时把统计打印到日志
+void PrintStats()
+{
+   if(gBars == 0)
+      return;
+   PrintFormat("== meanrev 统计 (%s %s): 收盘 %d 根 K 线，震荡且有入场价 %d 根 (%.1f%%)，价格碰到入场价 %d 次，开仓 %d 次，被 BTC 过滤挡住 %d 次",
+               _Symbol, EnumToString(InpTF), gBars, gArmedBars, 100.0 * gArmedBars / gBars, gTouched, gOpened, gBTCBlocked);
+   if(gArmedSides > 0)
+      PrintFormat("== 入场价平均离收盘价 %.3f%%；%d / %d 次是 VWAP−σ 比布林带更远 (InpVWAP=false 会让入场价更近、更容易碰到)",
+                  gDistSum / gArmedSides, gVWAPFarther, gArmedSides);
+   int n = ArraySize(gStatKeys);
+   for(int i = 0; i < n; i++) // 按次数从多到少
+      for(int j = i + 1; j < n; j++)
+         if(gStatCounts[j] > gStatCounts[i])
+           {
+            int c = gStatCounts[i];
+            gStatCounts[i] = gStatCounts[j];
+            gStatCounts[j] = c;
+            string k = gStatKeys[i];
+            gStatKeys[i] = gStatKeys[j];
+            gStatKeys[j] = k;
+           }
+   Print("== 每根 K 线收盘时的状态 (不开仓的原因排第一个命中的条件):");
+   for(int i = 0; i < n; i++)
+      PrintFormat("   %-24s %7d 根  %5.1f%%", gStatKeys[i], gStatCounts[i], 100.0 * gStatCounts[i] / gBars);
 }
 
 //+------------------------------------------------------------------+
@@ -730,6 +832,7 @@ int OnInit()
 
 void OnDeinit(const int reason)
 {
+   PrintStats();
    Comment("");
 }
 
@@ -753,6 +856,15 @@ void OnTick()
       return;
      }
    int block = BTCBlock();
+   if(block != 0 && ((block == 1 && gBuyArmed && SymbolInfoDouble(_Symbol, SYMBOL_ASK) <= gBuyPrice) ||
+                     (block == -1 && gSellArmed && SymbolInfoDouble(_Symbol, SYMBOL_BID) >= gSellPrice)))
+     {
+      gBTCBlocked++; // 碰到了入场价，但 BTC 过滤挡住了；本根 K 线不再算
+      if(block == 1)
+         gBuyArmed = false;
+      else
+         gSellArmed = false;
+     }
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if(gBuyArmed && block != 1 && ask <= gBuyPrice)
       Enter(1, ask);
