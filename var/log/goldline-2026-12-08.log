@@ -1798,3 +1798,198 @@
 12-08 21:23:12 持仓 1 个，浮动盈亏合计 -13.17 USDT | ETHFIUSDT 多 -13.17
 12-08 21:23:17 持仓 1 个，浮动盈亏合计 -13.23 USDT | ETHFIUSDT 多 -13.23
 12-08 21:23:23 持仓 1 个，浮动盈亏合计 -15.28 USDT | ETHFIUSDT 多 -15.28
+12-08 21:23:28 持仓 1 个，浮动盈亏合计 -15.70 USDT | ETHFIUSDT 多 -15.70
+12-08 21:23:34 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:23:39 持仓 1 个，浮动盈亏合计 -16.79 USDT | ETHFIUSDT 多 -16.79
+12-08 21:23:45 持仓 1 个，浮动盈亏合计 -16.57 USDT | ETHFIUSDT 多 -16.57
+12-08 21:23:50 持仓 1 个，浮动盈亏合计 -16.52 USDT | ETHFIUSDT 多 -16.52
+12-08 21:23:55 持仓 1 个，浮动盈亏合计 -16.97 USDT | ETHFIUSDT 多 -16.97
+12-08 21:24:00 持仓 1 个，浮动盈亏合计 -16.31 USDT | ETHFIUSDT 多 -16.31
+12-08 21:24:06 持仓 1 个，浮动盈亏合计 -17.10 USDT | ETHFIUSDT 多 -17.10
+12-08 21:24:12 持仓 1 个，浮动盈亏合计 -17.36 USDT | ETHFIUSDT 多 -17.36
+12-08 21:24:18 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:23 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:29 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:34 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:39 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:44 持仓 1 个，浮动盈亏合计 -15.89 USDT | ETHFIUSDT 多 -15.89
+12-08 21:24:50 持仓 1 个，浮动盈亏合计 -15.51 USDT | ETHFIUSDT 多 -15.51
+12-08 21:24:56 持仓 1 个，浮动盈亏合计 -14.12 USDT | ETHFIUSDT 多 -14.12
+12-08 21:25:00 GWEIUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.009381 数量 596793 (约 5598.52 USDT)，成交后止损 0.00934749 止盈(中轨) 0.00962565
+12-08 21:25:00 OPENAIUSDT 撤空单 (触发价 1205.35): 价位取消
+12-08 21:25:01 HUMAUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.005288 数量 1000000 (约 5288.00 USDT)，成交后止损 0.0052726 止盈(中轨) 0.00532505
+12-08 21:25:01 HUMAUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.005362 数量 1000000 (约 5362.00 USDT)，成交后止损 0.0053775 止盈(中轨) 0.00532505
+12-08 21:25:02 MSTRUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 65.80 数量 112.98 (约 7434.08 USDT)，成交后止损 65.977 止盈(中轨) 65.251
+12-08 21:25:02 持仓 1 个，浮动盈亏合计 -14.12 USDT | ETHFIUSDT 多 -14.12
+12-08 21:25:02 ETHFIUSDT 止盈跟随中轨 0.359 → 0.3589
+12-08 21:25:02 ETHFIUSDT  5m 收盘 0.3559     ATR 0.307%✓ 带 0.355767/0.358865/0.361963 ADX 19.4 ER 0.17 1hADX 11.1 (有持仓)  挂单 多@- 空@-  持仓 多 17651.7 @ 0.3567 止损 0.355467 止盈 0.358865
+12-08 21:25:03 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 1，ATR 不在区间 5，暂停 0，震荡中 16，条件单名额剩 92/100
+12-08 21:25:07 持仓 1 个，浮动盈亏合计 -14.12 USDT | ETHFIUSDT 多 -14.12
+12-08 21:25:12 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:17 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:23 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:28 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:33 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:39 持仓 1 个，浮动盈亏合计 -12.36 USDT | ETHFIUSDT 多 -12.36
+12-08 21:25:45 持仓 1 个，浮动盈亏合计 -9.63 USDT | ETHFIUSDT 多 -9.63
+12-08 21:25:50 持仓 1 个，浮动盈亏合计 -9.79 USDT | ETHFIUSDT 多 -9.79
+12-08 21:25:56 持仓 1 个，浮动盈亏合计 -10.32 USDT | ETHFIUSDT 多 -10.32
+12-08 21:26:02 持仓 1 个，浮动盈亏合计 -10.59 USDT | ETHFIUSDT 多 -10.59
+12-08 21:26:08 持仓 1 个，浮动盈亏合计 -10.59 USDT | ETHFIUSDT 多 -10.59
+12-08 21:26:13 持仓 1 个，浮动盈亏合计 -10.59 USDT | ETHFIUSDT 多 -10.59
+12-08 21:26:18 持仓 1 个，浮动盈亏合计 -10.59 USDT | ETHFIUSDT 多 -10.59
+12-08 21:26:24 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:26:29 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:26:35 持仓 1 个，浮动盈亏合计 -13.91 USDT | ETHFIUSDT 多 -13.91
+12-08 21:26:41 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:26:47 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:26:52 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:26:58 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:27:03 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:27:08 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:27:14 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:27:20 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:27:25 持仓 1 个，浮动盈亏合计 -5.30 USDT | ETHFIUSDT 多 -5.30
+12-08 21:27:31 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:27:36 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:27:42 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:27:47 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:27:53 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:27:59 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:04 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:10 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:15 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:20 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:26 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:32 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:28:38 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:28:44 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:28:49 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:28:55 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:29:00 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:29:06 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:29:11 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:29:17 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:29:23 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:29:29 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:29:34 持仓 1 个，浮动盈亏合计 +3.53 USDT | ETHFIUSDT 多 +3.53
+12-08 21:29:40 持仓 1 个，浮动盈亏合计 +3.53 USDT | ETHFIUSDT 多 +3.53
+12-08 21:29:45 持仓 1 个，浮动盈亏合计 +3.53 USDT | ETHFIUSDT 多 +3.53
+12-08 21:29:51 持仓 1 个，浮动盈亏合计 +5.30 USDT | ETHFIUSDT 多 +5.30
+12-08 21:29:56 持仓 1 个，浮动盈亏合计 +5.30 USDT | ETHFIUSDT 多 +5.30
+12-08 21:30:01 HUMAUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.005289 数量 1000000 (约 5289.00 USDT)，成交后止损 0.00527474 止盈(中轨) 0.0053257
+12-08 21:30:02 GWEIUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.009382 数量 598642 (约 5616.46 USDT)，成交后止损 0.00934859 止盈(中轨) 0.00962565
+12-08 21:30:02 持仓 1 个，浮动盈亏合计 +5.30 USDT | ETHFIUSDT 多 +5.30
+12-08 21:30:02 MSTRUSDT 撤多单 (触发价 63.98): 价位取消
+12-08 21:30:02 MSTRUSDT 撤空单 (触发价 65.8): 价位取消
+12-08 21:30:03 ETHFIUSDT 止盈跟随中轨 0.3589 → 0.3588
+12-08 21:30:03 ETHFIUSDT  5m 收盘 0.357      ATR 0.304%✓ 带 0.355597/0.358795/0.361993 ADX 19.2 ER 0.09 1hADX 11.1 (有持仓)  挂单 多@- 空@-  持仓 多 17651.7 @ 0.3567 止损 0.355467 止盈 0.358795
+12-08 21:30:03 5m 收盘汇总 (200 个品种): 挂单 多 3 / 空 2，持仓 1，ATR 不在区间 5，暂停 0，震荡中 17，条件单名额剩 94/100
+12-08 21:30:07 持仓 1 个，浮动盈亏合计 +7.06 USDT | ETHFIUSDT 多 +7.06
+12-08 21:30:12 持仓 1 个，浮动盈亏合计 +7.06 USDT | ETHFIUSDT 多 +7.06
+12-08 21:30:18 持仓 1 个，浮动盈亏合计 +8.83 USDT | ETHFIUSDT 多 +8.83
+12-08 21:30:23 持仓 1 个，浮动盈亏合计 +8.83 USDT | ETHFIUSDT 多 +8.83
+12-08 21:30:28 持仓 1 个，浮动盈亏合计 +10.59 USDT | ETHFIUSDT 多 +10.59
+12-08 21:30:34 持仓 1 个，浮动盈亏合计 +10.59 USDT | ETHFIUSDT 多 +10.59
+12-08 21:30:39 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:30:45 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:30:51 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:30:56 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:31:02 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:31:07 持仓 1 个，浮动盈亏合计 +12.36 USDT | ETHFIUSDT 多 +12.36
+12-08 21:31:12 持仓 1 个，浮动盈亏合计 +7.06 USDT | ETHFIUSDT 多 +7.06
+12-08 21:31:18 持仓 1 个，浮动盈亏合计 +3.53 USDT | ETHFIUSDT 多 +3.53
+12-08 21:31:23 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:31:28 持仓 1 个，浮动盈亏合计 +1.77 USDT | ETHFIUSDT 多 +1.77
+12-08 21:31:33 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:31:39 持仓 1 个，浮动盈亏合计 -0.56 USDT | ETHFIUSDT 多 -0.56
+12-08 21:31:45 持仓 1 个，浮动盈亏合计 +0.36 USDT | ETHFIUSDT 多 +0.36
+12-08 21:31:50 持仓 1 个，浮动盈亏合计 +0.00 USDT | ETHFIUSDT 多 +0.00
+12-08 21:31:56 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:32:01 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:32:07 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:32:13 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:32:18 持仓 1 个，浮动盈亏合计 -4.70 USDT | ETHFIUSDT 多 -4.70
+12-08 21:32:24 持仓 1 个，浮动盈亏合计 -1.77 USDT | ETHFIUSDT 多 -1.77
+12-08 21:32:29 持仓 1 个，浮动盈亏合计 -1.34 USDT | ETHFIUSDT 多 -1.34
+12-08 21:32:34 持仓 1 个，浮动盈亏合计 +3.20 USDT | ETHFIUSDT 多 +3.20
+12-08 21:32:39 持仓 1 个，浮动盈亏合计 +6.40 USDT | ETHFIUSDT 多 +6.40
+12-08 21:32:44 持仓 1 个，浮动盈亏合计 +8.34 USDT | ETHFIUSDT 多 +8.34
+12-08 21:32:50 持仓 1 个，浮动盈亏合计 +9.56 USDT | ETHFIUSDT 多 +9.56
+12-08 21:32:55 持仓 1 个，浮动盈亏合计 +9.79 USDT | ETHFIUSDT 多 +9.79
+12-08 21:33:01 持仓 1 个，浮动盈亏合计 +9.91 USDT | ETHFIUSDT 多 +9.91
+12-08 21:33:07 持仓 1 个，浮动盈亏合计 +9.01 USDT | ETHFIUSDT 多 +9.01
+12-08 21:33:12 持仓 1 个，浮动盈亏合计 +7.40 USDT | ETHFIUSDT 多 +7.40
+12-08 21:33:18 持仓 1 个，浮动盈亏合计 +4.94 USDT | ETHFIUSDT 多 +4.94
+12-08 21:33:24 持仓 1 个，浮动盈亏合计 +3.44 USDT | ETHFIUSDT 多 +3.44
+12-08 21:33:29 持仓 1 个，浮动盈亏合计 +3.36 USDT | ETHFIUSDT 多 +3.36
+12-08 21:33:35 持仓 1 个，浮动盈亏合计 +3.47 USDT | ETHFIUSDT 多 +3.47
+12-08 21:33:40 持仓 1 个，浮动盈亏合计 -3.53 USDT | ETHFIUSDT 多 -3.53
+12-08 21:33:46 持仓 1 个，浮动盈亏合计 -2.83 USDT | ETHFIUSDT 多 -2.83
+12-08 21:33:51 持仓 1 个，浮动盈亏合计 -2.28 USDT | ETHFIUSDT 多 -2.28
+12-08 21:33:56 持仓 1 个，浮动盈亏合计 +0.75 USDT | ETHFIUSDT 多 +0.75
+12-08 21:34:02 持仓 1 个，浮动盈亏合计 +1.24 USDT | ETHFIUSDT 多 +1.24
+12-08 21:34:07 持仓 1 个，浮动盈亏合计 +0.81 USDT | ETHFIUSDT 多 +0.81
+12-08 21:34:12 持仓 1 个，浮动盈亏合计 -3.13 USDT | ETHFIUSDT 多 -3.13
+12-08 21:34:18 持仓 1 个，浮动盈亏合计 -2.45 USDT | ETHFIUSDT 多 -2.45
+12-08 21:34:23 持仓 1 个，浮动盈亏合计 -3.68 USDT | ETHFIUSDT 多 -3.68
+12-08 21:34:29 持仓 1 个，浮动盈亏合计 -2.33 USDT | ETHFIUSDT 多 -2.33
+12-08 21:34:35 持仓 1 个，浮动盈亏合计 -2.33 USDT | ETHFIUSDT 多 -2.33
+12-08 21:34:41 持仓 1 个，浮动盈亏合计 -2.24 USDT | ETHFIUSDT 多 -2.24
+12-08 21:34:46 持仓 1 个，浮动盈亏合计 -2.19 USDT | ETHFIUSDT 多 -2.19
+12-08 21:34:52 持仓 1 个，浮动盈亏合计 -3.62 USDT | ETHFIUSDT 多 -3.62
+12-08 21:34:58 持仓 1 个，浮动盈亏合计 -3.92 USDT | ETHFIUSDT 多 -3.92
+12-08 21:35:01 HBARUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.04998 数量 138943 (约 6944.37 USDT)，成交后止损 0.0501239 止盈(中轨) 0.0497445
+12-08 21:35:01 SPCXUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 129.30 数量 77 (约 9956.10 USDT)，成交后止损 129.097 止盈(中轨) 130.19
+12-08 21:35:02 SPCXUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 130.73 数量 76 (约 9935.48 USDT)，成交后止损 130.93 止盈(中轨) 130.19
+12-08 21:35:02 ETHFIUSDT 止盈跟随中轨 0.3588 → 0.3587
+12-08 21:35:02 ETHFIUSDT  5m 收盘 0.356      ATR 0.301%✓ 带 0.355261/0.35868/0.362099 ADX 18.6 ER 0.14 1hADX 11.1 (有持仓)  挂单 多@- 空@-  持仓 多 17651.7 @ 0.3567 止损 0.355467 止盈 0.35868
+12-08 21:35:02 1000LUNCUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.03944 数量 196566 (约 7752.56 USDT)，成交后止损 0.0395417 止盈(中轨) 0.038978
+12-08 21:35:03 HUMAUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.005291 数量 1000000 (约 5291.00 USDT)，成交后止损 0.00527754 止盈(中轨) 0.00532625
+12-08 21:35:03 HYPEUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 60.229 数量 81.27 (约 4894.81 USDT)，成交后止损 60.4751 止盈(中轨) 59.584
+12-08 21:35:04 GWEIUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.009384 数量 621963 (约 5836.50 USDT)，成交后止损 0.00935184 止盈(中轨) 0.0096269
+12-08 21:35:04 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 5，持仓 1，ATR 不在区间 6，暂停 0，震荡中 13，条件单名额剩 90/100
+12-08 21:35:04 持仓 1 个，浮动盈亏合计 -6.10 USDT | ETHFIUSDT 多 -6.10
+12-08 21:35:09 持仓 1 个，浮动盈亏合计 -7.69 USDT | ETHFIUSDT 多 -7.69
+12-08 21:35:15 持仓 1 个，浮动盈亏合计 -9.34 USDT | ETHFIUSDT 多 -9.34
+12-08 21:35:21 持仓 1 个，浮动盈亏合计 -12.16 USDT | ETHFIUSDT 多 -12.16
+12-08 21:35:26 持仓 1 个，浮动盈亏合计 -11.12 USDT | ETHFIUSDT 多 -11.12
+12-08 21:35:32 持仓 1 个，浮动盈亏合计 -9.13 USDT | ETHFIUSDT 多 -9.13
+12-08 21:35:37 持仓 1 个，浮动盈亏合计 -8.09 USDT | ETHFIUSDT 多 -8.09
+12-08 21:35:42 持仓 1 个，浮动盈亏合计 -9.73 USDT | ETHFIUSDT 多 -9.73
+12-08 21:35:48 持仓 1 个，浮动盈亏合计 -11.67 USDT | ETHFIUSDT 多 -11.67
+12-08 21:35:53 持仓 1 个，浮动盈亏合计 -11.72 USDT | ETHFIUSDT 多 -11.72
+12-08 21:35:59 持仓 1 个，浮动盈亏合计 -9.73 USDT | ETHFIUSDT 多 -9.73
+12-08 21:36:04 持仓 1 个，浮动盈亏合计 -11.37 USDT | ETHFIUSDT 多 -11.37
+12-08 21:36:10 持仓 1 个，浮动盈亏合计 -13.41 USDT | ETHFIUSDT 多 -13.41
+12-08 21:36:16 持仓 1 个，浮动盈亏合计 -13.41 USDT | ETHFIUSDT 多 -13.41
+12-08 21:36:21 持仓 1 个，浮动盈亏合计 -14.95 USDT | ETHFIUSDT 多 -14.95
+12-08 21:36:26 持仓 1 个，浮动盈亏合计 -13.61 USDT | ETHFIUSDT 多 -13.61
+12-08 21:36:32 持仓 1 个，浮动盈亏合计 -13.55 USDT | ETHFIUSDT 多 -13.55
+12-08 21:36:34 ETHFIUSDT 持仓已平 (止损/止盈单成交或被手动平仓，推送): 多 17651.7，开仓 0.3567，约 0.3555 平出，盈亏约 -21.18 USDT (未计手续费，以交易所为准)
+12-08 22:03:22 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=5ad90c9397ad9e7e8285eb3ee9b4d87d1bcea9a571763dfed90455481b7c9479&timestamp=1796737110432": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+12-08 22:03:22 HYPEUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320498861&recvWindow=5000&signature=583783e3132b6fe5e00ed09db039318a50eaef4f3f6efdc321415b5d339fc8ba&timestamp=1796738602944": read tcp 100.96.0.142:51428->54.64.203.186:443: read: connection reset by peer
+12-08 22:03:23 [stream 1] disconnected: read: read tcp 100.96.0.142:50578->175.41.233.67:443: read: connection reset by peer; reconnecting in 1s
+12-08 22:03:23 FIGHTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022664 数量 88624 (约 2008.57 USDT)，成交后止损 0.0224383 止盈(中轨) 0.0236868
+12-08 22:03:24 HBARUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.04995 数量 200200 (约 9999.99 USDT)，成交后止损 0.0500465 止盈(中轨) 0.0497295
+12-08 22:03:24 SPCXUSDT 撤多单 (触发价 129.3): 价位取消
+12-08 22:03:24 SPCXUSDT 撤空单 (触发价 130.73): 价位取消
+12-08 22:03:25 PAXGUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 3765.36 数量 2.655 (约 9997.03 USDT)，成交后止损 3770.18 止盈(中轨) 3745.96
+12-08 22:03:25 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 22:03:26 BEAMXUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.003415 数量 100000 (约 341.50 USDT)，成交后止损 0.003409 止盈(中轨) 0.0034677
+12-08 22:03:26 1000LUNCUSDT 撤空单 (触发价 0.03944): 价位取消
+12-08 22:03:26 HUMAUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.005302 数量 1000000 (约 5302.00 USDT)，成交后止损 0.005292 止盈(中轨) 0.0053307
+12-08 22:03:26 HUMAUSDT 空单 0.005359 已被价格越过，不挂
+12-08 22:03:27 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 0，ATR 不在区间 5，暂停 0，震荡中 14，条件单名额剩 92/100
+12-08 22:03:30 账户推送断开: read: read tcp 100.96.0.142:50521->13.113.0.182:443: read: connection reset by peer; 1s 后重连
+12-08 22:03:32 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 22:05:00 BEAMXUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.003488 数量 100000 (约 348.80 USDT)，成交后止损 0.00349478 止盈(中轨) 0.00346715
+12-08 22:05:01 FIGHTUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022765 数量 94323 (约 2147.26 USDT)，成交后止损 0.022553 止盈(中轨) 0.0237226
+12-08 22:05:01 FIGHTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.024680 数量 94234 (约 2325.70 USDT)，成交后止损 0.0248922 止盈(中轨) 0.0237226
+12-08 22:05:02 HBARUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.04993 数量 200280 (约 9999.98 USDT)，成交后止损 0.0500179 止盈(中轨) 0.049716
+12-08 22:05:03 HUMAUSDT 撤多单 (触发价 0.005302): 价位取消
+12-08 22:05:03 HYPEUSDT 撤空单 (触发价 60.229): 价位取消
+12-08 22:05:03 QNTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 118.76 数量 83.7 (约 9940.21 USDT)，成交后止损 118.521 止盈(中轨) 121.246
+12-08 22:05:04 QNTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 123.50 数量 80.9 (约 9991.15 USDT)，成交后止损 123.733 止盈(中轨) 121.246
+12-08 22:05:04 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 5，持仓 0，ATR 不在区间 5，暂停 0，震荡中 14，条件单名额剩 90/100
+12-08 22:07:18 退出: 撤掉 10 张入场挂单，止损/止盈单保留在交易所
