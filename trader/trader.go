@@ -20,6 +20,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -56,6 +57,11 @@ type Trader struct {
 	resting  bool      // inside the rest window
 
 	barsClosed int // bars closed so far, all symbols (for the summary)
+
+	// meanrev portfolio limits
+	btcBlock strategy.Side // entries of this side are paused while BTC moves against them; 0: none
+	lossDay  string        // UTC day of losses
+	losses   int           // losing exits on lossDay
 }
 
 type market struct {
@@ -65,9 +71,10 @@ type market struct {
 	trend  *data.Series // EMA interval
 	swing  *strategy.Swing
 
-	price   float64
-	blocked string    // why the symbol is not traded, empty when it is
-	retryAt time.Time // no order before this after a failed one
+	price    float64
+	blocked  string    // why the symbol is not traded, empty when it is
+	excluded string    // meanrev: why the symbol is never traded (e.g. a coarse price step)
+	retryAt  time.Time // no order before this after a failed one
 
 	// live: the program's orders on the exchange
 	entry  [2]*order // STOP_MARKET entries, by sideIndex
@@ -88,7 +95,11 @@ type order struct {
 	Qty     float64
 	Pivot   time.Time // swing point of an entry
 	Stop    float64   // stop of the position an entry opens, 0: stop_loss
+	Target  float64   // take profit of the position an entry opens (meanrev), 0: take_profit
 	Placed  time.Time
+	// Limit marks a regular LIMIT order (meanrev entries and take profits):
+	// Trigger is its price and ID its orderId; otherwise an algo order
+	Limit bool
 }
 
 func sideIndex(s strategy.Side) int {
@@ -289,6 +300,10 @@ func (t *Trader) everySecond(ctx context.Context, now time.Time) {
 			t.poll(ctx)
 		}
 		for _, m := range t.markets { // a stop or take profit that could not be placed
+			if m.swing.Pos != nil && m.swing.ExitNow != "" && now.After(m.retryAt) {
+				t.marketClose(ctx, m, m.swing.ExitNow)
+				continue
+			}
 			if m.swing.Pos != nil && m.stop == nil && now.After(m.retryAt) {
 				t.placeStop(ctx, m)
 			}
@@ -459,6 +474,11 @@ func (t *Trader) loadHistory(ctx context.Context) error {
 		if _, _, err := m.info.Quantity(t.Cfg.OrderUSDT, m.price); err != nil {
 			t.logf("警告: %v —— 这个品种按当前价格下不了单，请调大 order_usdt", err)
 		}
+		if tick, _ := strconv.ParseFloat(m.info.TickSize, 64); t.meanRev() && t.Cfg.MeanRev.MaxTickPct > 0 && m.price > 0 &&
+			tick/m.price > t.Cfg.MeanRev.MaxTickPct {
+			m.excluded = fmt.Sprintf("价格跳动 %s 是价格的 %.3f%%，超过 max_tick_pct %.3f%%", m.info.TickSize, tick/m.price*100, t.Cfg.MeanRev.MaxTickPct*100)
+			t.logf("%s 不交易: %s", sym, m.excluded)
+		}
 		t.onBar(ctx, m)
 	}
 	return nil
@@ -474,6 +494,7 @@ func (t *Trader) onTick(ctx context.Context, tk data.Tick) {
 	if len(m.bars.Update(tk.Time, tk.Price, tk.Qty)) > 0 {
 		t.onBar(ctx, m)
 	}
+	t.updateBTC(ctx, m)
 	if t.Live {
 		t.liveTick(ctx, m)
 	} else {
@@ -485,10 +506,21 @@ func (t *Trader) onTick(ctx context.Context, tk data.Tick) {
 // orders to the new levels.
 func (t *Trader) onBar(ctx context.Context, m *market) {
 	m.swing.OnBar(m.bars.Closed(), m.trend.Closed())
+	if t.meanRev() {
+		t.updateBTC(ctx, m)
+		t.gate(m)
+	}
 	if t.Live && t.started {
 		// a fill not yet seen must not be followed by a second entry
 		if time.Since(t.lastPoll) > time.Second {
 			t.poll(ctx)
+		}
+		if t.meanRev() && m.swing.Pos != nil {
+			if m.swing.ExitNow != "" {
+				t.marketClose(ctx, m, m.swing.ExitNow)
+			} else {
+				t.placeTP(ctx, m) // the take profit follows the middle band
+			}
 		}
 		t.syncEntries(ctx, m)
 	}
@@ -506,7 +538,7 @@ func (t *Trader) onBar(ctx context.Context, m *market) {
 
 // summary is one line about every symbol, for bar_log: summary.
 func (t *Trader) summary() string {
-	var long, short, pos, atrOff, blocked, noSlot int
+	var long, short, pos, atrOff, blocked, noSlot, ranging int
 	for _, m := range t.markets {
 		if t.Live {
 			if m.entry[0] != nil {
@@ -532,6 +564,9 @@ func (t *Trader) summary() string {
 		if m.blocked != "" {
 			blocked++
 		}
+		if m.swing.MR.Range {
+			ranging++
+		}
 		if t.Live && m.noSlot && !m.holdsSlots() {
 			noSlot++
 		}
@@ -542,6 +577,15 @@ func (t *Trader) summary() string {
 	}
 	s := fmt.Sprintf("%s 收盘汇总 (%d 个品种): %s 多 %d / 空 %d，持仓 %d，ATR 不在区间 %d，暂停 %d",
 		t.Cfg.Interval, len(t.markets), what, long, short, pos, atrOff, blocked)
+	if t.meanRev() {
+		s += fmt.Sprintf("，震荡中 %d", ranging)
+		if t.btcBlock != 0 {
+			s += fmt.Sprintf("，BTC 异动暂停%s单", sideName(t.btcBlock))
+		}
+		if t.halted() {
+			s += "，今日亏损次数已满停止开仓"
+		}
+	}
 	if t.Live {
 		s += fmt.Sprintf("，条件单名额剩 %d/%d", max(t.slotsFree(), 0), t.Cfg.MaxAlgoOrders)
 		if noSlot > 0 {
@@ -569,6 +613,14 @@ func (t *Trader) status(m *market) string {
 		if t.Cfg.Chan.Trend {
 			fmt.Fprintf(&b, " %s中枢%s", t.Cfg.EMA.Interval, arrow)
 		}
+	} else if t.meanRev() {
+		mr := sw.MR
+		fmt.Fprintf(&b, " 带 %.6g/%.6g/%.6g ADX %.1f ER %.2f %sADX %.1f", mr.Lower, mr.Mid, mr.Upper, mr.ADX, mr.ER, t.Cfg.EMA.Interval, mr.HTFADX)
+		if mr.Range {
+			b.WriteString(" 震荡✓")
+		} else if mr.Why != "" {
+			fmt.Fprintf(&b, " (%s)", mr.Why)
+		}
 	} else if t.Cfg.EMA.Enabled {
 		fmt.Fprintf(&b, " EMA%d(%s) %s", t.Cfg.EMA.Period, t.Cfg.EMA.Interval, map[int]string{1: "↑", -1: "↓", 0: "→"}[sw.Dir])
 	}
@@ -585,7 +637,8 @@ func (t *Trader) status(m *market) string {
 			if !l.Armed() {
 				return "-"
 			}
-			return fmt.Sprintf("%g", l.Price)
+			p, _ := m.info.Price(l.Price) // as it would be sent
+			return p
 		}
 		fmt.Fprintf(&b, "  多@%s 空@%s", show(sw.BuyStop), show(sw.SellStop))
 	}
@@ -597,6 +650,9 @@ func (t *Trader) status(m *market) string {
 	}
 	if m.blocked != "" {
 		b.WriteString("  [暂停: " + m.blocked + "]")
+	}
+	if m.excluded != "" {
+		b.WriteString("  [不交易: " + m.excluded + "]")
 	}
 	return b.String()
 }
@@ -623,11 +679,15 @@ func (t *Trader) simulate(m *market, at time.Time) {
 	if !ok {
 		return
 	}
+	if t.meanRev() && !(sig.Close && sig.Price == m.price) { // limit fills at the order's price, on the tick grid
+		_, sig.Price = m.info.Price(sig.Price)
+	}
 	if sig.Close {
 		pos := sw.Pos
 		pnl := (sig.Price - pos.Entry) * pos.Qty * float64(pos.Side)
 		sw.Closed()
 		t.logf("[模拟] %s 平%s %g @ %g，%s，盈亏约 %+.2f USDT (未计手续费)", m.symbol, sideName(pos.Side), pos.Qty, sig.Price, sig.Reason, pnl)
+		t.recordExit(context.Background(), pnl)
 		return
 	}
 	_, qty, err := m.info.Quantity(t.entryUSDT(sig.Price, sig.Stop), sig.Price)
@@ -636,7 +696,7 @@ func (t *Trader) simulate(m *market, at time.Time) {
 		sw.Skip(sig.Side)
 		return
 	}
-	sw.OpenedAt(sig.Side, qty, sig.Price, strategy.Level{Pivot: sig.Pivot, Stop: sig.Stop}, time.Now())
+	sw.OpenedAt(sig.Side, qty, sig.Price, strategy.Level{Pivot: sig.Pivot, Stop: sig.Stop, Target: sig.Target}, time.Now())
 	tp := ""
 	if sw.Pos.Target > 0 {
 		tp = fmt.Sprintf(" 止盈 %.6g", sw.Pos.Target)

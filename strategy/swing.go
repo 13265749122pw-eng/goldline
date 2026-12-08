@@ -55,6 +55,11 @@ type Swing struct {
 	Dir    int     // EMA slope: +1 up, -1 down, 0 flat or unknown
 
 	Chan ChanStructure // trading interval structure (Mode chan)
+
+	// Mode meanrev
+	MR       MeanRevState // indicators of the last bar
+	ExitNow  string       // why the position must be closed at market now, empty when not
+	LastExit time.Time    // when the last position was closed
 }
 
 type SwingParams struct {
@@ -76,8 +81,9 @@ type SwingParams struct {
 
 	// Mode is "swing" (or empty) for the swing breakout, "chan" for the third
 	// buy/sell points of Chan theory
-	Mode string
-	Chan ChanParams
+	Mode    string
+	Chan    ChanParams
+	MeanRev MeanRevParams
 }
 
 // ChanParams are the parameters of Mode chan.
@@ -101,7 +107,7 @@ func DefaultSwingParams() SwingParams {
 		Frames: 2, StopLoss: 0.002, TrailingMult: 0.5, OncePerPivot: true, Long: true, Short: true,
 		ATRPeriod: 14, ATRMinPct: 0.0015, ATRMaxPct: 0.025,
 		UseEMA: true, EMAPeriod: 50, SlopeBars: 3, FlatEps: 0.0002,
-		Mode: "swing", Chan: DefaultChanParams(),
+		Mode: "swing", Chan: DefaultChanParams(), MeanRev: DefaultMeanRevParams(),
 	}
 }
 
@@ -121,8 +127,10 @@ func (p SwingParams) Validate() error {
 		return fmt.Errorf("ema period and slope_bars must be at least 1")
 	case !p.Long && !p.Short:
 		return fmt.Errorf("long and short are both disabled")
-	case p.Mode != "" && p.Mode != "swing" && p.Mode != "chan":
-		return fmt.Errorf("strategy must be swing or chan")
+	case p.Mode != "" && p.Mode != "swing" && p.Mode != "chan" && p.Mode != "meanrev":
+		return fmt.Errorf("strategy must be swing, chan or meanrev")
+	case p.Mode == "meanrev":
+		return p.MeanRev.validate()
 	case p.Mode == "chan" && p.Chan.MinGap < 2:
 		return fmt.Errorf("chan min_gap must be at least 2")
 	case p.Mode == "chan" && (p.Chan.StopBuffer < 0 || p.Chan.MinStop < 0 || p.Chan.MaxStop < 0 ||
@@ -137,6 +145,9 @@ type Level struct {
 	Price float64
 	Pivot time.Time // open time of the swing bar (chan: of the centre)
 	Stop  float64   // stop of the position it opens; 0: StopLoss from the fill
+	// Target is the take profit of the position it opens (meanrev: the
+	// middle band); 0: TakeProfit from the fill
+	Target float64
 }
 
 func (l Level) Armed() bool { return l.Price > 0 }
@@ -162,6 +173,7 @@ type Signal struct {
 	Price  float64
 	Pivot  time.Time
 	Stop   float64 // entry: the stop of the level, 0 when none
+	Target float64 // entry: the take profit of the level, 0 when none
 	Reason string
 }
 
@@ -222,8 +234,12 @@ func (s *Swing) OnBar(bars, trend []data.Kline) {
 		s.ATRPct = atr[n-1] / last.Close
 		s.ATROK = s.ATRPct >= s.P.ATRMinPct && s.ATRPct <= s.P.ATRMaxPct
 	}
-	if s.P.Mode == "chan" {
+	switch s.P.Mode {
+	case "chan":
 		s.onBarChan(bars, trend)
+		return
+	case "meanrev":
+		s.onBarMeanRev(bars, trend)
 		return
 	}
 	s.Dir = s.emaDirection(trend, last.Close)
@@ -291,6 +307,9 @@ func (s *Swing) allowed(side Side) bool {
 // against the armed levels when flat. canEnter is false outside trading hours.
 // It returns the order to send, if any; the stop is trailed in place.
 func (s *Swing) OnPrice(price float64, canEnter bool) (Signal, bool) {
+	if s.P.Mode == "meanrev" {
+		return s.onPriceMeanRev(price, canEnter)
+	}
 	if p := s.Pos; p != nil {
 		trail := s.Trail()
 		if p.Target > 0 && float64(p.Side)*(price-p.Target) >= 0 {
@@ -334,6 +353,10 @@ func (s *Swing) entryReason(side Side, level float64) string {
 		return fmt.Sprintf("三买: 突破回调高点 %g", level)
 	case s.P.Mode == "chan":
 		return fmt.Sprintf("三卖: 跌破反弹低点 %g", level)
+	case s.P.Mode == "meanrev" && side == Buy:
+		return fmt.Sprintf("均值回归: 限价买在下轨 %.6g", level)
+	case s.P.Mode == "meanrev":
+		return fmt.Sprintf("均值回归: 限价卖在上轨 %.6g", level)
 	case side == Buy:
 		return fmt.Sprintf("突破摆动高点 %g", level)
 	}
@@ -365,10 +388,14 @@ func (s *Swing) OpenedAt(side Side, qty, price float64, lvl Level, at time.Time)
 	if lvl.Stop > 0 && float64(side)*(price-lvl.Stop) > 0 {
 		stop = lvl.Stop
 	}
+	target := s.TargetFor(side, price)
+	if s.P.Mode == "meanrev" {
+		target = s.meanRevTarget(side, price, lvl.Target)
+	}
 	s.Pos = &SwingPosition{
 		Side: side, Qty: qty, Entry: price, Pivot: pivot, Opened: at,
 		Stop: stop, Initial: stop,
-		Target: s.TargetFor(side, price),
+		Target: target,
 	}
 	if side == Buy {
 		s.UsedHigh, s.BuyStop = pivot, Level{}
@@ -388,4 +415,37 @@ func (s *Swing) Skip(side Side) {
 }
 
 // Closed records that the position is gone.
-func (s *Swing) Closed() { s.Pos = nil }
+func (s *Swing) Closed() {
+	s.Pos, s.ExitNow, s.LastExit = nil, "", time.Now()
+}
+
+// onPriceMeanRev is OnPrice of Mode meanrev, with limit order semantics: a
+// resting limit fills at its own price once a trade goes through it (a trade
+// at the price alone may leave it unfilled in the queue).
+func (s *Swing) onPriceMeanRev(price float64, canEnter bool) (Signal, bool) {
+	if p := s.Pos; p != nil {
+		side := float64(p.Side)
+		switch {
+		case s.ExitNow != "":
+			return Signal{Close: true, Side: -p.Side, Price: price, Reason: s.ExitNow}, true
+		case p.Target > 0 && side*(price-p.Target) > 0:
+			return Signal{Close: true, Side: -p.Side, Price: p.Target, Reason: fmt.Sprintf("止盈 (中轨) %.6g", p.Target)}, true
+		case side*(price-p.Stop) <= 0:
+			return Signal{Close: true, Side: -p.Side, Price: price, Reason: s.stopReason()}, true
+		}
+		return Signal{}, false
+	}
+	if !canEnter || !s.ATROK {
+		return Signal{}, false
+	}
+	for _, l := range []struct {
+		side Side
+		lvl  Level
+	}{{Buy, s.BuyStop}, {Sell, s.SellStop}} {
+		if l.lvl.Armed() && float64(l.side)*(l.lvl.Price-price) >= 0 { // touched: market order
+			return Signal{Side: l.side, Price: l.lvl.Price, Pivot: l.lvl.Pivot, Stop: l.lvl.Stop, Target: l.lvl.Target,
+				Reason: s.entryReason(l.side, l.lvl.Price)}, true
+		}
+	}
+	return Signal{}, false
+}

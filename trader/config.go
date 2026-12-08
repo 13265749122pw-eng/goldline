@@ -16,8 +16,9 @@ import (
 
 // Config is the YAML configuration of the swing trader (see config/swing.yaml).
 type Config struct {
-	// Strategy is "swing" (swing breakout, after the MT5 EA) or "chan" (third
-	// buy/sell points of Chan theory, see the chan section)
+	// Strategy is "swing" (swing breakout, after the MT5 EA), "chan" (third
+	// buy/sell points of Chan theory, see the chan section) or "meanrev"
+	// (range mean reversion with maker orders, see the meanrev section)
 	Strategy string `yaml:"strategy"`
 
 	Symbols []string `yaml:"symbols"`
@@ -82,6 +83,9 @@ type Config struct {
 		FixedStop  bool    `yaml:"fixed_stop"`
 	} `yaml:"chan"`
 
+	// MeanRev are the parameters of strategy: meanrev
+	MeanRev MeanRevConfig `yaml:"meanrev"`
+
 	Rest struct {
 		Start string `yaml:"start"`
 		End   string `yaml:"end"`
@@ -104,6 +108,80 @@ type Config struct {
 	} `yaml:"binance"`
 }
 
+// MeanRevConfig is the meanrev section: the strategy's parameters (see
+// strategy.MeanRevParams) and the portfolio limits the trader applies.
+type MeanRevConfig struct {
+	BBPeriod     int           `yaml:"bb_period"`
+	BBMult       float64       `yaml:"bb_mult"`
+	ADXPeriod    int           `yaml:"adx_period"`
+	ADXMax       float64       `yaml:"adx_max"`
+	ADXRiseBars  int           `yaml:"adx_rise_bars"`
+	ADXRise      float64       `yaml:"adx_rise"`
+	ERPeriod     int           `yaml:"er_period"`
+	ERMax        float64       `yaml:"er_max"`
+	HTFADXMax    float64       `yaml:"htf_adx_max"`
+	BWLookback   int           `yaml:"bw_lookback"`
+	BWMinPct     float64       `yaml:"bw_min_pct"`
+	BWExpandBars int           `yaml:"bw_expand_bars"`
+	BWExpandMax  float64       `yaml:"bw_expand_max"`
+	VolZMax      float64       `yaml:"vol_z_max"`
+	KnifeATR     float64       `yaml:"knife_atr"`
+	FundingAvoid time.Duration `yaml:"funding_avoid"`
+	CooldownBars int           `yaml:"cooldown_bars"`
+	VWAP         bool          `yaml:"vwap"`
+	VWAPMult     float64       `yaml:"vwap_mult"`
+	EntryOffset  float64       `yaml:"entry_offset"`
+	MinEdge      float64       `yaml:"min_edge"`
+	StopATR      float64       `yaml:"stop_atr"`
+	MinTP        float64       `yaml:"min_tp"`
+	MaxHoldBars  int           `yaml:"max_hold_bars"`
+	ExitADX      float64       `yaml:"exit_adx"`
+	ExitSigma    float64       `yaml:"exit_sigma"`
+
+	// MaxPerSide caps the long (and the short) positions plus resting
+	// entries across all symbols: altcoins fall together, so many buy
+	// limits fill at once in a crash
+	MaxPerSide int `yaml:"max_per_side"`
+	// BTCSymbol must be in symbols; when it moves more than BTCMove over
+	// BTCBars bars (or within the current bar), no buy is placed while it
+	// falls and no sell while it rises. Empty disables the filter.
+	BTCSymbol string  `yaml:"btc_symbol"`
+	BTCMove   float64 `yaml:"btc_move"`
+	BTCBars   int     `yaml:"btc_bars"`
+	// DailyMaxLosses losing exits in a UTC day stop new entries until the
+	// next day; 0 disables it
+	DailyMaxLosses int `yaml:"daily_max_losses"`
+	// MaxTickPct skips symbols whose price step is coarser than this
+	// fraction of the price; 0 disables it
+	MaxTickPct float64 `yaml:"max_tick_pct"`
+}
+
+func (m MeanRevConfig) params() strategy.MeanRevParams {
+	return strategy.MeanRevParams{
+		BBPeriod: m.BBPeriod, BBMult: m.BBMult,
+		ADXPeriod: m.ADXPeriod, ADXMax: m.ADXMax, ADXRiseBars: m.ADXRiseBars, ADXRise: m.ADXRise,
+		ERPeriod: m.ERPeriod, ERMax: m.ERMax, HTFADXMax: m.HTFADXMax,
+		BWLookback: m.BWLookback, BWMinPct: m.BWMinPct, BWExpandBars: m.BWExpandBars, BWExpandMax: m.BWExpandMax,
+		VolZMax: m.VolZMax, KnifeATR: m.KnifeATR, FundingAvoid: m.FundingAvoid, CooldownBars: m.CooldownBars,
+		VWAP: m.VWAP, VWAPMult: m.VWAPMult, EntryOffset: m.EntryOffset, MinEdge: m.MinEdge,
+		StopATR: m.StopATR, MinTP: m.MinTP, MaxHoldBars: m.MaxHoldBars, ExitADX: m.ExitADX, ExitSigma: m.ExitSigma,
+	}
+}
+
+func defaultMeanRevConfig() MeanRevConfig {
+	p := strategy.DefaultMeanRevParams()
+	return MeanRevConfig{
+		BBPeriod: p.BBPeriod, BBMult: p.BBMult,
+		ADXPeriod: p.ADXPeriod, ADXMax: p.ADXMax, ADXRiseBars: p.ADXRiseBars, ADXRise: p.ADXRise,
+		ERPeriod: p.ERPeriod, ERMax: p.ERMax, HTFADXMax: p.HTFADXMax,
+		BWLookback: p.BWLookback, BWMinPct: p.BWMinPct, BWExpandBars: p.BWExpandBars, BWExpandMax: p.BWExpandMax,
+		VolZMax: p.VolZMax, KnifeATR: p.KnifeATR, FundingAvoid: p.FundingAvoid, CooldownBars: p.CooldownBars,
+		VWAP: p.VWAP, VWAPMult: p.VWAPMult, EntryOffset: p.EntryOffset, MinEdge: p.MinEdge,
+		StopATR: p.StopATR, MinTP: p.MinTP, MaxHoldBars: p.MaxHoldBars, ExitADX: p.ExitADX, ExitSigma: p.ExitSigma,
+		MaxPerSide: 5, BTCSymbol: "BTCUSDT", BTCMove: 0.005, BTCBars: 3, DailyMaxLosses: 5, MaxTickPct: 0.0003,
+	}
+}
+
 func defaultConfig() Config {
 	p := strategy.DefaultSwingParams()
 	var c Config
@@ -111,6 +189,7 @@ func defaultConfig() Config {
 	c.OrderUSDT = 100
 	c.OrderPrefix = "gl"
 	cp := p.Chan
+	c.MeanRev = defaultMeanRevConfig()
 	c.Chan.MinGap, c.Chan.StopBuffer, c.Chan.MinStop, c.Chan.MaxStop, c.Chan.Trend = cp.MinGap, cp.StopBuffer, cp.MinStop, cp.MaxStop, cp.Trend
 	c.MaxAlgoOrders = 100
 	c.BarLog = "all"
@@ -190,6 +269,17 @@ func (c Config) validate() error {
 	if _, _, err := c.restWindow(); err != nil {
 		return err
 	}
+	if c.Strategy == "meanrev" {
+		m := c.MeanRev
+		switch {
+		case m.MaxPerSide < 1:
+			return fmt.Errorf("meanrev max_per_side must be at least 1")
+		case m.BTCMove < 0 || m.BTCBars < 1 || m.DailyMaxLosses < 0 || m.MaxTickPct < 0:
+			return fmt.Errorf("meanrev btc_move / btc_bars / daily_max_losses / max_tick_pct are invalid")
+		case m.BTCSymbol != "" && !c.AllSymbols && !contains(c.Symbols, m.BTCSymbol):
+			return fmt.Errorf("meanrev btc_symbol %s must be in symbols (or set btc_symbol: \"\")", m.BTCSymbol)
+		}
+	}
 	return c.Params().Validate()
 }
 
@@ -203,7 +293,17 @@ func (c Config) Params() strategy.SwingParams {
 		Mode: c.Strategy,
 		Chan: strategy.ChanParams{MinGap: c.Chan.MinGap, StopBuffer: c.Chan.StopBuffer,
 			MinStop: c.Chan.MinStop, MaxStop: c.Chan.MaxStop, Trend: c.Chan.Trend, FixedStop: c.Chan.FixedStop},
+		MeanRev: c.MeanRev.params(),
 	}
+}
+
+func contains(list []string, s string) bool {
+	for _, v := range list {
+		if v == s {
+			return true
+		}
+	}
+	return false
 }
 
 func (c Config) intervals() (main, trend time.Duration) {

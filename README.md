@@ -23,14 +23,17 @@ main.go, live.go     命令行: backtest / download / ticks / live
 logfile.go           日志同时输出到控制台和 var/log/goldline-<日期>.log (每天一个文件，追加写入)
 swing.go             命令行: swing (实时交易)
 trader/              摆动突破的实盘引擎: 配置、K 线合成、下单、持仓核对、状态保存
-binance/             币安合约 REST: K 线、交易规则、市价单、持仓 (签名)
+binance/             币安合约 REST: K 线、交易规则、市价单、限价单、条件单、持仓 (签名)
 config/swing.yaml    swing 的配置 (摆动突破)
 config/chan.yaml     swing 的配置 (缠论三买三卖，strategy: chan)
+config/meanrev.yaml  swing 的配置 (区间均值回归，strategy: meanrev)
 data/                K 线的读取、写入、周期合成 (1m → 任意周期)、下载; 逐笔成交的下载和读取 (ticks.go)
 strategy/turtle.go   海龟策略本身: 只看 K 线和权益, 输出市价单
 strategy/atr.go      ATR (Wilder 平滑)
 strategy/swing.go    摆动突破策略 (思路来自 Swing_Breakout_30min.mq5)
 strategy/chan.go     缠论结构 (包含处理、分型、笔、中枢) 和三买三卖 (思路来自 chan.py)
+strategy/meanrev.go  区间均值回归: 布林带、ADX、效率比、VWAP、震荡过滤、入场和出场
+trader/meanrev.go    均值回归的下单方式 (触价市价入场、maker 止盈) 和组合风控 (每边上限、BTC 过滤、每日熔断)
 strategy/indicators.go  cinar/indicator 的 ATR、EMA 封装 (切片进、切片出)
 stream/              币安实时逐笔 (WebSocket): 多品种一条连接、自动重连、按 ID 补齐缺口
 data/series.go       由历史 K 线 + 实时逐笔流式合成任意周期的 K 线
@@ -192,6 +195,29 @@ go run . swing -config config/chan.yaml -live    # 真实下单
 和 swing.yaml 同时跑在一个账户上时: `order_prefix` 不同 (`gc` / `gl`)，两边互不接管、不撤对方的单，对方的条件单计入条件单名额。但单向持仓下同一个品种两边都开仓会互相抵消，所以同时跑时两边的 `symbols` 不要重叠。状态文件也是分开的 (`var/chan-state.json`)。
 
 没有做的: 大级别出现一类卖点时提前平仓、二类买卖点、区间套。结构判断都等分型确认，信号比 chan.py 事后看到的买卖点晚一两根 K 线，这是实时交易必须付出的代价。
+
+## 区间均值回归策略 (`strategy: meanrev`)
+
+在震荡里低买高卖。入场用 `TAKE_PROFIT_MARKET` 条件单: 价格一碰到价位就市价 (taker) 整笔成交；止盈用只做 maker 的限价单 (GTX)；止损仍用 `STOP_MARKET`:
+
+```bash
+go run . swing -config config/meanrev.yaml          # 模拟
+go run . swing -config config/meanrev.yaml -live    # 真实下单
+```
+
+规则 (代码在 `strategy/meanrev.go` 和 `trader/meanrev.go`，参数在 `config/meanrev.yaml` 的 `meanrev` 段，每个参数都有注释):
+
+1. **震荡判断**，全部满足才挂单: 5m ADX < `adx_max` 且没在上升；效率比 < `er_max`；大周期 (`ema.interval`) ADX < `htf_adx_max`；布林带宽不在最近 `bw_lookback` 根里最窄的 `bw_min_pct`，也没在快速扩张；成交量没有异常放大 (`vol_z_max`)；最后一根振幅不超过 `knife_atr` 倍 ATR；不在资金费率结算 (UTC 0/8/16 点) 前后 `funding_avoid`；这个品种平仓后已过 `cooldown_bars` 根。
+2. **入场**: 买价 = 布林下轨和当日 VWAP 下方 `vwap_mult` σ 中更低的，且至少比收盘价低 `entry_offset`；卖价反过来。到中轨不足 `min_edge` (默认 0.4%) 时不挂，赚的不够手续费。每根 K 线收盘按新价位撤单重挂；只有成交后用的止损止盈变了时不改单。
+3. **出场**: 止盈 = 中轨 (至少离开仓价 `min_tp`)，只减仓的 maker 限价单，每根 K 线跟着中轨移动；止损 = 入场价外 `stop_atr` 倍 ATR；**时间止损**: 持有 `max_hold_bars` 根还没回到中轨，收盘市价平仓；**震荡结束**: ADX 升破 `exit_adx` 或收盘越过 `exit_sigma` 倍标准差 (不利方向)，收盘市价平仓。
+4. **组合风控**: 多单 (持仓 + 挂着的买单) 合计最多 `max_per_side` 个，空单同样，因为山寨币会一起跌，一次急跌会同时打穿很多买单；`btc_symbol` 在 `btc_bars` 根 K 线内 (或本根 K 线内) 跌超 `btc_move` 时，所有品种撤掉并暂停买单 (急涨时暂停卖单)；当天 (UTC) 亏损平仓 `daily_max_losses` 次后停止开新仓；价格跳动超过价格 `max_tick_pct` 的品种启动时就排除。
+5. **仓位**: `risk_usdt` 按 ATR 止损距离算开仓价值，最多 `order_usdt`。
+
+模拟模式: 入场价格**碰到**价位就算成交，成交价按价位算 (实盘市价单会有一点滑点)；止盈是限价单，价格**穿过**止盈价才算成交。
+
+和其他配置同时跑在一个账户上时 `order_prefix` 不同 (`mr`)，但 `symbols` 不要和它们重叠。限价单不占条件单名额，只有止损单占。
+
+没有做的: 分两档挂单、盘口买卖量过滤、美国数据公布时间表 (可以用 `rest` 时段手动避开)。每日亏损次数只记在内存里，重启后从 0 开始。
 
 ## 日志文件
 

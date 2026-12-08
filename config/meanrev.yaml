@@ -1,0 +1,161 @@
+# 区间均值回归策略 (震荡里低买高卖，价格碰到价位就市价入场，止盈用只做 maker 的限价单)
+#   go run . swing -config config/meanrev.yaml          模拟: 用实时行情跑策略，不下单
+#   go run . swing -config config/meanrev.yaml -live    真实下单 (需要 API key)
+#
+# 规则 (5m 交易，1h 做大周期过滤):
+#   1. 先判断是不是震荡 (下面 meanrev 里的条件全部满足才挂单):
+#      5m ADX < 20 且没在上升、效率比 < 0.3、1h ADX < 25、布林带宽不在收窄末端也没在扩张、
+#      成交量没有异常放大、最后一根 K 线振幅不超过 2 倍 ATR、不在资金费率结算前后、不在平仓后的冷却期。
+#   2. 入场: 在布林下轨 (和 VWAP 下方 1σ 取更低的) 挂 TAKE_PROFIT_MARKET 买单: 价格一碰到就市价
+#      (taker) 整笔成交；上轨挂卖单。每根 K 线收盘按新的布林带撤单重挂。到中轨的距离不足 min_edge 时不挂 (赚的不够手续费)。
+#   3. 出场:
+#      止盈: 中轨，只减仓的 maker 限价单，每根 K 线跟着中轨移动 (至少离开仓价 min_tp)；
+#      止损: 开仓价外 stop_atr 倍 ATR，STOP_MARKET (保证能出场)；
+#      时间止损: 持有 max_hold_bars 根 K 线还没回到中轨，收盘市价平仓；
+#      震荡结束: ADX 升破 exit_adx，或收盘越过 exit_sigma 倍标准差 (对持仓不利的方向)，收盘市价平仓。
+#   4. 组合风控: 多单 (持仓 + 挂单) 最多 max_per_side 个、空单同样；BTC 急跌时全部品种暂停买单
+#      (急涨时暂停卖单)；当天 (UTC) 亏损平仓 daily_max_losses 次后停止开新仓。
+#
+# 手续费: maker 0.02%，taker 0.05%。入场是 taker: 止盈成交时来回 0.07%，止损 / 时间止损时 0.10%。
+# 入场单和止损单都是条件单，占用条件单名额 (max_algo_orders)。
+#
+# 和 swing.yaml、chan.yaml 可以同时跑在一个账户上 (order_prefix 不同)，但同一品种两边都开仓
+# 会在单向持仓里互相抵消，所以同时跑时品种不要重叠。
+
+strategy: meanrev
+
+# 只做流动性最好的品种: 均值回归每单赚得少，价差和滑点影响大。
+# 币安主网 24h 成交额靠前的加密货币和黄金 (2026-12-08 选取)。
+# 启动时会跳过价格跳动 (tick) 超过价格 meanrev.max_tick_pct 的品种。
+symbols: [
+  BTCUSDT, ETHUSDT, ZECUSDT, SOLUSDT, STRKUSDT, XRPUSDT, HYPEUSDT, CKBUSDT,
+  BNBUSDT, DOGEUSDT, NVDAUSDT, NEARUSDT, 1000PEPEUSDT, ALGOUSDT, MSTRUSDT, XAUUSDT,
+  SKHYNIXUSDT, SUIUSDT, ADAUSDT, ENAUSDT, KORUUSDT, LINKUSDT, MUUSDT, UNIUSDT,
+  QQQUSDT, BCHUSDT, CRCLUSDT, TAOUSDT, WLDUSDT, FIGHTUSDT, MEMEUSDT, TRUMPUSDT,
+  HBARUSDT, LTCUSDT, INJUSDT, AAVEUSDT, XLMUSDT, ARBUSDT, POWERUSDT, XAGUSDT,
+  XMRUSDT, AVAXUSDT, WLFIUSDT, AVAAIUSDT, XPLUSDT, FILUSDT, TRXUSDT, SPCXUSDT,
+  SPYUSDT, ZKUSDT, 1000XECUSDT, APTUSDT, GOOGLUSDT, VVVUSDT, BULLAUSDT, ONDOUSDT,
+  DOTUSDT, RIVERUSDT, COINUSDT, 1000SHIBUSDT, AKEUSDT, PAXGUSDT, ASTERUSDT, ZROUSDT,
+  BLESSUSDT, FETUSDT, QNTUSDT, EULUSDT, COMPUSDT, IDOLUSDT, CRVUSDT, BIGTIMEUSDT,
+  OPUSDT, JELLYJELLYUSDT, PENGUUSDT, ETCUSDT, FARTCOINUSDT, SAMSUNGUSDT, USELESSUSDT, INTCUSDT,
+  ACTUSDT, METUSDT, JUPUSDT, TIAUSDT, TSLAUSDT, XVGUSDT, DASHUSDT, ESPORTSUSDT,
+  VANAUSDT, RAYSOLUSDT, ETHFIUSDT, 1000BONKUSDT, JCTUSDT, PROMUSDT, WIFUSDT, ZETAUSDT,
+  RENDERUSDT, KAVAUSDT, INITUSDT, APEUSDT, AEROUSDT, MERLUSDT, EIGENUSDT, MONUSDT,
+  MORPHOUSDT, SEIUSDT, HOODUSDT, LDOUSDT, ATOMUSDT, ARIAUSDT, NIGHTUSDT, VIRTUALUSDT,
+  NAORISUSDT, STABLEUSDT, MAGICUSDT, PYTHUSDT, 牛来USDT, ZEREBROUSDT, LABUSDT, FHEUSDT,
+  STXUSDT, ORDIUSDT, BERAUSDT, SPACEUSDT, METAUSDT, SKYUSDT, BOMEUSDT, IOTAUSDT,
+  GALAUSDT, ONUSDT, POLUSDT, AGTUSDT, ZENUSDT, GRASSUSDT, PENDLEUSDT, SAHARAUSDT,
+  JTOUSDT, AZTECUSDT, MEGAUSDT, AMZNUSDT, SUSDT, CAKEUSDT, BSVUSDT, ESPUSDT,
+  HOTUSDT, SANDUSDT, KASUSDT, 币安人生USDT, ZAMAUSDT, VETUSDT, ARUSDT, PARTIUSDT,
+  KITEUSDT, SWARMSUSDT, PORTALUSDT, MVLLUSDT, ONEUSDT, LINEAUSDT, PNUTUSDT, MUBARAKUSDT,
+  JSTUSDT, BUSDT, 1000FLOKIUSDT, BANKUSDT, CCUSDT, GWEIUSDT, AINUSDT, SENTUSDT,
+  GIGGLEUSDT, ICNTUSDT, BEAMXUSDT, 1000LUNCUSDT, PIPPINUSDT, HUMAUSDT, SPXUSDT, WUSDT,
+  WOOUSDT, HUSDT, NEIROUSDT, LISTAUSDT, ERAUSDT, RAVEUSDT, ACEUSDT, TAGUSDT,
+  KOMAUSDT, TRBUSDT, AXSUSDT, POLYXUSDT, BEATUSDT, KAITOUSDT, SKYAIUSDT, ENSUSDT,
+  EDUUSDT, BTRUSDT, LSKUSDT, BTCDOMUSDT, INXUSDT, PLTRUSDT, CHZUSDT, OPENAIUSDT
+]
+all_symbols: false
+exclude_symbols: []
+
+# K 线收盘时的日志: all = 每个品种一行 (带布林带、ADX、是否震荡)；summary = 一行汇总 + 有持仓的品种
+bar_log: summary
+
+# 每单最多开多少 USDT
+order_usdt: 10000
+# 每单止损时大约亏多少 USDT: 开仓价值 = risk_usdt / 止损距离 (1 倍 ATR)，最多 order_usdt。
+# 例: 止损距离 0.3% → 开 6667 USDT；0.15% → 封顶 10000 USDT (亏 15)。0 = 固定 order_usdt。
+risk_usdt: 20
+# 本程序订单的 client id 前缀 (mre-/mrs-/mrt-/mrc-)，和 swing.yaml 的 gl、chan.yaml 的 gc 区分开
+order_prefix: mr
+# 币安对条件单 (止损) 的上限；本策略只有止损用条件单，入场和止盈是普通限价单
+max_algo_orders: 100
+leverage: 0
+
+interval: 5m
+history: 499
+
+# 均值回归参数
+meanrev:
+  # 布林带: 中轨 = bb_period 根收盘价的均线，上下轨 = 中轨 ± bb_mult 倍标准差
+  bb_period: 20
+  bb_mult: 2
+
+  # —— 震荡判断 (全部满足才挂单) ——
+  adx_period: 14
+  adx_max: 20          # 5m ADX 低于它
+  adx_rise_bars: 3     # 且最近 3 根 K 线里没有升超过 adx_rise 点
+  adx_rise: 1
+  er_period: 20
+  er_max: 0.3          # 效率比 = |20 根净涨跌| / 每根涨跌绝对值之和，低于它说明来回绕
+  htf_adx_max: 25      # 大周期 (ema.interval，1h) 的 ADX 低于它；0 = 不检查
+  bw_lookback: 100     # 布林带宽在最近 100 根里的排名
+  bw_min_pct: 0.1      # 排在最窄的 10% 里不做 (收窄末端常常是突破前的蓄力)
+  bw_expand_bars: 3
+  bw_expand_max: 0.2   # 3 根 K 线里带宽扩张超过 20% 不做 (趋势开始了)
+  vol_z_max: 3         # 最后一根成交量比前 20 根均值高出 3 个标准差以上不做；0 = 不检查
+  knife_atr: 2         # 最后一根振幅超过 2 倍 ATR 不做 (不接飞刀)；0 = 不检查
+  funding_avoid: 10m   # 资金费率结算 (UTC 0/8/16 点) 前后 10 分钟不挂新单；0 = 不检查
+  cooldown_bars: 6     # 平仓后这么多根 K 线内这个品种不再开仓
+
+  # —— 入场 ——
+  vwap: true           # 买价取 布林下轨 和 当日 VWAP 下方 vwap_mult 倍 σ 中更低的 (卖价取更高的)
+  vwap_mult: 1
+  entry_offset: 0.0005 # 买价至少比收盘价低 0.05% (不会挂上就立刻触发)
+  min_edge: 0.004      # 入场价到中轨至少 0.4% 才挂单，否则赚的不够手续费
+
+  # —— 出场 ——
+  stop_atr: 1          # 止损 = 入场价外 1 倍 ATR (atr.period)
+  min_tp: 0.001        # 止盈 = 中轨，但至少离开仓价 0.1%
+  max_hold_bars: 12    # 时间止损: 持有 12 根 (1 小时) 还没回到中轨就市价平仓；0 = 不用
+  exit_adx: 25         # 持仓时 ADX 升破它，市价平仓；0 = 不检查
+  exit_sigma: 3        # 持仓时收盘越过中轨 3 倍标准差 (不利方向)，市价平仓；0 = 不检查
+
+  # —— 组合风控 ——
+  max_per_side: 5      # 多单 (持仓 + 挂单) 合计最多 5 个，空单同样
+  btc_symbol: BTCUSDT  # 必须在 symbols 里；留空 "" 关闭 BTC 过滤
+  btc_move: 0.005      # BTC 3 根 K 线 (或本根 K 线内) 跌超 0.5%: 所有品种撤掉买单、暂停挂买单；涨超同理暂停卖单
+  btc_bars: 3
+  daily_max_losses: 5  # 当天 (UTC) 亏损平仓 5 次后不再开新仓，第二天恢复；0 = 不限制
+  max_tick_pct: 0.0003 # 价格跳动超过价格 0.03% 的品种不交易 (一跳就吃掉 0.4% 利润空间的 7% 以上)；0 = 不检查
+
+# 下面是通用参数。均值回归不用 stop_loss/take_profit 的百分比 (止损按 ATR，止盈是中轨)，
+# stop_loss 只在算不出 ATR 止损时兜底。
+frames: 2
+stop_loss: 0.004
+take_profit: 0
+trailing_mult: 0
+trail_step: 0.0025
+trail_interval: 2s
+once_per_pivot: false
+long: true
+short: true
+
+# 只在 ATR / 价格 处于这个区间时挂单 (太小没波动，太大不像震荡)
+atr:
+  period: 14
+  min_pct: 0.0005
+  max_pct: 0.02
+
+# 均值回归只用 ema.interval 作为大周期 (算 htf_adx_max 的 ADX)，不用 EMA 本身
+ema:
+  enabled: false
+  interval: 1h
+  period: 50
+  slope_bars: 3
+  flat_eps: 0.0002
+
+# 每天不开新仓的时段 (UTC, HH:MM)，可以用来避开美国数据公布 (如 12:25 ~ 14:05)；空 = 不限制
+rest:
+  start: ""
+  end: ""
+
+position_log: 5s
+state_file: var/meanrev-state.json
+
+binance:
+  rest: https://demo-fapi.binance.com
+  ws: wss://fstream.binancefuture.com/market
+  user_ws: ""
+  env_file: .env.local
+  api_key_env: BINANCE_API_KEY
+  api_secret_env: BINANCE_API_SECRET

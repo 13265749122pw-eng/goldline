@@ -1,0 +1,1421 @@
+===== 2026-12-08 17:30:19 启动 goldline swing -config config/meanrev.yaml (pid 47972)
+12-08 17:30:19 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 17:30:20 模拟模式: 不会向币安下单 (加 -live 才会真实下单)
+12-08 17:30:21 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/solusdt@aggTrade/xrpusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/hypeusdt@aggTrade/zecusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/linkusdt@aggTrade/uniusdt@aggTrade/bchusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/ltcusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/avaxusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/aptusdt@aggTrade/dotusdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/etcusdt@aggTrade/hbarusdt@aggTrade/xauusdt@aggTrade
+12-08 17:30:22 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 17:30:22 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.110%，超过 max_tick_pct 0.030%
+12-08 17:30:22 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.048%，超过 max_tick_pct 0.030%
+12-08 17:30:22 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.094%，超过 max_tick_pct 0.030%
+12-08 17:30:22 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 17:30:22 5m 收盘汇总 (30 个品种): 价位 多 0 / 空 0，持仓 0，ATR 不在区间 0，暂停 0，震荡中 1
+===== 2026-12-08 17:30:36 启动 goldline swing -config config/meanrev.yaml -live (pid 48027)
+12-08 17:30:36 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 17:30:38 账户里有 21 张不是本程序的条件单，占用条件单名额 (上限 100)
+12-08 17:30:39 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/solusdt@aggTrade/xrpusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/hypeusdt@aggTrade/zecusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/linkusdt@aggTrade/uniusdt@aggTrade/bchusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/ltcusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/avaxusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/aptusdt@aggTrade/dotusdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/etcusdt@aggTrade/hbarusdt@aggTrade/xauusdt@aggTrade
+12-08 17:30:39 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 17:30:39 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.110%，超过 max_tick_pct 0.030%
+12-08 17:30:39 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.048%，超过 max_tick_pct 0.030%
+12-08 17:30:39 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.094%，超过 max_tick_pct 0.030%
+12-08 17:30:40 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 17:30:40 BNBUSDT 交易所上有不是本程序开的持仓 -22.46 @ 445.08: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 17:30:40 HYPEUSDT 交易所上有不是本程序开的持仓 -167.92 @ 59.549: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 17:30:40 APTUSDT 交易所上有不是本程序开的持仓 -28538.8 @ 0.3504: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 17:30:40 BNBUSDT    5m 收盘 450.99     ATR 0.181%✓ 带 448.921/450.284/451.647 ADX 18.3 ER 0.07 1hADX 9.9 (ADX 上升中 (3 根升了 2.2))  挂单 多@- 空@-  [暂停: 交易所上有不是本程序开的持仓 -22.46 @ 445.08]
+12-08 17:30:40 HYPEUSDT   5m 收盘 59.308     ATR 0.393%✓ 带 58.6031/58.9539/59.3047 ADX 19.5 ER 0.16 1hADX 15.6 (带宽正在扩张)  挂单 多@- 空@-  [暂停: 交易所上有不是本程序开的持仓 -167.92 @ 59.549]
+12-08 17:30:40 APTUSDT    5m 收盘 0.3622     ATR 0.351%✓ 带 0.361204/0.36324/0.365276 ADX 30.6 ER 0.07 1hADX 14.0 (ADX 30.6 ≥ 20)  挂单 多@- 空@-  [暂停: 交易所上有不是本程序开的持仓 -28538.8 @ 0.3504]
+12-08 17:30:40 5m 收盘汇总 (30 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 0，暂停 3，震荡中 1，条件单名额剩 79/100
+12-08 17:30:41 账户推送: 该环境不支持 ?listenKey= 形式，改用 /ws/<listenKey>
+12-08 17:30:41 持仓 9 个，浮动盈亏合计 -1772.03 USDT | HYPEUSDT 空 +26.42 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.57 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -207.72 (程序未管理) | LISTAUSDT 空 -268.45 (程序未管理) | APTUSDT 空 -342.47 (程序未管理) | STBLUSDT 空 -350.00 (程序未管理) | SAMSUNGUSDT 空 -356.15 (程序未管理)
+12-08 17:30:41 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 17:30:46 持仓 9 个，浮动盈亏合计 -1771.39 USDT | HYPEUSDT 空 +26.81 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.44 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -207.63 (程序未管理) | LISTAUSDT 空 -268.45 (程序未管理) | APTUSDT 空 -342.47 (程序未管理) | STBLUSDT 空 -350.00 (程序未管理) | SAMSUNGUSDT 空 -356.12 (程序未管理)
+12-08 17:30:51 持仓 9 个，浮动盈亏合计 -1777.47 USDT | COWUSDT 多 +23.81 (程序未管理) | HYPEUSDT 空 +23.37 (程序未管理) | BNBUSDT 空 -134.76 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -207.63 (程序未管理) | LISTAUSDT 空 -269.37 (程序未管理) | APTUSDT 空 -342.92 (程序未管理) | STBLUSDT 空 -350.00 (程序未管理) | SAMSUNGUSDT 空 -356.08 (程序未管理)
+12-08 17:30:56 持仓 9 个，浮动盈亏合计 -1769.56 USDT | HYPEUSDT 空 +24.77 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -135.88 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -207.49 (程序未管理) | LISTAUSDT 空 -269.84 (程序未管理) | STBLUSDT 空 -339.68 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -356.04 (程序未管理)
+12-08 17:31:02 持仓 9 个，浮动盈亏合计 -1770.72 USDT | HYPEUSDT 空 +26.18 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -136.56 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -206.35 (程序未管理) | LISTAUSDT 空 -269.88 (程序未管理) | STBLUSDT 空 -340.23 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -356.00 (程序未管理)
+12-08 17:31:07 持仓 9 个，浮动盈亏合计 -1765.29 USDT | HYPEUSDT 空 +29.22 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -136.56 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -205.62 (程序未管理) | LISTAUSDT 空 -269.88 (程序未管理) | STBLUSDT 空 -341.10 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -355.96 (程序未管理)
+12-08 17:31:13 持仓 9 个，浮动盈亏合计 -1754.10 USDT | HYPEUSDT 空 +32.24 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -135.75 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -201.55 (程序未管理) | LISTAUSDT 空 -269.94 (程序未管理) | APTUSDT 空 -341.47 (程序未管理) | STBLUSDT 空 -341.62 (程序未管理) | SAMSUNGUSDT 空 -355.92 (程序未管理)
+12-08 17:31:18 持仓 9 个，浮动盈亏合计 -1755.92 USDT | HYPEUSDT 空 +32.19 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -134.09 (程序未管理) | VETUSDT 空 -163.50 (程序未管理) | OGUSDT 空 -201.55 (程序未管理) | LISTAUSDT 空 -269.94 (程序未管理) | STBLUSDT 空 -341.62 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -355.90 (程序未管理)
+12-08 17:31:23 持仓 9 个，浮动盈亏合计 -1757.05 USDT | HYPEUSDT 空 +32.58 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -134.09 (程序未管理) | VETUSDT 空 -163.50 (程序未管理) | OGUSDT 空 -202.99 (程序未管理) | LISTAUSDT 空 -267.70 (程序未管理) | STBLUSDT 空 -343.97 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -355.87 (程序未管理)
+12-08 17:31:29 持仓 9 个，浮动盈亏合计 -1763.37 USDT | HYPEUSDT 空 +32.24 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.64 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -203.27 (程序未管理) | LISTAUSDT 空 -267.73 (程序未管理) | STBLUSDT 空 -346.89 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.83 (程序未管理)
+12-08 17:31:35 持仓 9 个，浮动盈亏合计 -1753.36 USDT | HYPEUSDT 空 +32.07 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.17 (程序未管理) | VETUSDT 空 -163.55 (程序未管理) | OGUSDT 空 -203.70 (程序未管理) | LISTAUSDT 空 -267.73 (程序未管理) | STBLUSDT 空 -337.14 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.78 (程序未管理)
+12-08 17:31:41 持仓 9 个，浮动盈亏合计 -1753.93 USDT | HYPEUSDT 空 +33.58 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.19 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -204.00 (程序未管理) | LISTAUSDT 空 -267.71 (程序未管理) | STBLUSDT 空 -338.62 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.73 (程序未管理)
+12-08 17:31:46 持仓 9 个，浮动盈亏合计 -1755.41 USDT | HYPEUSDT 空 +33.58 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -132.61 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -204.00 (程序未管理) | LISTAUSDT 空 -267.74 (程序未管理) | STBLUSDT 空 -340.68 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.71 (程序未管理)
+12-08 17:31:51 持仓 9 个，浮动盈亏合计 -1758.49 USDT | HYPEUSDT 空 +33.49 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.64 (程序未管理) | VETUSDT 空 -163.87 (程序未管理) | OGUSDT 空 -204.00 (程序未管理) | LISTAUSDT 空 -267.71 (程序未管理) | STBLUSDT 空 -342.73 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.67 (程序未管理)
+12-08 17:31:57 持仓 9 个，浮动盈亏合计 -1764.23 USDT | HYPEUSDT 空 +31.90 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -136.78 (程序未管理) | VETUSDT 空 -163.89 (程序未管理) | OGUSDT 空 -204.00 (程序未管理) | LISTAUSDT 空 -268.47 (程序未管理) | STBLUSDT 空 -343.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.62 (程序未管理)
+12-08 17:32:03 持仓 9 个，浮动盈亏合计 -1767.41 USDT | HYPEUSDT 空 +29.22 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.70 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -205.16 (程序未管理) | LISTAUSDT 空 -268.45 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.59 (程序未管理)
+12-08 17:32:09 持仓 9 个，浮动盈亏合计 -1769.23 USDT | HYPEUSDT 空 +28.21 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -141.52 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -205.16 (程序未管理) | LISTAUSDT 空 -268.48 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.54 (程序未管理)
+12-08 17:32:14 持仓 9 个，浮动盈亏合计 -1762.91 USDT | HYPEUSDT 空 +29.42 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -138.88 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.45 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.50 (程序未管理)
+12-08 17:32:19 持仓 9 个，浮动盈亏合计 -1765.95 USDT | HYPEUSDT 空 +29.26 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -139.32 (程序未管理) | VETUSDT 空 -168.86 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.45 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.45 (程序未管理)
+12-08 17:32:24 持仓 9 个，浮动盈亏合计 -1761.43 USDT | HYPEUSDT 空 +31.40 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -139.42 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.48 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -355.42 (程序未管理)
+12-08 17:32:30 持仓 9 个，浮动盈亏合计 -1755.65 USDT | HYPEUSDT 空 +33.92 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.38 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.46 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -355.38 (程序未管理)
+12-08 17:32:35 持仓 9 个，浮动盈亏合计 -1756.56 USDT | HYPEUSDT 空 +34.42 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -141.50 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.80 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -355.33 (程序未管理)
+12-08 17:32:41 持仓 9 个，浮动盈亏合计 -1771.37 USDT | HYPEUSDT 空 +34.26 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -143.87 (程序未管理) | VETUSDT 空 -168.86 (程序未管理) | OGUSDT 空 -202.76 (程序未管理) | LISTAUSDT 空 -268.78 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -355.28 (程序未管理)
+12-08 17:32:47 持仓 9 个，浮动盈亏合计 -1779.48 USDT | HYPEUSDT 空 +34.93 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -139.48 (程序未管理) | VETUSDT 空 -168.86 (程序未管理) | OGUSDT 空 -214.76 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -355.24 (程序未管理)
+12-08 17:32:53 持仓 9 个，浮动盈亏合计 -1776.79 USDT | HYPEUSDT 空 +35.77 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.15 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -214.76 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -355.20 (程序未管理)
+12-08 17:32:59 持仓 9 个，浮动盈亏合计 -1781.45 USDT | HYPEUSDT 空 +36.17 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -139.93 (程序未管理) | VETUSDT 空 -168.86 (程序未管理) | OGUSDT 空 -214.76 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -355.15 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:33:04 持仓 9 个，浮动盈亏合计 -1781.72 USDT | HYPEUSDT 空 +32.04 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.82 (程序未管理) | VETUSDT 空 -166.60 (程序未管理) | OGUSDT 空 -212.30 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -355.11 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:33:09 持仓 9 个，浮动盈亏合计 -1780.52 USDT | HYPEUSDT 空 +32.33 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.82 (程序未管理) | VETUSDT 空 -166.80 (程序未管理) | OGUSDT 空 -211.22 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -355.09 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:33:15 持仓 9 个，浮动盈亏合计 -1772.77 USDT | HYPEUSDT 空 +31.93 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.82 (程序未管理) | VETUSDT 空 -166.80 (程序未管理) | OGUSDT 空 -203.09 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -355.05 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:33:21 持仓 9 个，浮动盈亏合计 -1769.43 USDT | HYPEUSDT 空 +29.89 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -140.82 (程序未管理) | VETUSDT 空 -166.95 (程序未管理) | OGUSDT 空 -207.46 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -355.01 (程序未管理)
+12-08 17:33:26 持仓 9 个，浮动盈亏合计 -1769.45 USDT | HYPEUSDT 空 +32.16 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -137.27 (程序未管理) | VETUSDT 空 -166.77 (程序未管理) | OGUSDT 空 -206.53 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.97 (程序未管理)
+12-08 17:33:32 持仓 9 个，浮动盈亏合计 -1766.77 USDT | HYPEUSDT 空 +32.74 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -136.26 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -205.85 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.94 (程序未管理)
+12-08 17:33:37 持仓 9 个，浮动盈亏合计 -1770.44 USDT | HYPEUSDT 空 +31.36 (程序未管理) | COWUSDT 多 +18.67 (程序未管理) | BNBUSDT 空 -135.75 (程序未管理) | VETUSDT 空 -167.52 (程序未管理) | OGUSDT 空 -205.27 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.89 (程序未管理)
+12-08 17:33:43 持仓 9 个，浮动盈亏合计 -1771.62 USDT | HYPEUSDT 空 +30.43 (程序未管理) | COWUSDT 多 +18.67 (程序未管理) | BNBUSDT 空 -136.71 (程序未管理) | VETUSDT 空 -167.32 (程序未管理) | OGUSDT 空 -204.81 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.85 (程序未管理)
+12-08 17:33:48 持仓 9 个，浮动盈亏合计 -1771.09 USDT | HYPEUSDT 空 +30.80 (程序未管理) | COWUSDT 多 +18.44 (程序未管理) | BNBUSDT 空 -136.46 (程序未管理) | VETUSDT 空 -166.85 (程序未管理) | OGUSDT 空 -205.17 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.82 (程序未管理)
+12-08 17:33:54 持仓 9 个，浮动盈亏合计 -1771.18 USDT | HYPEUSDT 空 +29.48 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -137.23 (程序未管理) | VETUSDT 空 -166.45 (程序未管理) | OGUSDT 空 -205.12 (程序未管理) | LISTAUSDT 空 -271.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.78 (程序未管理)
+12-08 17:33:59 持仓 9 个，浮动盈亏合计 -1762.89 USDT | HYPEUSDT 空 +29.82 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -137.01 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -205.51 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.74 (程序未管理)
+12-08 17:34:05 持仓 9 个，浮动盈亏合计 -1759.20 USDT | HYPEUSDT 空 +29.93 (程序未管理) | COWUSDT 多 +19.10 (程序未管理) | BNBUSDT 空 -137.01 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -197.26 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.70 (程序未管理)
+12-08 17:34:11 持仓 9 个，浮动盈亏合计 -1770.61 USDT | HYPEUSDT 空 +28.06 (程序未管理) | COWUSDT 多 +16.83 (程序未管理) | BNBUSDT 空 -137.23 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -195.47 (程序未管理) | LISTAUSDT 空 -269.04 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -354.65 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:34:16 持仓 9 个，浮动盈亏合计 -1758.40 USDT | HYPEUSDT 空 +33.85 (程序未管理) | COWUSDT 多 +16.59 (程序未管理) | BNBUSDT 空 -133.49 (程序未管理) | VETUSDT 空 -166.38 (程序未管理) | OGUSDT 空 -195.47 (程序未管理) | LISTAUSDT 空 -269.01 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.62 (程序未管理)
+12-08 17:34:22 持仓 9 个，浮动盈亏合计 -1743.66 USDT | HYPEUSDT 空 +37.66 (程序未管理) | COWUSDT 多 +16.68 (程序未管理) | BNBUSDT 空 -130.18 (程序未管理) | VETUSDT 空 -164.56 (程序未管理) | OGUSDT 空 -195.47 (程序未管理) | LISTAUSDT 空 -269.04 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.58 (程序未管理)
+12-08 17:34:27 持仓 9 个，浮动盈亏合计 -1757.89 USDT | HYPEUSDT 空 +34.34 (程序未管理) | COWUSDT 多 +16.77 (程序未管理) | BNBUSDT 空 -131.37 (程序未管理) | VETUSDT 空 -164.54 (程序未管理) | OGUSDT 空 -195.47 (程序未管理) | LISTAUSDT 空 -269.04 (程序未管理) | STBLUSDT 空 -343.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.55 (程序未管理)
+12-08 17:34:33 持仓 9 个，浮动盈亏合计 -1758.86 USDT | HYPEUSDT 空 +32.23 (程序未管理) | COWUSDT 多 +19.71 (程序未管理) | BNBUSDT 空 -131.83 (程序未管理) | VETUSDT 空 -164.42 (程序未管理) | OGUSDT 空 -196.97 (程序未管理) | LISTAUSDT 空 -269.05 (程序未管理) | STBLUSDT 空 -343.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.52 (程序未管理)
+12-08 17:34:38 持仓 9 个，浮动盈亏合计 -1756.70 USDT | HYPEUSDT 空 +32.06 (程序未管理) | COWUSDT 多 +19.66 (程序未管理) | BNBUSDT 空 -131.82 (程序未管理) | VETUSDT 空 -164.37 (程序未管理) | OGUSDT 空 -197.87 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.49 (程序未管理)
+12-08 17:34:43 持仓 9 个，浮动盈亏合计 -1755.94 USDT | HYPEUSDT 空 +32.41 (程序未管理) | COWUSDT 多 +19.48 (程序未管理) | BNBUSDT 空 -132.35 (程序未管理) | VETUSDT 空 -164.22 (程序未管理) | OGUSDT 空 -197.87 (程序未管理) | LISTAUSDT 空 -269.05 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.45 (程序未管理)
+12-08 17:34:49 持仓 9 个，浮动盈亏合计 -1760.48 USDT | HYPEUSDT 空 +29.89 (程序未管理) | COWUSDT 多 +19.40 (程序未管理) | BNBUSDT 空 -134.54 (程序未管理) | VETUSDT 空 -164.24 (程序未管理) | OGUSDT 空 -197.87 (程序未管理) | LISTAUSDT 空 -268.82 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.42 (程序未管理)
+12-08 17:34:54 持仓 9 个，浮动盈亏合计 -1764.27 USDT | HYPEUSDT 空 +28.21 (程序未管理) | COWUSDT 多 +19.25 (程序未管理) | BNBUSDT 空 -133.41 (程序未管理) | VETUSDT 空 -164.09 (程序未管理) | OGUSDT 空 -198.11 (程序未管理) | LISTAUSDT 空 -268.98 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -354.41 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:35:00 持仓 9 个，浮动盈亏合计 -1758.76 USDT | HYPEUSDT 空 +30.73 (程序未管理) | COWUSDT 多 +19.04 (程序未管理) | BNBUSDT 空 -131.62 (程序未管理) | VETUSDT 空 -163.79 (程序未管理) | OGUSDT 空 -198.11 (程序未管理) | LISTAUSDT 空 -267.90 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | SAMSUNGUSDT 空 -354.38 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:35:02 5m 收盘汇总 (30 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 0，暂停 3，震荡中 1，条件单名额剩 79/100
+12-08 17:35:06 持仓 9 个，浮动盈亏合计 -1751.19 USDT | HYPEUSDT 空 +31.90 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -133.04 (程序未管理) | VETUSDT 空 -163.62 (程序未管理) | OGUSDT 空 -198.11 (程序未管理) | LISTAUSDT 空 -267.90 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:35:12 持仓 9 个，浮动盈亏合计 -1759.82 USDT | HYPEUSDT 空 +33.05 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -131.62 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -217.30 (程序未管理) | LISTAUSDT 空 -267.87 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.32 (程序未管理)
+12-08 17:35:18 持仓 9 个，浮动盈亏合计 -1756.88 USDT | HYPEUSDT 空 +32.53 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -131.39 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -216.94 (程序未管理) | LISTAUSDT 空 -267.88 (程序未管理) | STBLUSDT 空 -336.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.29 (程序未管理)
+12-08 17:35:24 持仓 9 个，浮动盈亏合计 -1746.02 USDT | HYPEUSDT 空 +35.46 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -130.45 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -216.94 (程序未管理) | LISTAUSDT 空 -267.90 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.27 (程序未管理)
+12-08 17:35:29 持仓 9 个，浮动盈亏合计 -1744.41 USDT | HYPEUSDT 空 +34.74 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -130.63 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -216.94 (程序未管理) | LISTAUSDT 空 -267.91 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.24 (程序未管理)
+12-08 17:35:34 持仓 9 个，浮动盈亏合计 -1746.52 USDT | HYPEUSDT 空 +34.58 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -163.60 (程序未管理) | OGUSDT 空 -216.19 (程序未管理) | LISTAUSDT 空 -267.91 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.21 (程序未管理)
+12-08 17:35:40 持仓 9 个，浮动盈亏合计 -1750.34 USDT | HYPEUSDT 空 +33.91 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -166.85 (程序未管理) | OGUSDT 空 -213.88 (程序未管理) | LISTAUSDT 空 -267.28 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.19 (程序未管理)
+12-08 17:35:46 持仓 9 个，浮动盈亏合计 -1750.57 USDT | HYPEUSDT 空 +31.23 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.33 (程序未管理) | VETUSDT 空 -166.72 (程序未管理) | OGUSDT 空 -211.97 (程序未管理) | LISTAUSDT 空 -267.25 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.16 (程序未管理)
+12-08 17:35:52 持仓 9 个，浮动盈亏合计 -1748.54 USDT | HYPEUSDT 空 +34.14 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -127.66 (程序未管理) | VETUSDT 空 -166.40 (程序未管理) | OGUSDT 空 -210.98 (程序未管理) | LISTAUSDT 空 -267.28 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.14 (程序未管理)
+12-08 17:35:58 持仓 9 个，浮动盈亏合计 -1737.64 USDT | HYPEUSDT 空 +38.38 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.52 (程序未管理) | VETUSDT 空 -166.08 (程序未管理) | OGUSDT 空 -209.66 (程序未管理) | LISTAUSDT 空 -267.28 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.11 (程序未管理)
+12-08 17:36:04 持仓 9 个，浮动盈亏合计 -1748.49 USDT | HYPEUSDT 空 +34.49 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -126.79 (程序未管理) | VETUSDT 空 -165.95 (程序未管理) | OGUSDT 空 -206.96 (程序未管理) | LISTAUSDT 空 -267.26 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | SAMSUNGUSDT 空 -354.09 (程序未管理) | APTUSDT 空 -356.74 (程序未管理)
+12-08 17:36:09 持仓 9 个，浮动盈亏合计 -1726.97 USDT | HYPEUSDT 空 +33.50 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -127.61 (程序未管理) | VETUSDT 空 -165.16 (程序未管理) | OGUSDT 空 -206.96 (程序未管理) | LISTAUSDT 空 -267.29 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.09 (程序未管理)
+12-08 17:36:15 持仓 9 个，浮动盈亏合计 -1726.64 USDT | HYPEUSDT 空 +32.20 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.16 (程序未管理) | VETUSDT 空 -164.34 (程序未管理) | OGUSDT 空 -205.61 (程序未管理) | LISTAUSDT 空 -267.29 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.08 (程序未管理)
+12-08 17:36:21 持仓 9 个，浮动盈亏合计 -1722.26 USDT | HYPEUSDT 空 +31.47 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -158.48 (程序未管理) | OGUSDT 空 -205.87 (程序未管理) | LISTAUSDT 空 -267.26 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:27 持仓 9 个，浮动盈亏合计 -1727.55 USDT | HYPEUSDT 空 +29.10 (程序未管理) | COWUSDT 多 +19.27 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -156.89 (程序未管理) | OGUSDT 空 -205.83 (程序未管理) | LISTAUSDT 空 -267.26 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:32 持仓 9 个，浮动盈亏合计 -1730.67 USDT | HYPEUSDT 空 +27.50 (程序未管理) | COWUSDT 多 +22.25 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.78 (程序未管理) | LISTAUSDT 空 -267.29 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:38 持仓 9 个，浮动盈亏合计 -1726.27 USDT | COWUSDT 多 +23.81 (程序未管理) | HYPEUSDT 空 +23.60 (程序未管理) | BNBUSDT 空 -128.64 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.75 (程序未管理) | LISTAUSDT 空 -267.27 (程序未管理) | STBLUSDT 空 -308.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:43 持仓 9 个，浮动盈亏合计 -1729.55 USDT | HYPEUSDT 空 +24.26 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.59 (程序未管理) | LISTAUSDT 空 -267.16 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:49 持仓 9 个，浮动盈亏合计 -1728.34 USDT | HYPEUSDT 空 +25.30 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -128.70 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.40 (程序未管理) | LISTAUSDT 空 -267.17 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.07 (程序未管理)
+12-08 17:36:55 持仓 9 个，浮动盈亏合计 -1733.29 USDT | HYPEUSDT 空 +25.67 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -126.45 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.97 (程序未管理) | LISTAUSDT 空 -267.17 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.08 (程序未管理)
+12-08 17:37:01 持仓 9 个，浮动盈亏合计 -1730.04 USDT | HYPEUSDT 空 +27.39 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.10 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.78 (程序未管理) | LISTAUSDT 空 -267.17 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.09 (程序未管理)
+12-08 17:37:07 持仓 9 个，浮动盈亏合计 -1727.62 USDT | HYPEUSDT 空 +28.48 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.10 (程序未管理) | VETUSDT 空 -160.64 (程序未管理) | OGUSDT 空 -205.54 (程序未管理) | LISTAUSDT 空 -267.20 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.10 (程序未管理)
+12-08 17:37:13 持仓 9 个，浮动盈亏合计 -1731.19 USDT | HYPEUSDT 空 +28.03 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.01 (程序未管理) | OGUSDT 空 -205.23 (程序未管理) | LISTAUSDT 空 -267.17 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.11 (程序未管理)
+12-08 17:37:18 持仓 9 个，浮动盈亏合计 -1737.62 USDT | HYPEUSDT 空 +27.71 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.23 (程序未管理) | LISTAUSDT 空 -267.17 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.12 (程序未管理)
+12-08 17:37:24 持仓 9 个，浮动盈亏合计 -1738.92 USDT | HYPEUSDT 空 +27.08 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.04 (程序未管理) | LISTAUSDT 空 -268.02 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.13 (程序未管理)
+12-08 17:37:30 持仓 9 个，浮动盈亏合计 -1733.76 USDT | HYPEUSDT 空 +29.22 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -204.86 (程序未管理) | LISTAUSDT 空 -268.02 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.14 (程序未管理)
+12-08 17:37:35 持仓 9 个，浮动盈亏合计 -1734.34 USDT | HYPEUSDT 空 +29.39 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.57 (程序未管理) | LISTAUSDT 空 -268.05 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.16 (程序未管理)
+12-08 17:37:41 持仓 9 个，浮动盈亏合计 -1729.54 USDT | HYPEUSDT 空 +29.05 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.33 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.30 (程序未管理) | LISTAUSDT 空 -267.31 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.17 (程序未管理)
+12-08 17:37:46 持仓 9 个，浮动盈亏合计 -1727.49 USDT | HYPEUSDT 空 +30.39 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -124.88 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.02 (程序未管理) | LISTAUSDT 空 -267.31 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -353.88 (程序未管理) | SAMSUNGUSDT 空 -354.18 (程序未管理)
+12-08 17:37:52 持仓 9 个，浮动盈亏合计 -1722.73 USDT | HYPEUSDT 空 +32.41 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -125.01 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -205.02 (程序未管理) | LISTAUSDT 空 -267.29 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.20 (程序未管理)
+12-08 17:37:57 持仓 9 个，浮动盈亏合计 -1723.72 USDT | HYPEUSDT 空 +31.19 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -124.96 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -204.79 (程序未管理) | LISTAUSDT 空 -267.32 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -351.03 (程序未管理) | SAMSUNGUSDT 空 -354.21 (程序未管理)
+12-08 17:38:02 持仓 9 个，浮动盈亏合计 -1719.71 USDT | HYPEUSDT 空 +29.05 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.97 (程序未管理) | VETUSDT 空 -161.41 (程序未管理) | OGUSDT 空 -202.47 (程序未管理) | LISTAUSDT 空 -267.32 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.23 (程序未管理)
+12-08 17:38:08 持仓 9 个，浮动盈亏合计 -1723.19 USDT | HYPEUSDT 空 +33.06 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -121.88 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -202.56 (程序未管理) | LISTAUSDT 空 -267.32 (程序未管理) | STBLUSDT 空 -326.96 (程序未管理) | APTUSDT 空 -348.17 (程序未管理) | SAMSUNGUSDT 空 -354.24 (程序未管理)
+12-08 17:38:13 持仓 9 个，浮动盈亏合计 -1718.87 USDT | HYPEUSDT 空 +35.00 (程序未管理) | COWUSDT 多 +24.82 (程序未管理) | BNBUSDT 空 -122.38 (程序未管理) | VETUSDT 空 -159.23 (程序未管理) | OGUSDT 空 -202.65 (程序未管理) | LISTAUSDT 空 -267.32 (程序未管理) | STBLUSDT 空 -327.54 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.25 (程序未管理)
+12-08 17:38:18 持仓 9 个，浮动盈亏合计 -1724.92 USDT | HYPEUSDT 空 +32.98 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.99 (程序未管理) | VETUSDT 空 -160.02 (程序未管理) | OGUSDT 空 -202.83 (程序未管理) | LISTAUSDT 空 -267.30 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.26 (程序未管理)
+12-08 17:38:23 持仓 9 个，浮动盈亏合计 -1725.51 USDT | HYPEUSDT 空 +34.44 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.79 (程序未管理) | VETUSDT 空 -160.19 (程序未管理) | OGUSDT 空 -202.83 (程序未管理) | LISTAUSDT 空 -268.35 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.27 (程序未管理)
+12-08 17:38:28 持仓 9 个，浮动盈亏合计 -1719.84 USDT | HYPEUSDT 空 +35.18 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.70 (程序未管理) | VETUSDT 空 -159.87 (程序未管理) | OGUSDT 空 -202.92 (程序未管理) | LISTAUSDT 空 -268.38 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -340.68 (程序未管理) | SAMSUNGUSDT 空 -354.28 (程序未管理)
+12-08 17:38:34 持仓 9 个，浮动盈亏合计 -1714.91 USDT | HYPEUSDT 空 +38.74 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.22 (程序未管理) | VETUSDT 空 -159.87 (程序未管理) | OGUSDT 空 -203.01 (程序未管理) | LISTAUSDT 空 -268.38 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -340.68 (程序未管理) | SAMSUNGUSDT 空 -354.30 (程序未管理)
+12-08 17:38:39 持仓 9 个，浮动盈亏合计 -1719.28 USDT | HYPEUSDT 空 +35.84 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.32 (程序未管理) | VETUSDT 空 -159.55 (程序未管理) | OGUSDT 空 -205.01 (程序未管理) | LISTAUSDT 空 -267.83 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -340.91 (程序未管理) | SAMSUNGUSDT 空 -354.30 (程序未管理)
+12-08 17:38:45 持仓 9 个，浮动盈亏合计 -1722.34 USDT | HYPEUSDT 空 +34.03 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.61 (程序未管理) | VETUSDT 空 -160.54 (程序未管理) | OGUSDT 空 -205.11 (程序未管理) | LISTAUSDT 空 -267.83 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -340.78 (程序未管理) | SAMSUNGUSDT 空 -354.32 (程序未管理)
+12-08 17:38:50 持仓 9 个，浮动盈亏合计 -1716.65 USDT | HYPEUSDT 空 +34.16 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.92 (程序未管理) | VETUSDT 空 -160.02 (程序未管理) | OGUSDT 空 -205.14 (程序未管理) | LISTAUSDT 空 -267.83 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -342.38 (程序未管理) | SAMSUNGUSDT 空 -354.33 (程序未管理)
+12-08 17:38:56 持仓 9 个，浮动盈亏合计 -1722.01 USDT | HYPEUSDT 空 +38.70 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.36 (程序未管理) | VETUSDT 空 -159.47 (程序未管理) | OGUSDT 空 -205.17 (程序未管理) | LISTAUSDT 空 -267.86 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.34 (程序未管理)
+12-08 17:39:01 持仓 9 个，浮动盈亏合计 -1717.90 USDT | HYPEUSDT 空 +36.54 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.63 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.30 (程序未管理) | LISTAUSDT 空 -267.84 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -339.22 (程序未管理) | SAMSUNGUSDT 空 -354.34 (程序未管理)
+12-08 17:39:07 持仓 9 个，浮动盈亏合计 -1712.95 USDT | HYPEUSDT 空 +35.22 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.93 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.30 (程序未管理) | LISTAUSDT 空 -267.87 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -339.61 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:39:12 持仓 9 个，浮动盈亏合计 -1716.13 USDT | HYPEUSDT 空 +34.95 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -124.04 (程序未管理) | VETUSDT 空 -158.93 (程序未管理) | OGUSDT 空 -205.28 (程序未管理) | LISTAUSDT 空 -267.84 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -342.47 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:39:17 持仓 9 个，浮动盈亏合计 -1712.00 USDT | HYPEUSDT 空 +36.19 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -121.79 (程序未管理) | VETUSDT 空 -158.28 (程序未管理) | OGUSDT 空 -205.25 (程序未管理) | LISTAUSDT 空 -267.87 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -342.47 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:39:23 持仓 9 个，浮动盈亏合计 -1718.41 USDT | HYPEUSDT 空 +34.83 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.39 (程序未管理) | VETUSDT 空 -157.76 (程序未管理) | OGUSDT 空 -205.22 (程序未管理) | LISTAUSDT 空 -270.00 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:39:28 持仓 9 个，浮动盈亏合计 -1714.87 USDT | HYPEUSDT 空 +36.01 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -122.72 (程序未管理) | VETUSDT 空 -156.82 (程序未管理) | OGUSDT 空 -205.18 (程序未管理) | LISTAUSDT 空 -268.29 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.36 (程序未管理)
+12-08 17:39:34 持仓 9 个，浮动盈亏合计 -1722.06 USDT | HYPEUSDT 空 +35.87 (程序未管理) | COWUSDT 多 +23.81 (程序未管理) | BNBUSDT 空 -123.25 (程序未管理) | VETUSDT 空 -156.37 (程序未管理) | OGUSDT 空 -205.15 (程序未管理) | LISTAUSDT 空 -268.29 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.36 (程序未管理)
+12-08 17:39:40 持仓 9 个，浮动盈亏合计 -1731.00 USDT | HYPEUSDT 空 +34.66 (程序未管理) | COWUSDT 多 +15.47 (程序未管理) | BNBUSDT 空 -122.69 (程序未管理) | VETUSDT 空 -155.97 (程序未管理) | OGUSDT 空 -205.49 (程序未管理) | LISTAUSDT 空 -268.30 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:39:45 持仓 9 个，浮动盈亏合计 -1729.63 USDT | HYPEUSDT 空 +36.19 (程序未管理) | COWUSDT 多 +15.48 (程序未管理) | BNBUSDT 空 -122.86 (程序未管理) | VETUSDT 空 -155.97 (程序未管理) | OGUSDT 空 -205.49 (程序未管理) | LISTAUSDT 空 -268.30 (程序未管理) | STBLUSDT 空 -329.00 (程序未管理) | APTUSDT 空 -345.32 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:39:51 持仓 9 个，浮动盈亏合计 -1716.53 USDT | HYPEUSDT 空 +36.15 (程序未管理) | COWUSDT 多 +15.79 (程序未管理) | BNBUSDT 空 -122.86 (程序未管理) | VETUSDT 空 -155.65 (程序未管理) | OGUSDT 空 -205.67 (程序未管理) | LISTAUSDT 空 -268.30 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -339.61 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:39:56 持仓 9 个，浮动盈亏合计 -1713.00 USDT | HYPEUSDT 空 +36.16 (程序未管理) | COWUSDT 多 +19.22 (程序未管理) | BNBUSDT 空 -122.86 (程序未管理) | VETUSDT 空 -155.48 (程序未管理) | OGUSDT 空 -205.77 (程序未管理) | LISTAUSDT 空 -268.30 (程序未管理) | STBLUSDT 空 -322.00 (程序未管理) | APTUSDT 空 -339.61 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:40:02 5m 收盘汇总 (30 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 0，暂停 3，震荡中 1，条件单名额剩 79/100
+12-08 17:40:02 持仓 9 个，浮动盈亏合计 -1687.73 USDT | HYPEUSDT 空 +37.62 (程序未管理) | COWUSDT 多 +19.37 (程序未管理) | BNBUSDT 空 -114.55 (程序未管理) | VETUSDT 空 -155.38 (程序未管理) | OGUSDT 空 -205.74 (程序未管理) | LISTAUSDT 空 -265.78 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -333.90 (程序未管理) | SAMSUNGUSDT 空 -354.38 (程序未管理)
+12-08 17:40:08 持仓 9 个，浮动盈亏合计 -1688.62 USDT | HYPEUSDT 空 +41.83 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -114.32 (程序未管理) | VETUSDT 空 -155.70 (程序未管理) | OGUSDT 空 -205.70 (程序未管理) | LISTAUSDT 空 -265.75 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -331.50 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:13 持仓 9 个，浮动盈亏合计 -1685.36 USDT | HYPEUSDT 空 +42.03 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -110.73 (程序未管理) | VETUSDT 空 -155.57 (程序未管理) | OGUSDT 空 -205.65 (程序未管理) | LISTAUSDT 空 -265.75 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -332.20 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:19 持仓 9 个，浮动盈亏合计 -1680.44 USDT | HYPEUSDT 空 +41.70 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -108.48 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -203.82 (程序未管理) | LISTAUSDT 空 -265.78 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -332.61 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:24 持仓 9 个，浮动盈亏合计 -1677.42 USDT | HYPEUSDT 空 +41.64 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -107.58 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -203.82 (程序未管理) | LISTAUSDT 空 -265.15 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -331.05 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:29 持仓 9 个，浮动盈亏合计 -1678.83 USDT | HYPEUSDT 空 +40.18 (程序未管理) | COWUSDT 多 +12.05 (程序未管理) | BNBUSDT 空 -107.58 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -203.94 (程序未管理) | LISTAUSDT 空 -265.13 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -331.05 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:34 持仓 9 个，浮动盈亏合计 -1681.78 USDT | HYPEUSDT 空 +39.27 (程序未管理) | COWUSDT 多 +13.12 (程序未管理) | BNBUSDT 空 -107.58 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -204.18 (程序未管理) | LISTAUSDT 空 -265.16 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -333.90 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:39 持仓 9 个，浮动盈亏合计 -1683.43 USDT | HYPEUSDT 空 +41.25 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -107.13 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -204.18 (程序未管理) | LISTAUSDT 空 -265.16 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:45 持仓 9 个，浮动盈亏合计 -1689.05 USDT | HYPEUSDT 空 +38.08 (程序未管理) | COWUSDT 多 +11.90 (程序未管理) | BNBUSDT 空 -108.03 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -205.74 (程序未管理) | LISTAUSDT 空 -265.16 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:50 持仓 9 个，浮动盈亏合计 -1691.07 USDT | HYPEUSDT 空 +36.54 (程序未管理) | COWUSDT 多 +12.33 (程序未管理) | BNBUSDT 空 -108.93 (程序未管理) | VETUSDT 空 -153.96 (程序未管理) | OGUSDT 空 -205.77 (程序未管理) | LISTAUSDT 空 -265.13 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.39 (程序未管理)
+12-08 17:40:55 持仓 9 个，浮动盈亏合计 -1688.51 USDT | HYPEUSDT 空 +36.49 (程序未管理) | COWUSDT 多 +13.27 (程序未管理) | BNBUSDT 空 -109.83 (程序未管理) | VETUSDT 空 -156.44 (程序未管理) | OGUSDT 空 -205.86 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.38 (程序未管理)
+12-08 17:41:01 持仓 9 个，浮动盈亏合计 -1677.23 USDT | HYPEUSDT 空 +40.24 (程序未管理) | COWUSDT 多 +22.15 (程序未管理) | BNBUSDT 空 -111.18 (程序未管理) | VETUSDT 空 -156.44 (程序未管理) | OGUSDT 空 -205.86 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:41:07 持仓 9 个，浮动盈亏合计 -1677.26 USDT | HYPEUSDT 空 +40.84 (程序未管理) | COWUSDT 多 +22.66 (程序未管理) | BNBUSDT 空 -112.30 (程序未管理) | VETUSDT 空 -156.44 (程序未管理) | OGUSDT 空 -205.89 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:41:10 账户里有 18 张不是本程序的条件单，占用条件单名额 (上限 100)
+12-08 17:41:12 持仓 9 个，浮动盈亏合计 -1676.58 USDT | HYPEUSDT 空 +42.48 (程序未管理) | COWUSDT 多 +22.41 (程序未管理) | BNBUSDT 空 -112.97 (程序未管理) | VETUSDT 空 -156.44 (程序未管理) | OGUSDT 空 -205.92 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -336.76 (程序未管理) | SAMSUNGUSDT 空 -354.37 (程序未管理)
+12-08 17:41:18 持仓 9 个，浮动盈亏合计 -1680.84 USDT | HYPEUSDT 空 +42.12 (程序未管理) | COWUSDT 多 +19.56 (程序未管理) | BNBUSDT 空 -114.28 (程序未管理) | VETUSDT 空 -155.67 (程序未管理) | OGUSDT 空 -205.92 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -337.28 (程序未管理) | SAMSUNGUSDT 空 -354.36 (程序未管理)
+12-08 17:41:23 持仓 9 个，浮动盈亏合计 -1677.82 USDT | HYPEUSDT 空 +42.41 (程序未管理) | COWUSDT 多 +20.68 (程序未管理) | BNBUSDT 空 -112.64 (程序未管理) | VETUSDT 空 -156.44 (程序未管理) | OGUSDT 空 -204.90 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -337.58 (程序未管理) | SAMSUNGUSDT 空 -354.36 (程序未管理)
+12-08 17:41:29 持仓 9 个，浮动盈亏合计 -1694.57 USDT | HYPEUSDT 空 +35.03 (程序未管理) | COWUSDT 多 +19.31 (程序未管理) | BNBUSDT 空 -113.65 (程序未管理) | VETUSDT 空 -161.44 (程序未管理) | OGUSDT 空 -204.87 (程序未管理) | LISTAUSDT 空 -260.00 (程序未管理) | STBLUSDT 空 -315.00 (程序未管理) | APTUSDT 空 -339.61 (程序未管理) | SAMSUNGUSDT 空 -354.35 (程序未管理)
+12-08 17:41:30 APTUSDT 外部持仓已平，恢复交易 (下一根 K 线挂单)
+12-08 17:41:30 HYPEUSDT 交易所上有不是本程序开的持仓 -167.87 @ 59.549: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 17:41:30 HYPEUSDT 交易所上有不是本程序开的持仓 -167.77 @ 59.549: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 17:41:30 HYPEUSDT 外部持仓已平，恢复交易 (下一根 K 线挂单)
+12-08 17:41:30 BNBUSDT 外部持仓已平，恢复交易 (下一根 K 线挂单)
+12-08 17:45:00 BNBUSDT 挂多单 BUY LIMIT 只做maker 价格 447.53 数量 22.34 (约 9997.82 USDT)，成交后止损 446.637 止盈(中轨) 450.348
+12-08 17:45:02 5m 收盘汇总 (30 个品种): 挂单 多 1 / 空 0，持仓 0，ATR 不在区间 0，暂停 0，震荡中 2，条件单名额剩 100/100
+12-08 17:46:00 退出: 撤掉 1 张入场挂单，止损/止盈单保留在交易所
+===== 2026-12-08 17:46:09 启动 goldline swing -config config/meanrev.yaml -live (pid 48935)
+12-08 17:46:09 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 17:46:11 品种较多 (200 个)，断线重连时不用 REST 补回断线期间的逐笔 (避免超出币安频率限制)
+12-08 17:46:11 拉取 200 个品种的历史 K 线…
+12-08 17:46:12 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 17:46:17 历史 K 线拉取完成，用时 6s
+12-08 17:46:17 STRKUSDT 不交易: 价格跳动 0.0001000 是价格的 0.182%，超过 max_tick_pct 0.030%
+12-08 17:46:17 CKBUSDT 不交易: 价格跳动 0.0000010 是价格的 0.067%，超过 max_tick_pct 0.030%
+12-08 17:46:17 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.110%，超过 max_tick_pct 0.030%
+12-08 17:46:17 KORUUSDT 不交易: 价格跳动 0.01000 是价格的 0.134%，超过 max_tick_pct 0.030%
+12-08 17:46:17 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.048%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MEMEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.261%，超过 max_tick_pct 0.030%
+12-08 17:46:17 TRUMPUSDT 不交易: 价格跳动 0.001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.094%，超过 max_tick_pct 0.030%
+12-08 17:46:17 WLFIUSDT 不交易: 价格跳动 0.0001000 是价格的 1.370%，超过 max_tick_pct 0.030%
+12-08 17:46:17 AVAAIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.117%，超过 max_tick_pct 0.030%
+12-08 17:46:17 XPLUSDT 不交易: 价格跳动 0.0001000 是价格的 0.379%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ZKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.151%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BULLAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.155%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ONDOUSDT 不交易: 价格跳动 0.0001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 17:46:17 RIVERUSDT 不交易: 价格跳动 0.001000 是价格的 0.157%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BLESSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.059%，超过 max_tick_pct 0.030%
+12-08 17:46:17 FETUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 17:46:17 EULUSDT 不交易: 价格跳动 0.001000 是价格的 0.139%，超过 max_tick_pct 0.030%
+12-08 17:46:17 COMPUSDT 不交易: 价格跳动 0.01 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 17:46:17 IDOLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 17:46:17 CRVUSDT 不交易: 价格跳动 0.000100 是价格的 0.075%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BIGTIMEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.233%，超过 max_tick_pct 0.030%
+12-08 17:46:17 OPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.153%，超过 max_tick_pct 0.030%
+12-08 17:46:17 FARTCOINUSDT 不交易: 价格跳动 0.0001000 是价格的 0.166%，超过 max_tick_pct 0.030%
+12-08 17:46:17 USELESSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.120%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ACTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.086%，超过 max_tick_pct 0.030%
+12-08 17:46:17 METUSDT 不交易: 价格跳动 0.0001000 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 17:46:17 JUPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.050%，超过 max_tick_pct 0.030%
+12-08 17:46:17 TIAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 17:46:17 XVGUSDT 不交易: 价格跳动 0.0000010 是价格的 0.066%，超过 max_tick_pct 0.030%
+12-08 17:46:17 DASHUSDT 不交易: 价格跳动 0.01 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ESPORTSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.137%，超过 max_tick_pct 0.030%
+12-08 17:46:17 VANAUSDT 不交易: 价格跳动 0.001000 是价格的 0.165%，超过 max_tick_pct 0.030%
+12-08 17:46:17 1000BONKUSDT 不交易: 价格跳动 0.0000010 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 17:46:17 JCTUSDT 不交易: 价格跳动 0.0000010 是价格的 0.116%，超过 max_tick_pct 0.030%
+12-08 17:46:17 WIFUSDT 不交易: 价格跳动 0.0001000 是价格的 0.081%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ZETAUSDT 不交易: 价格跳动 0.000100 是价格的 0.109%，超过 max_tick_pct 0.030%
+12-08 17:46:17 RENDERUSDT 不交易: 价格跳动 0.0010000 是价格的 0.090%，超过 max_tick_pct 0.030%
+12-08 17:46:17 KAVAUSDT 不交易: 价格跳动 0.000010 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 17:46:17 INITUSDT 不交易: 价格跳动 0.0001000 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 17:46:17 APEUSDT 不交易: 价格跳动 0.0001 是价格的 0.220%，超过 max_tick_pct 0.030%
+12-08 17:46:17 AEROUSDT 不交易: 价格跳动 0.0001000 是价格的 0.032%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MERLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 17:46:17 EIGENUSDT 不交易: 价格跳动 0.0001000 是价格的 0.143%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MONUSDT 不交易: 价格跳动 0.0000100 是价格的 0.127%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SEIUSDT 不交易: 价格跳动 0.0001000 是价格的 0.309%，超过 max_tick_pct 0.030%
+12-08 17:46:17 LDOUSDT 不交易: 价格跳动 0.000100 是价格的 0.051%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ATOMUSDT 不交易: 价格跳动 0.001 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 17:46:17 VIRTUALUSDT 不交易: 价格跳动 0.0001000 是价格的 0.037%，超过 max_tick_pct 0.030%
+12-08 17:46:17 NAORISUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 17:46:17 STABLEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MAGICUSDT 不交易: 价格跳动 0.000100 是价格的 0.131%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ZEREBROUSDT 不交易: 价格跳动 0.0000100 是价格的 0.043%，超过 max_tick_pct 0.030%
+12-08 17:46:17 LABUSDT 不交易: 价格跳动 0.0000100 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 17:46:17 FHEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 17:46:17 STXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ORDIUSDT 不交易: 价格跳动 0.001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BERAUSDT 不交易: 价格跳动 0.001000 是价格的 1.515%，超过 max_tick_pct 0.030%
+12-08 17:46:17 IOTAUSDT 不交易: 价格跳动 0.000010 是价格的 0.038%，超过 max_tick_pct 0.030%
+12-08 17:46:17 GALAUSDT 不交易: 价格跳动 0.0000010 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 17:46:17 GRASSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SAHARAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.265%，超过 max_tick_pct 0.030%
+12-08 17:46:17 JTOUSDT 不交易: 价格跳动 0.000100 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 17:46:17 AZTECUSDT 不交易: 价格跳动 0.0000100 是价格的 0.114%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SUSDT 不交易: 价格跳动 0.0001000 是价格的 0.379%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BSVUSDT 不交易: 价格跳动 0.01000 是价格的 0.070%，超过 max_tick_pct 0.030%
+12-08 17:46:17 HOTUSDT 不交易: 价格跳动 0.0000001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SANDUSDT 不交易: 价格跳动 0.00001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 17:46:17 KASUSDT 不交易: 价格跳动 0.0000100 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ZAMAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.219%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ARUSDT 不交易: 价格跳动 0.001 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 17:46:17 PARTIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SWARMSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 17:46:17 PORTALUSDT 不交易: 价格跳动 0.0000100 是价格的 0.086%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MVLLUSDT 不交易: 价格跳动 0.01000 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ONEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 17:46:17 LINEAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.571%，超过 max_tick_pct 0.030%
+12-08 17:46:17 PNUTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 17:46:17 MUBARAKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BUSDT 不交易: 价格跳动 0.0001000 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 17:46:17 1000FLOKIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.069%，超过 max_tick_pct 0.030%
+12-08 17:46:17 BANKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 17:46:17 CCUSDT 不交易: 价格跳动 0.0001000 是价格的 0.143%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SENTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.043%，超过 max_tick_pct 0.030%
+12-08 17:46:17 GIGGLEUSDT 不交易: 价格跳动 0.01000 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ICNTUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 17:46:17 PIPPINUSDT 不交易: 价格跳动 0.0000100 是价格的 0.095%，超过 max_tick_pct 0.030%
+12-08 17:46:17 SPXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 17:46:17 WUSDT 不交易: 价格跳动 0.0000100 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 17:46:17 WOOUSDT 不交易: 价格跳动 0.00001 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 17:46:17 HUSDT 不交易: 价格跳动 0.0000100 是价格的 0.175%，超过 max_tick_pct 0.030%
+12-08 17:46:17 NEIROUSDT 不交易: 价格跳动 0.00000010 是价格的 0.243%，超过 max_tick_pct 0.030%
+12-08 17:46:17 LISTAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.125%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ERAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.204%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ACEUSDT 不交易: 价格跳动 0.0001000 是价格的 0.131%，超过 max_tick_pct 0.030%
+12-08 17:46:17 KOMAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.105%，超过 max_tick_pct 0.030%
+12-08 17:46:17 AXSUSDT 不交易: 价格跳动 0.0010 是价格的 0.188%，超过 max_tick_pct 0.030%
+12-08 17:46:17 POLYXUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 17:46:17 KAITOUSDT 不交易: 价格跳动 0.000100 是价格的 0.081%，超过 max_tick_pct 0.030%
+12-08 17:46:17 ENSUSDT 不交易: 价格跳动 0.001 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 17:46:17 EDUUSDT 不交易: 价格跳动 0.0001000 是价格的 0.322%，超过 max_tick_pct 0.030%
+12-08 17:46:17 LSKUSDT 不交易: 价格跳动 0.000100 是价格的 0.089%，超过 max_tick_pct 0.030%
+12-08 17:46:17 INXUSDT 不交易: 价格跳动 0.0000010 是价格的 0.031%，超过 max_tick_pct 0.030%
+12-08 17:46:17 CHZUSDT 不交易: 价格跳动 0.00001 是价格的 0.137%，超过 max_tick_pct 0.030%
+12-08 17:46:18 BNBUSDT 挂多单 BUY LIMIT 只做maker 价格 447.53 数量 22.34 (约 9997.82 USDT)，成交后止损 446.637 止盈(中轨) 450.348
+12-08 17:46:18 GWEIUSDT 挂多单 BUY LIMIT 只做maker 价格 0.009364 数量 719416 (约 6736.61 USDT)，成交后止损 0.0093362 止盈(中轨) 0.0096005
+12-08 17:46:18 GWEIUSDT 挂空单 SELL LIMIT 只做maker 价格 0.009666 数量 705402 (约 6818.42 USDT)，成交后止损 0.00969435 止盈(中轨) 0.0096005
+12-08 17:46:18 AINUSDT 挂多单 BUY LIMIT 只做maker 价格 0.07089 数量 94616 (约 6707.33 USDT)，成交后止损 0.0706786 止盈(中轨) 0.071735
+12-08 17:46:19 AINUSDT 挂空单 SELL LIMIT 只做maker 价格 0.07212 数量 91575 (约 6604.39 USDT)，成交后止损 0.0723384 止盈(中轨) 0.071735
+12-08 17:46:19 BEAMXUSDT 挂多单 BUY LIMIT 只做maker 价格 0.003412 数量 100000 (约 341.20 USDT)，成交后止损 0.00340387 止盈(中轨) 0.00344385
+12-08 17:46:19 BEAMXUSDT 挂空单 SELL LIMIT 只做maker 价格 0.003464 数量 100000 (约 346.40 USDT)，成交后止损 0.00347249 止盈(中轨) 0.00344385
+12-08 17:46:19 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 0，ATR 不在区间 6，暂停 0，震荡中 11，条件单名额剩 100/100
+12-08 17:46:20 账户推送: 该环境不支持 ?listenKey= 形式，改用 /ws/<listenKey>
+12-08 17:46:21 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 17:50:00 GWEIUSDT 改空单 SELL LIMIT 只做maker 价格 0.009670 数量 751764 (约 7269.56 USDT)，成交后止损 0.0096966 止盈(中轨) 0.0096015
+12-08 17:50:01 AINUSDT 改空单 SELL LIMIT 只做maker 价格 0.07214 数量 84407 (约 6089.12 USDT)，成交后止损 0.0723769 止盈(中轨) 0.0717495
+12-08 17:50:03 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 0，ATR 不在区间 6，暂停 0，震荡中 10，条件单名额剩 100/100
+12-08 17:55:00 ZECUSDT 挂多单 BUY LIMIT 只做maker 价格 751.96 数量 6.200 (约 4662.15 USDT)，成交后止损 748.734 止盈(中轨) 761.484
+12-08 17:55:00 ZECUSDT 挂空单 SELL LIMIT 只做maker 价格 770.18 数量 6.185 (约 4763.56 USDT)，成交后止损 773.413 止盈(中轨) 761.484
+12-08 17:55:01 GWEIUSDT 改空单 SELL LIMIT 只做maker 价格 0.009672 数量 712287 (约 6889.24 USDT)，成交后止损 0.00970008 止盈(中轨) 0.0096025
+12-08 17:55:01 SPACEUSDT 挂空单 SELL LIMIT 只做maker 价格 0.005236 数量 719155 (约 3765.50 USDT)，成交后止损 0.00526381 止盈(中轨) 0.0051568
+12-08 17:55:02 BNBUSDT 改多单 BUY LIMIT 只做maker 价格 447.54 数量 22.34 (约 9998.04 USDT)，成交后止损 446.653 止盈(中轨) 450.284
+12-08 17:55:02 AINUSDT 改空单 SELL LIMIT 只做maker 价格 0.07216 数量 77592 (约 5599.04 USDT)，成交后止损 0.0724178 止盈(中轨) 0.071767
+12-08 17:55:03 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 5，持仓 0，ATR 不在区间 7，暂停 0，震荡中 11，条件单名额剩 100/100
+12-08 17:58:37 AINUSDT 挂单成交 (推送): 开空 76 @ 0.07216 (触发价 0.07216)
+12-08 17:58:37 AINUSDT 撤多单 (触发价 0.07089): 已有持仓
+12-08 17:58:37 AINUSDT 挂止损单 BUY STOP_MARKET 触发价 0.07242 数量 76 (只减仓)
+12-08 17:58:38 AINUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.07177 数量 76 (只减仓)
+12-08 17:58:38 AINUSDT 持仓数量 76 → 146 (以交易所为准，推送)
+12-08 17:58:41 持仓 1 个，浮动盈亏合计 +0.02 USDT | AINUSDT 空 +0.02
+12-08 17:58:47 持仓 1 个，浮动盈亏合计 +0.02 USDT | AINUSDT 空 +0.02
+12-08 17:58:52 持仓 1 个，浮动盈亏合计 +0.02 USDT | AINUSDT 空 +0.02
+12-08 17:58:57 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 17:59:03 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 17:59:08 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 17:59:13 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 17:59:19 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:24 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:30 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:36 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:42 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:48 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 17:59:53 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 17:59:59 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:00:00 BNBUSDT 改多单 BUY LIMIT 只做maker 价格 447.55 数量 22.34 (约 9998.27 USDT)，成交后止损 446.761 止盈(中轨) 450.268
+12-08 18:00:01 FIGHTUSDT 挂多单 BUY LIMIT 只做maker 价格 0.022739 数量 87653 (约 1993.14 USDT)，成交后止损 0.0225108 止盈(中轨) 0.0232858
+12-08 18:00:01 BTCUSDT 急跌 (3 根 K 线 -0.67%，本根 +0.00%)，暂停所有品种的多单
+12-08 18:00:01 ZECUSDT 撤多单 (触发价 751.96): 价位取消
+12-08 18:00:01 BNBUSDT 撤多单 (触发价 447.55): 价位取消
+12-08 18:00:01 FIGHTUSDT 撤多单 (触发价 0.022739): 价位取消
+12-08 18:00:01 GWEIUSDT 撤多单 (触发价 0.009364): 价位取消
+12-08 18:00:01 BEAMXUSDT 撤多单 (触发价 0.003412): 价位取消
+12-08 18:00:02 AINUSDT 止盈跟随中轨 0.07177 → 0.07179
+12-08 18:00:02 AINUSDT    5m 收盘 0.07222    ATR 0.356%✓ 带 0.0713437/0.071788/0.0722323 ADX 13.5 ER 0.17 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 146 @ 0.07216 止损 0.0724178 止盈 0.071788
+12-08 18:00:03 GWEIUSDT 改空单 SELL LIMIT 只做maker 价格 0.009674 数量 717532 (约 6941.40 USDT)，成交后止损 0.00970187 止盈(中轨) 0.009604
+12-08 18:00:03 SPACEUSDT 改空单 SELL LIMIT 只做maker 价格 0.005238 数量 725110 (约 3798.13 USDT)，成交后止损 0.00526558 止盈(中轨) 0.00515945
+12-08 18:00:03 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 4，持仓 1，ATR 不在区间 6，暂停 0，震荡中 12，BTC 异动暂停多单，条件单名额剩 99/100
+12-08 18:00:04 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:00:09 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:00:15 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:21 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:26 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:32 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:37 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:43 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:48 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:00:54 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:01:00 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:01:05 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:01:10 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:01:16 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:01:21 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:01:27 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:01:33 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:01:39 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:01:45 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:01:50 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:01:56 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:01 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:02:06 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:11 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:16 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:22 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:27 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:32 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:38 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:43 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:48 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:02:54 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:02:59 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:03:05 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:03:11 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:03:17 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:03:22 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:03:29 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:03:33 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:03:39 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:03:45 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:03:51 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:03:57 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:02 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:08 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:13 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:19 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:24 持仓 1 个，浮动盈亏合计 -0.00 USDT | AINUSDT 空 -0.00
+12-08 18:04:30 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:04:35 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:04:41 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:04:47 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:53 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:04:59 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:00 AINUSDT 止盈跟随中轨 0.07179 → 0.07182
+12-08 18:05:00 AINUSDT    5m 收盘 0.07211    ATR 0.353%✓ 带 0.0713682/0.071817/0.0722658 ADX 13.8 ER 0.25 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 146 @ 0.07216 止损 0.0724178 止盈 0.071817
+12-08 18:05:01 SPACEUSDT 改空单 SELL LIMIT 只做maker 价格 0.005243 数量 723468 (约 3793.14 USDT)，成交后止损 0.00527064 止盈(中轨) 0.005165
+12-08 18:05:02 GWEIUSDT 改空单 SELL LIMIT 只做maker 价格 0.009676 数量 754701 (约 7302.49 USDT)，成交后止损 0.0097025 止盈(中轨) 0.009607
+12-08 18:05:03 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 4，持仓 1，ATR 不在区间 6，暂停 0，震荡中 17，BTC 异动暂停多单，条件单名额剩 99/100
+12-08 18:05:05 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:10 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:16 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:22 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:27 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:33 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:38 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:05:44 退出: 撤掉 4 张入场挂单，止损/止盈单保留在交易所
+===== 2026-12-08 18:05:48 启动 goldline swing -config config/meanrev.yaml -live (pid 50446)
+12-08 18:05:48 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 18:05:50 撤掉上次运行留下的 1 张限价单，按最新 K 线重新挂
+12-08 18:05:50 品种较多 (200 个)，断线重连时不用 REST 补回断线期间的逐笔 (避免超出币安频率限制)
+12-08 18:05:50 拉取 200 个品种的历史 K 线…
+12-08 18:05:51 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 18:05:57 历史 K 线拉取完成，用时 7s
+12-08 18:05:57 BTCUSDT 急跌 (3 根 K 线 -0.59%，本根 +0.01%)，暂停所有品种的多单
+12-08 18:05:57 STRKUSDT 不交易: 价格跳动 0.0001000 是价格的 0.186%，超过 max_tick_pct 0.030%
+12-08 18:05:57 CKBUSDT 不交易: 价格跳动 0.0000010 是价格的 0.067%，超过 max_tick_pct 0.030%
+12-08 18:05:57 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:05:57 KORUUSDT 不交易: 价格跳动 0.01000 是价格的 0.134%，超过 max_tick_pct 0.030%
+12-08 18:05:57 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.049%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MEMEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.262%，超过 max_tick_pct 0.030%
+12-08 18:05:57 TRUMPUSDT 不交易: 价格跳动 0.001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.095%，超过 max_tick_pct 0.030%
+12-08 18:05:57 WLFIUSDT 不交易: 价格跳动 0.0001000 是价格的 1.370%，超过 max_tick_pct 0.030%
+12-08 18:05:57 AVAAIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.121%，超过 max_tick_pct 0.030%
+12-08 18:05:57 XPLUSDT 不交易: 价格跳动 0.0001000 是价格的 0.383%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ZKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.151%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BULLAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.156%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ONDOUSDT 不交易: 价格跳动 0.0001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:05:57 RIVERUSDT 不交易: 价格跳动 0.001000 是价格的 0.157%，超过 max_tick_pct 0.030%
+12-08 18:05:57 1000SHIBUSDT 不交易: 价格跳动 0.000001 是价格的 0.030%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BLESSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.058%，超过 max_tick_pct 0.030%
+12-08 18:05:57 FETUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:05:57 EULUSDT 不交易: 价格跳动 0.001000 是价格的 0.140%，超过 max_tick_pct 0.030%
+12-08 18:05:57 COMPUSDT 不交易: 价格跳动 0.01 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 18:05:57 IDOLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:05:57 CRVUSDT 不交易: 价格跳动 0.000100 是价格的 0.075%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BIGTIMEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.231%，超过 max_tick_pct 0.030%
+12-08 18:05:57 OPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.153%，超过 max_tick_pct 0.030%
+12-08 18:05:57 FARTCOINUSDT 不交易: 价格跳动 0.0001000 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:05:57 USELESSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.121%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ACTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.086%，超过 max_tick_pct 0.030%
+12-08 18:05:57 METUSDT 不交易: 价格跳动 0.0001000 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 18:05:57 JUPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.050%，超过 max_tick_pct 0.030%
+12-08 18:05:57 TIAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:05:57 XVGUSDT 不交易: 价格跳动 0.0000010 是价格的 0.066%，超过 max_tick_pct 0.030%
+12-08 18:05:57 DASHUSDT 不交易: 价格跳动 0.01 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ESPORTSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.138%，超过 max_tick_pct 0.030%
+12-08 18:05:57 VANAUSDT 不交易: 价格跳动 0.001000 是价格的 0.165%，超过 max_tick_pct 0.030%
+12-08 18:05:57 1000BONKUSDT 不交易: 价格跳动 0.0000010 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:05:57 JCTUSDT 不交易: 价格跳动 0.0000010 是价格的 0.116%，超过 max_tick_pct 0.030%
+12-08 18:05:57 WIFUSDT 不交易: 价格跳动 0.0001000 是价格的 0.080%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ZETAUSDT 不交易: 价格跳动 0.000100 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 18:05:57 RENDERUSDT 不交易: 价格跳动 0.0010000 是价格的 0.091%，超过 max_tick_pct 0.030%
+12-08 18:05:57 KAVAUSDT 不交易: 价格跳动 0.000010 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:05:57 INITUSDT 不交易: 价格跳动 0.0001000 是价格的 0.081%，超过 max_tick_pct 0.030%
+12-08 18:05:57 APEUSDT 不交易: 价格跳动 0.0001 是价格的 0.221%，超过 max_tick_pct 0.030%
+12-08 18:05:57 AEROUSDT 不交易: 价格跳动 0.0001000 是价格的 0.032%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MERLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:05:57 EIGENUSDT 不交易: 价格跳动 0.0001000 是价格的 0.143%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MONUSDT 不交易: 价格跳动 0.0000100 是价格的 0.128%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SEIUSDT 不交易: 价格跳动 0.0001000 是价格的 0.310%，超过 max_tick_pct 0.030%
+12-08 18:05:57 LDOUSDT 不交易: 价格跳动 0.000100 是价格的 0.051%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ATOMUSDT 不交易: 价格跳动 0.001 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:05:57 VIRTUALUSDT 不交易: 价格跳动 0.0001000 是价格的 0.037%，超过 max_tick_pct 0.030%
+12-08 18:05:57 NAORISUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:05:57 STABLEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MAGICUSDT 不交易: 价格跳动 0.000100 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ZEREBROUSDT 不交易: 价格跳动 0.0000100 是价格的 0.043%，超过 max_tick_pct 0.030%
+12-08 18:05:57 LABUSDT 不交易: 价格跳动 0.0000100 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:05:57 FHEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:05:57 STXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ORDIUSDT 不交易: 价格跳动 0.001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BERAUSDT 不交易: 价格跳动 0.001000 是价格的 1.515%，超过 max_tick_pct 0.030%
+12-08 18:05:57 IOTAUSDT 不交易: 价格跳动 0.000010 是价格的 0.038%，超过 max_tick_pct 0.030%
+12-08 18:05:57 GALAUSDT 不交易: 价格跳动 0.0000010 是价格的 0.081%，超过 max_tick_pct 0.030%
+12-08 18:05:57 GRASSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SAHARAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.267%，超过 max_tick_pct 0.030%
+12-08 18:05:57 JTOUSDT 不交易: 价格跳动 0.000100 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 18:05:57 AZTECUSDT 不交易: 价格跳动 0.0000100 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SUSDT 不交易: 价格跳动 0.0001000 是价格的 0.380%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BSVUSDT 不交易: 价格跳动 0.01000 是价格的 0.071%，超过 max_tick_pct 0.030%
+12-08 18:05:57 HOTUSDT 不交易: 价格跳动 0.0000001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SANDUSDT 不交易: 价格跳动 0.00001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:05:57 KASUSDT 不交易: 价格跳动 0.0000100 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ZAMAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.220%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ARUSDT 不交易: 价格跳动 0.001 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:05:57 PARTIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SWARMSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:05:57 PORTALUSDT 不交易: 价格跳动 0.0000100 是价格的 0.080%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MVLLUSDT 不交易: 价格跳动 0.01000 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ONEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:05:57 LINEAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.571%，超过 max_tick_pct 0.030%
+12-08 18:05:57 PNUTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:05:57 MUBARAKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BUSDT 不交易: 价格跳动 0.0001000 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:05:57 1000FLOKIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.069%，超过 max_tick_pct 0.030%
+12-08 18:05:57 BANKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 18:05:57 CCUSDT 不交易: 价格跳动 0.0001000 是价格的 0.145%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SENTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.042%，超过 max_tick_pct 0.030%
+12-08 18:05:57 GIGGLEUSDT 不交易: 价格跳动 0.01000 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ICNTUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:05:57 PIPPINUSDT 不交易: 价格跳动 0.0000100 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:05:57 SPXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:05:57 WUSDT 不交易: 价格跳动 0.0000100 是价格的 0.134%，超过 max_tick_pct 0.030%
+12-08 18:05:57 WOOUSDT 不交易: 价格跳动 0.00001 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 18:05:57 HUSDT 不交易: 价格跳动 0.0000100 是价格的 0.186%，超过 max_tick_pct 0.030%
+12-08 18:05:57 NEIROUSDT 不交易: 价格跳动 0.00000010 是价格的 0.246%，超过 max_tick_pct 0.030%
+12-08 18:05:57 LISTAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.126%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ERAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.206%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ACEUSDT 不交易: 价格跳动 0.0001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:05:57 KOMAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.105%，超过 max_tick_pct 0.030%
+12-08 18:05:57 AXSUSDT 不交易: 价格跳动 0.0010 是价格的 0.188%，超过 max_tick_pct 0.030%
+12-08 18:05:57 POLYXUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:05:57 KAITOUSDT 不交易: 价格跳动 0.000100 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:05:57 ENSUSDT 不交易: 价格跳动 0.001 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:05:57 EDUUSDT 不交易: 价格跳动 0.0001000 是价格的 0.326%，超过 max_tick_pct 0.030%
+12-08 18:05:57 LSKUSDT 不交易: 价格跳动 0.000100 是价格的 0.090%，超过 max_tick_pct 0.030%
+12-08 18:05:57 INXUSDT 不交易: 价格跳动 0.0000010 是价格的 0.031%，超过 max_tick_pct 0.030%
+12-08 18:05:57 CHZUSDT 不交易: 价格跳动 0.00001 是价格的 0.137%，超过 max_tick_pct 0.030%
+12-08 18:05:58 AINUSDT 接管持仓: 空 146 @ 0.07216, 止损 0.0724178
+12-08 18:05:58 AINUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.07182 数量 146 (只减仓)
+12-08 18:05:58 ZECUSDT 挂空单 SELL LIMIT 只做maker 价格 770.18 数量 7.225 (约 5564.55 USDT)，成交后止损 772.948 止盈(中轨) 762.042
+12-08 18:05:58 FIGHTUSDT 挂空单 SELL LIMIT 只做maker 价格 0.023752 数量 84674 (约 2011.18 USDT)，成交后止损 0.0239882 止盈(中轨) 0.0232646
+12-08 18:05:58 SPACEUSDT 挂空单 SELL LIMIT 只做maker 价格 0.005243 数量 723468 (约 3793.14 USDT)，成交后止损 0.00527064 止盈(中轨) 0.005165
+12-08 18:05:58 SKYUSDT 挂空单 SELL LIMIT 只做maker 价格 0.04536 数量 220458 (约 9999.97 USDT)，成交后止损 0.0454435 止盈(中轨) 0.0451395
+12-08 18:05:59 POLUSDT 挂空单 SELL LIMIT 只做maker 价格 0.06148 数量 161426 (约 9924.47 USDT)，成交后止损 0.0616039 止盈(中轨) 0.061082
+12-08 18:05:59 GWEIUSDT 挂空单 SELL LIMIT 只做maker 价格 0.009676 数量 754701 (约 7302.49 USDT)，成交后止损 0.0097025 止盈(中轨) 0.009607
+12-08 18:05:59 BEAMXUSDT 挂空单 SELL LIMIT 只做maker 价格 0.003464 数量 100000 (约 346.40 USDT)，成交后止损 0.00347144 止盈(中轨) 0.0034461
+12-08 18:05:59 AINUSDT    5m 收盘 0.07211    ATR 0.353%✓ 带 0.0713682/0.071817/0.0722658 ADX 13.8 ER 0.25 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 146 @ 0.07216 止损 0.0724178 止盈 0.071817
+12-08 18:05:59 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 7，持仓 1，ATR 不在区间 6，暂停 0，震荡中 17，BTC 异动暂停多单，条件单名额剩 99/100
+12-08 18:06:00 账户推送: 该环境不支持 ?listenKey= 形式，改用 /ws/<listenKey>
+12-08 18:06:00 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:06:01 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 18:06:06 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:12 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:17 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:23 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:29 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:06:34 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:40 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:46 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:52 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:06:58 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:04 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:09 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:15 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:20 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:26 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:31 持仓 1 个，浮动盈亏合计 +0.01 USDT | AINUSDT 空 +0.01
+12-08 18:07:36 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:07:42 持仓 1 个，浮动盈亏合计 +0.00 USDT | AINUSDT 空 +0.00
+12-08 18:07:47 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:07:53 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:07:58 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:04 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:09 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:15 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:20 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:26 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:32 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:37 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:43 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:49 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:08:55 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:01 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:06 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:11 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:16 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:22 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:09:28 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:09:33 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:38 持仓 1 个，浮动盈亏合计 -0.01 USDT | AINUSDT 空 -0.01
+12-08 18:09:44 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:09:49 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:09:55 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:00 BTCUSDT 恢复平稳，下一根 K 线起恢复挂单
+12-08 18:10:01 AINUSDT 止盈跟随中轨 0.07182 → 0.07187
+12-08 18:10:01 AINUSDT    5m 收盘 0.07233    ATR 0.358%✓ 带 0.0714178/0.071866/0.0723142 ADX 14.3 ER 0.41 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 146 @ 0.07216 止损 0.0724178 止盈 0.071866
+12-08 18:10:01 ZECUSDT 撤空单 (触发价 770.18): 价位取消
+12-08 18:10:01 FIGHTUSDT 挂多单 BUY LIMIT 只做maker 价格 0.022815 数量 80604 (约 1838.98 USDT)，成交后止损 0.0225669 止盈(中轨) 0.0232347
+12-08 18:10:01 FIGHTUSDT 撤空单 (触发价 0.023752): 价位取消
+12-08 18:10:01 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:02 GWEIUSDT 撤空单 (触发价 0.009676): 价位取消
+12-08 18:10:02 ETHFIUSDT 挂多单 BUY LIMIT 只做maker 价格 0.3539 数量 15219.2 (约 5386.07 USDT)，成交后止损 0.352586 止盈(中轨) 0.35704
+12-08 18:10:02 SPACEUSDT 挂多单 BUY LIMIT 只做maker 价格 0.004971 数量 683295 (约 3396.66 USDT)，成交后止损 0.00494173 止盈(中轨) 0.00516945
+12-08 18:10:03 SPACEUSDT 改空单 SELL LIMIT 只做maker 价格 0.005238 数量 686540 (约 3596.10 USDT)，成交后止损 0.00526713 止盈(中轨) 0.00516945
+12-08 18:10:03 SKYUSDT 撤空单 (触发价 0.04536): 价位取消
+12-08 18:10:03 BEAMXUSDT 挂多单 BUY LIMIT 只做maker 价格 0.003413 数量 100000 (约 341.30 USDT)，成交后止损 0.00340523 止盈(中轨) 0.0034473
+12-08 18:10:04 BEAMXUSDT 改空单 SELL LIMIT 只做maker 价格 0.003463 数量 100000 (约 346.30 USDT)，成交后止损 0.00347027 止盈(中轨) 0.0034473
+12-08 18:10:04 POLUSDT 挂多单 BUY LIMIT 只做maker 价格 0.06039 数量 165590 (约 9999.98 USDT)，成交后止损 0.0602694 止盈(中轨) 0.0610955
+12-08 18:10:05 POLUSDT 改空单 SELL LIMIT 只做maker 价格 0.06144 数量 160461 (约 9858.72 USDT)，成交后止损 0.0615646 止盈(中轨) 0.0610955
+12-08 18:10:05 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 1，ATR 不在区间 6，暂停 0，震荡中 15，条件单名额剩 99/100
+12-08 18:10:06 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:12 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:17 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:22 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:28 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:34 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:39 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:45 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:51 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:10:57 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:03 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:09 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:14 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:20 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:25 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:30 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:11:36 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:11:41 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:47 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:11:53 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:00 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:12:05 持仓 1 个，浮动盈亏合计 -0.02 USDT | AINUSDT 空 -0.02
+12-08 18:12:11 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:16 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:22 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:28 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:34 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:40 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:45 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:51 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:12:57 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:03 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:08 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:14 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:19 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:25 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:31 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03
+12-08 18:13:36 AINUSDT 持仓已平 (止损/止盈单成交或被手动平仓，推送): 空 146，开仓 0.07216，约 0.07242 平出，盈亏约 -0.04 USDT (未计手续费，以交易所为准)
+12-08 18:13:37 持仓 1 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 -0.03 (程序未管理)
+12-08 18:14:15 BEAMXUSDT 挂单成交 (查询): 开空 1446 @ 0.003463 (触发价 0.003463)
+12-08 18:14:15 BEAMXUSDT 部分成交 1446 / 100000，剩余挂单继续等待成交 (到本根 K 线收盘)，止损止盈随持仓数量调整
+12-08 18:14:15 BEAMXUSDT 撤多单 (触发价 0.003413): 已有持仓
+12-08 18:14:15 BEAMXUSDT 挂止损单 BUY STOP_MARKET 触发价 0.003470 数量 1446 (只减仓)
+12-08 18:14:16 BEAMXUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.003447 数量 1446 (只减仓)
+12-08 18:14:16 BEAMXUSDT 持仓数量 1446 → 2898 (以交易所为准，推送)
+12-08 18:14:16 BEAMXUSDT 持仓数量 2898 → 4345 (以交易所为准，推送)
+12-08 18:14:17 BEAMXUSDT 持仓数量 4345 → 5790 (以交易所为准，推送)
+12-08 18:14:18 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:14:18 BEAMXUSDT 持仓数量 5790 → 7239 (以交易所为准，推送)
+12-08 18:14:19 BEAMXUSDT 持仓数量 7239 → 8692 (以交易所为准，推送)
+12-08 18:14:20 BEAMXUSDT 持仓数量 8692 → 10142 (以交易所为准，推送)
+12-08 18:14:21 BEAMXUSDT 持仓数量 10142 → 11587 (以交易所为准，推送)
+12-08 18:14:21 BEAMXUSDT 持仓数量 11587 → 13037 (以交易所为准，推送)
+12-08 18:14:23 BEAMXUSDT 持仓数量 13037 → 14486 (以交易所为准，推送)
+12-08 18:14:23 BEAMXUSDT 持仓数量 14486 → 15938 (以交易所为准，推送)
+12-08 18:14:24 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:14:24 BEAMXUSDT 持仓数量 15938 → 17386 (以交易所为准，推送)
+12-08 18:14:25 BEAMXUSDT 持仓数量 17386 → 18836 (以交易所为准，推送)
+12-08 18:14:26 BEAMXUSDT 持仓数量 18836 → 20284 (以交易所为准，推送)
+12-08 18:14:27 BEAMXUSDT 持仓数量 20284 → 21729 (以交易所为准，推送)
+12-08 18:14:28 BEAMXUSDT 持仓数量 21729 → 23177 (以交易所为准，推送)
+12-08 18:14:28 BEAMXUSDT 持仓数量 23177 → 24625 (以交易所为准，推送)
+12-08 18:14:30 BEAMXUSDT 持仓数量 24625 → 26069 (以交易所为准，推送)
+12-08 18:14:31 BEAMXUSDT 持仓数量 26069 → 27522 (以交易所为准，推送)
+12-08 18:14:32 BEAMXUSDT 持仓数量 27522 → 28974 (以交易所为准，推送)
+12-08 18:14:33 BEAMXUSDT 持仓数量 28974 → 30418 (以交易所为准，推送)
+12-08 18:14:34 持仓 1 个，浮动盈亏合计 +0.12 USDT | BEAMXUSDT 空 +0.12
+12-08 18:14:38 持仓 1 个，浮动盈亏合计 +0.12 USDT | BEAMXUSDT 空 +0.12
+12-08 18:14:44 持仓 1 个，浮动盈亏合计 +0.11 USDT | BEAMXUSDT 空 +0.11
+12-08 18:14:50 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:14:56 持仓 1 个，浮动盈亏合计 +0.04 USDT | BEAMXUSDT 空 +0.04
+12-08 18:15:00 APTUSDT 挂多单 BUY LIMIT 只做maker 价格 0.3562 数量 14507.9 (约 5167.71 USDT)，成交后止损 0.354821 止盈(中轨) 0.362915
+12-08 18:15:00 APTUSDT 挂空单 SELL LIMIT 只做maker 价格 0.3654 数量 14414.7 (约 5267.13 USDT)，成交后止损 0.366787 止盈(中轨) 0.362915
+12-08 18:15:01 ETHFIUSDT 改多单 BUY LIMIT 只做maker 价格 0.3541 数量 16813.1 (约 5953.52 USDT)，成交后止损 0.35291 止盈(中轨) 0.357125
+12-08 18:15:01 ETHFIUSDT 挂空单 SELL LIMIT 只做maker 价格 0.3635 数量 17357.4 (约 6309.41 USDT)，成交后止损 0.364652 止盈(中轨) 0.357125
+12-08 18:15:02 SPACEUSDT 改多单 BUY LIMIT 只做maker 价格 0.004972 数量 700696 (约 3483.86 USDT)，成交后止损 0.00494346 止盈(中轨) 0.00517155
+12-08 18:15:02 SPACEUSDT 改空单 SELL LIMIT 只做maker 价格 0.005239 数量 694934 (约 3640.76 USDT)，成交后止损 0.00526778 止盈(中轨) 0.00517155
+12-08 18:15:02 BEAMXUSDT 止盈跟随中轨 0.003447 → 0.003449
+12-08 18:15:03 BEAMXUSDT 撤空单 (触发价 0.003463): 部分成交后剩余部分到 K 线收盘仍未成交
+12-08 18:15:03 BEAMXUSDT  5m 收盘 0.003462   ATR 0.237%✓ 带 0.00343246/0.0034485/0.00346454 ADX 12.5 ER 0.24 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347027 止盈 0.0034485
+12-08 18:15:03 持仓 1 个，浮动盈亏合计 +0.04 USDT | BEAMXUSDT 空 +0.04
+12-08 18:15:03 FIGHTUSDT 改多单 BUY LIMIT 只做maker 价格 0.022834 数量 82648 (约 1887.18 USDT)，成交后止损 0.022592 止盈(中轨) 0.0232244
+12-08 18:15:04 POLUSDT 撤多单 (触发价 0.06039): 价位取消
+12-08 18:15:04 POLUSDT 撤空单 (触发价 0.06144): 价位取消
+12-08 18:15:04 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 1，ATR 不在区间 6，暂停 0，震荡中 17，条件单名额剩 99/100
+12-08 18:15:07 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:15:12 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:15:18 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:15:24 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:15:30 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:15:36 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:15:42 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:15:46 持仓 1 个，浮动盈亏合计 +0.04 USDT | BEAMXUSDT 空 +0.04
+12-08 18:15:52 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:15:57 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:16:03 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:16:09 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:16:14 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:16:19 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:16:25 持仓 1 个，浮动盈亏合计 -0.13 USDT | BEAMXUSDT 空 -0.13
+12-08 18:16:30 持仓 1 个，浮动盈亏合计 -0.07 USDT | BEAMXUSDT 空 -0.07
+12-08 18:16:36 持仓 1 个，浮动盈亏合计 -0.05 USDT | BEAMXUSDT 空 -0.05
+12-08 18:16:41 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:16:46 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:16:52 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:16:58 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:17:04 持仓 1 个，浮动盈亏合计 -0.10 USDT | BEAMXUSDT 空 -0.10
+12-08 18:17:09 持仓 1 个，浮动盈亏合计 -0.10 USDT | BEAMXUSDT 空 -0.10
+12-08 18:17:15 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:21 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:26 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:31 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:37 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:43 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:48 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:17:54 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:18:00 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:18:05 持仓 1 个，浮动盈亏合计 -0.09 USDT | BEAMXUSDT 空 -0.09
+12-08 18:18:11 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:18:17 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:18:22 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:18:28 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:18:33 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:18:39 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:18:45 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:18:50 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:18:56 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:19:01 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:19:07 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:19:12 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:19:18 持仓 1 个，浮动盈亏合计 -0.07 USDT | BEAMXUSDT 空 -0.07
+12-08 18:19:23 持仓 1 个，浮动盈亏合计 -0.07 USDT | BEAMXUSDT 空 -0.07
+12-08 18:19:29 持仓 1 个，浮动盈亏合计 -0.07 USDT | BEAMXUSDT 空 -0.07
+12-08 18:19:34 持仓 1 个，浮动盈亏合计 -0.08 USDT | BEAMXUSDT 空 -0.08
+12-08 18:19:40 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:19:46 SPACEUSDT 挂单成交 (推送): 开空 947 @ 0.005239 (触发价 0.005239)
+12-08 18:19:46 SPACEUSDT 部分成交 947 / 694934，剩余挂单继续等待成交 (到本根 K 线收盘)，止损止盈随持仓数量调整
+12-08 18:19:46 SPACEUSDT 撤多单 (触发价 0.004972): 已有持仓
+12-08 18:19:46 SPACEUSDT 挂止损单 BUY STOP_MARKET 触发价 0.005268 数量 947 (只减仓)
+12-08 18:19:46 SPACEUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.005172 数量 947 (只减仓)
+12-08 18:19:46 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:19:47 SPACEUSDT 持仓数量 947 → 1905 (以交易所为准，推送)
+12-08 18:19:48 SPACEUSDT 持仓数量 1905 → 2858 (以交易所为准，推送)
+12-08 18:19:49 SPACEUSDT 持仓数量 2858 → 3818 (以交易所为准，推送)
+12-08 18:19:50 SPACEUSDT 持仓数量 3818 → 694934 (以交易所为准，推送)
+12-08 18:19:52 持仓 2 个，浮动盈亏合计 +5.43 USDT | SPACEUSDT 空 +5.49 | BEAMXUSDT 空 -0.06
+12-08 18:19:57 持仓 2 个，浮动盈亏合计 +5.04 USDT | SPACEUSDT 空 +5.10 | BEAMXUSDT 空 -0.06
+12-08 18:20:01 FIGHTUSDT 改多单 BUY LIMIT 只做maker 价格 0.022844 数量 94499 (约 2158.74 USDT)，成交后止损 0.0226324 止盈(中轨) 0.0232128
+12-08 18:20:01 FIGHTUSDT 挂空单 SELL LIMIT 只做maker 价格 0.023667 数量 94271 (约 2231.11 USDT)，成交后止损 0.0238792 止盈(中轨) 0.0232128
+12-08 18:20:01 BNBUSDT 挂多单 BUY LIMIT 只做maker 价格 447.56 数量 22.34 (约 9998.49 USDT)，成交后止损 446.827 止盈(中轨) 450.243
+12-08 18:20:02 SPACEUSDT 止盈跟随中轨 0.005172 → 0.005177
+12-08 18:20:02 SPACEUSDT  5m 收盘 0.005243   ATR 0.586%✓ 带 0.00510529/0.00517715/0.00524901 ADX 20.3 ER 0.25 1hADX 24.2 (有持仓)  挂单 多@- 空@-  持仓 空 694934 @ 0.005239 止损 0.00526778 止盈 0.00517715
+12-08 18:20:02 ETHFIUSDT 改多单 BUY LIMIT 只做maker 价格 0.3547 数量 16611.2 (约 5891.99 USDT)，成交后止损 0.353496 止盈(中轨) 0.357285
+12-08 18:20:03 ETHFIUSDT 改空单 SELL LIMIT 只做maker 价格 0.3634 数量 17274.7 (约 6277.63 USDT)，成交后止损 0.364558 止盈(中轨) 0.357285
+12-08 18:20:03 BEAMXUSDT 止盈跟随中轨 0.003449 → 0.003450
+12-08 18:20:03 BEAMXUSDT  5m 收盘 0.003463   ATR 0.206%✓ 带 0.00343277/0.0034496/0.00346643 ADX 13.6 ER 0.22 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347027 止盈 0.0034496
+12-08 18:20:03 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 2，ATR 不在区间 6，暂停 0，震荡中 10，条件单名额剩 98/100
+12-08 18:20:03 持仓 2 个，浮动盈亏合计 +5.13 USDT | SPACEUSDT 空 +5.18 | BEAMXUSDT 空 -0.05
+12-08 18:20:08 持仓 2 个，浮动盈亏合计 -0.37 USDT | BEAMXUSDT 空 -0.04 | SPACEUSDT 空 -0.33
+12-08 18:20:14 持仓 2 个，浮动盈亏合计 -3.51 USDT | BEAMXUSDT 空 -0.04 | SPACEUSDT 空 -3.47
+12-08 18:20:19 持仓 2 个，浮动盈亏合计 -6.11 USDT | BEAMXUSDT 空 -0.03 | SPACEUSDT 空 -6.09
+12-08 18:20:24 持仓 2 个，浮动盈亏合计 -6.27 USDT | BEAMXUSDT 空 -0.02 | SPACEUSDT 空 -6.25
+12-08 18:20:29 持仓 2 个，浮动盈亏合计 -9.73 USDT | BEAMXUSDT 空 +0.00 | SPACEUSDT 空 -9.73
+12-08 18:20:34 SPACEUSDT 持仓已平 (止损/止盈单成交或被手动平仓，推送): 空 694934，开仓 0.005239，约 0.005268 平出，盈亏约 -20.15 USDT (未计手续费，以交易所为准)
+12-08 18:20:35 持仓 1 个，浮动盈亏合计 +0.00 USDT | BEAMXUSDT 空 +0.00
+12-08 18:20:41 持仓 1 个，浮动盈亏合计 +0.02 USDT | BEAMXUSDT 空 +0.02
+12-08 18:20:46 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:20:52 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:20:57 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:21:03 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:21:09 持仓 1 个，浮动盈亏合计 +0.12 USDT | BEAMXUSDT 空 +0.12
+12-08 18:21:15 持仓 1 个，浮动盈亏合计 +0.12 USDT | BEAMXUSDT 空 +0.12
+12-08 18:21:21 持仓 1 个，浮动盈亏合计 +0.13 USDT | BEAMXUSDT 空 +0.13
+12-08 18:21:27 持仓 1 个，浮动盈亏合计 +0.13 USDT | BEAMXUSDT 空 +0.13
+12-08 18:21:32 持仓 1 个，浮动盈亏合计 +0.14 USDT | BEAMXUSDT 空 +0.14
+12-08 18:21:37 持仓 1 个，浮动盈亏合计 +0.16 USDT | BEAMXUSDT 空 +0.16
+12-08 18:21:43 持仓 1 个，浮动盈亏合计 +0.16 USDT | BEAMXUSDT 空 +0.16
+12-08 18:21:48 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:21:54 持仓 1 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.19
+12-08 18:21:59 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:22:04 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:22:09 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:22:14 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:22:20 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:22:26 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:22:31 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:22:36 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:22:42 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:22:48 持仓 1 个，浮动盈亏合计 +0.18 USDT | BEAMXUSDT 空 +0.18
+12-08 18:22:53 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:22:59 持仓 1 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.19
+12-08 18:23:04 持仓 1 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.19
+12-08 18:23:09 持仓 1 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.19
+12-08 18:23:15 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:23:20 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:23:25 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:23:31 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:23:36 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:23:42 持仓 1 个，浮动盈亏合计 +0.23 USDT | BEAMXUSDT 空 +0.23
+12-08 18:23:47 持仓 1 个，浮动盈亏合计 +0.23 USDT | BEAMXUSDT 空 +0.23
+12-08 18:23:53 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:23:56 退出: 撤掉 7 张入场挂单，止损/止盈单保留在交易所
+===== 2026-12-08 18:23:59 启动 goldline swing -config config/meanrev.yaml -live (pid 52788)
+12-08 18:23:59 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 18:24:01 撤掉上次运行留下的 1 张限价单，按最新 K 线重新挂
+12-08 18:24:01 品种较多 (200 个)，断线重连时不用 REST 补回断线期间的逐笔 (避免超出币安频率限制)
+12-08 18:24:01 拉取 200 个品种的历史 K 线…
+12-08 18:24:02 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 18:24:08 历史 K 线拉取完成，用时 7s
+12-08 18:24:08 STRKUSDT 不交易: 价格跳动 0.0001000 是价格的 0.183%，超过 max_tick_pct 0.030%
+12-08 18:24:08 CKBUSDT 不交易: 价格跳动 0.0000010 是价格的 0.067%，超过 max_tick_pct 0.030%
+12-08 18:24:08 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:24:08 KORUUSDT 不交易: 价格跳动 0.01000 是价格的 0.134%，超过 max_tick_pct 0.030%
+12-08 18:24:08 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.049%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MEMEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.262%，超过 max_tick_pct 0.030%
+12-08 18:24:08 TRUMPUSDT 不交易: 价格跳动 0.001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.095%，超过 max_tick_pct 0.030%
+12-08 18:24:08 WLFIUSDT 不交易: 价格跳动 0.0001000 是价格的 1.370%，超过 max_tick_pct 0.030%
+12-08 18:24:08 AVAAIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.121%，超过 max_tick_pct 0.030%
+12-08 18:24:08 XPLUSDT 不交易: 价格跳动 0.0001000 是价格的 0.383%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ZKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.152%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BULLAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.156%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ONDOUSDT 不交易: 价格跳动 0.0001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:24:08 RIVERUSDT 不交易: 价格跳动 0.001000 是价格的 0.154%，超过 max_tick_pct 0.030%
+12-08 18:24:08 1000SHIBUSDT 不交易: 价格跳动 0.000001 是价格的 0.030%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BLESSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.058%，超过 max_tick_pct 0.030%
+12-08 18:24:08 FETUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:24:08 EULUSDT 不交易: 价格跳动 0.001000 是价格的 0.139%，超过 max_tick_pct 0.030%
+12-08 18:24:08 COMPUSDT 不交易: 价格跳动 0.01 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 18:24:08 IDOLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:24:08 CRVUSDT 不交易: 价格跳动 0.000100 是价格的 0.075%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BIGTIMEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.231%，超过 max_tick_pct 0.030%
+12-08 18:24:08 OPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.152%，超过 max_tick_pct 0.030%
+12-08 18:24:08 FARTCOINUSDT 不交易: 价格跳动 0.0001000 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:24:08 USELESSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.119%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ACTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.085%，超过 max_tick_pct 0.030%
+12-08 18:24:08 METUSDT 不交易: 价格跳动 0.0001000 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 18:24:08 JUPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.050%，超过 max_tick_pct 0.030%
+12-08 18:24:08 TIAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:24:08 XVGUSDT 不交易: 价格跳动 0.0000010 是价格的 0.066%，超过 max_tick_pct 0.030%
+12-08 18:24:08 DASHUSDT 不交易: 价格跳动 0.01 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ESPORTSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.138%，超过 max_tick_pct 0.030%
+12-08 18:24:08 VANAUSDT 不交易: 价格跳动 0.001000 是价格的 0.164%，超过 max_tick_pct 0.030%
+12-08 18:24:08 1000BONKUSDT 不交易: 价格跳动 0.0000010 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:24:08 JCTUSDT 不交易: 价格跳动 0.0000010 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:24:08 WIFUSDT 不交易: 价格跳动 0.0001000 是价格的 0.081%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ZETAUSDT 不交易: 价格跳动 0.000100 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:24:08 RENDERUSDT 不交易: 价格跳动 0.0010000 是价格的 0.090%，超过 max_tick_pct 0.030%
+12-08 18:24:08 KAVAUSDT 不交易: 价格跳动 0.000010 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:24:08 INITUSDT 不交易: 价格跳动 0.0001000 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:24:08 APEUSDT 不交易: 价格跳动 0.0001 是价格的 0.228%，超过 max_tick_pct 0.030%
+12-08 18:24:08 AEROUSDT 不交易: 价格跳动 0.0001000 是价格的 0.032%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MERLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:24:08 EIGENUSDT 不交易: 价格跳动 0.0001000 是价格的 0.143%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MONUSDT 不交易: 价格跳动 0.0000100 是价格的 0.129%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SEIUSDT 不交易: 价格跳动 0.0001000 是价格的 0.312%，超过 max_tick_pct 0.030%
+12-08 18:24:08 LDOUSDT 不交易: 价格跳动 0.000100 是价格的 0.051%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ATOMUSDT 不交易: 价格跳动 0.001 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:24:08 VIRTUALUSDT 不交易: 价格跳动 0.0001000 是价格的 0.037%，超过 max_tick_pct 0.030%
+12-08 18:24:08 NAORISUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:24:08 STABLEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MAGICUSDT 不交易: 价格跳动 0.000100 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ZEREBROUSDT 不交易: 价格跳动 0.0000100 是价格的 0.043%，超过 max_tick_pct 0.030%
+12-08 18:24:08 LABUSDT 不交易: 价格跳动 0.0000100 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:24:08 FHEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:24:08 STXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ORDIUSDT 不交易: 价格跳动 0.001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BERAUSDT 不交易: 价格跳动 0.001000 是价格的 1.515%，超过 max_tick_pct 0.030%
+12-08 18:24:08 IOTAUSDT 不交易: 价格跳动 0.000010 是价格的 0.038%，超过 max_tick_pct 0.030%
+12-08 18:24:08 GALAUSDT 不交易: 价格跳动 0.0000010 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:24:08 GRASSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SAHARAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.265%，超过 max_tick_pct 0.030%
+12-08 18:24:08 JTOUSDT 不交易: 价格跳动 0.000100 是价格的 0.063%，超过 max_tick_pct 0.030%
+12-08 18:24:08 AZTECUSDT 不交易: 价格跳动 0.0000100 是价格的 0.116%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SUSDT 不交易: 价格跳动 0.0001000 是价格的 0.380%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BSVUSDT 不交易: 价格跳动 0.01000 是价格的 0.071%，超过 max_tick_pct 0.030%
+12-08 18:24:08 HOTUSDT 不交易: 价格跳动 0.0000001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SANDUSDT 不交易: 价格跳动 0.00001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:24:08 KASUSDT 不交易: 价格跳动 0.0000100 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ZAMAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.220%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ARUSDT 不交易: 价格跳动 0.001 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:24:08 PARTIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SWARMSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:24:08 PORTALUSDT 不交易: 价格跳动 0.0000100 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MVLLUSDT 不交易: 价格跳动 0.01000 是价格的 0.114%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ONEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:24:08 LINEAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.559%，超过 max_tick_pct 0.030%
+12-08 18:24:08 PNUTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.041%，超过 max_tick_pct 0.030%
+12-08 18:24:08 MUBARAKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BUSDT 不交易: 价格跳动 0.0001000 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:24:08 1000FLOKIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.069%，超过 max_tick_pct 0.030%
+12-08 18:24:08 BANKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.088%，超过 max_tick_pct 0.030%
+12-08 18:24:08 CCUSDT 不交易: 价格跳动 0.0001000 是价格的 0.145%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SENTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.042%，超过 max_tick_pct 0.030%
+12-08 18:24:08 GIGGLEUSDT 不交易: 价格跳动 0.01000 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ICNTUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:24:08 PIPPINUSDT 不交易: 价格跳动 0.0000100 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:24:08 SPXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:24:08 WUSDT 不交易: 价格跳动 0.0000100 是价格的 0.136%，超过 max_tick_pct 0.030%
+12-08 18:24:08 WOOUSDT 不交易: 价格跳动 0.00001 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 18:24:08 HUSDT 不交易: 价格跳动 0.0000100 是价格的 0.173%，超过 max_tick_pct 0.030%
+12-08 18:24:08 NEIROUSDT 不交易: 价格跳动 0.00000010 是价格的 0.245%，超过 max_tick_pct 0.030%
+12-08 18:24:08 LISTAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.126%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ERAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.205%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ACEUSDT 不交易: 价格跳动 0.0001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:24:08 KOMAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.105%，超过 max_tick_pct 0.030%
+12-08 18:24:08 AXSUSDT 不交易: 价格跳动 0.0010 是价格的 0.189%，超过 max_tick_pct 0.030%
+12-08 18:24:08 POLYXUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:24:08 KAITOUSDT 不交易: 价格跳动 0.000100 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:24:08 ENSUSDT 不交易: 价格跳动 0.001 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:24:08 EDUUSDT 不交易: 价格跳动 0.0001000 是价格的 0.325%，超过 max_tick_pct 0.030%
+12-08 18:24:08 LSKUSDT 不交易: 价格跳动 0.000100 是价格的 0.090%，超过 max_tick_pct 0.030%
+12-08 18:24:08 INXUSDT 不交易: 价格跳动 0.0000010 是价格的 0.032%，超过 max_tick_pct 0.030%
+12-08 18:24:08 CHZUSDT 不交易: 价格跳动 0.00001 是价格的 0.137%，超过 max_tick_pct 0.030%
+12-08 18:24:09 BEAMXUSDT 接管持仓: 空 30418 @ 0.003463, 止损 0.00347
+12-08 18:24:09 BEAMXUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.003450 数量 30418 (只减仓)
+12-08 18:24:09 BNBUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 447.56 数量 22.34 (约 9998.49 USDT)，成交后止损 446.827 止盈(中轨) 450.243
+12-08 18:24:09 FIGHTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022844 数量 94499 (约 2158.74 USDT)，成交后止损 0.0226324 止盈(中轨) 0.0232128
+12-08 18:24:10 FIGHTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.023667 数量 94271 (约 2231.11 USDT)，成交后止损 0.0238792 止盈(中轨) 0.0232128
+12-08 18:24:10 APTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3562 数量 15791.7 (约 5625.00 USDT)，成交后止损 0.354934 止盈(中轨) 0.362915
+12-08 18:24:10 APTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3654 数量 15534.3 (约 5676.23 USDT)，成交后止损 0.366687 止盈(中轨) 0.362915
+12-08 18:24:10 ETHFIUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3547 数量 16611.2 (约 5891.99 USDT)，成交后止损 0.353496 止盈(中轨) 0.357285
+12-08 18:24:10 ETHFIUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3634 数量 17274.7 (约 6277.63 USDT)，成交后止损 0.364558 止盈(中轨) 0.357285
+12-08 18:24:11 AINUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07091 数量 79309 (约 5623.80 USDT)，成交后止损 0.0706578 止盈(中轨) 0.071949
+12-08 18:24:11 AINUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07236 数量 78484 (约 5679.10 USDT)，成交后止损 0.0726148 止盈(中轨) 0.071949
+12-08 18:24:11 BEAMXUSDT  5m 收盘 0.003463   ATR 0.206%✓ 带 0.00343277/0.0034496/0.00346643 ADX 13.6 ER 0.22 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.0034496
+12-08 18:24:11 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 4，持仓 1，ATR 不在区间 6，暂停 0，震荡中 11，条件单名额剩 90/100
+12-08 18:24:12 账户推送: 该环境不支持 ?listenKey= 形式，改用 /ws/<listenKey>
+12-08 18:24:12 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:12 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 18:24:18 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:23 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:29 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:35 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:40 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:46 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:52 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:24:58 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:25:00 FIGHTUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022840 数量 92449 (约 2111.54 USDT)，成交后止损 0.0226237 止盈(中轨) 0.0232056
+12-08 18:25:01 FIGHTUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.023665 数量 92726 (约 2194.36 USDT)，成交后止损 0.0238807 止盈(中轨) 0.0232056
+12-08 18:25:01 ETHFIUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3550 数量 17727.6 (约 6293.30 USDT)，成交后止损 0.353872 止盈(中轨) 0.3574
+12-08 18:25:02 APTUSDT 撤多单 (触发价 0.3562): 价位取消
+12-08 18:25:02 APTUSDT 撤空单 (触发价 0.3654): 价位取消
+12-08 18:25:02 BEAMXUSDT  5m 收盘 0.003454   ATR 0.205%✓ 带 0.00343364/0.0034502/0.00346676 ADX 13.6 ER 0.11 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.0034502
+12-08 18:25:03 BNBUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 447.57 数量 22.34 (约 9998.71 USDT)，成交后止损 446.819 止盈(中轨) 450.211
+12-08 18:25:03 AINUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07238 数量 78710 (约 5697.03 USDT)，成交后止损 0.0726341 止盈(中轨) 0.071979
+12-08 18:25:04 5m 收盘汇总 (200 个品种): 挂单 多 4 / 空 3，持仓 1，ATR 不在区间 5，暂停 0，震荡中 14，条件单名额剩 92/100
+12-08 18:25:04 持仓 1 个，浮动盈亏合计 +0.23 USDT | BEAMXUSDT 空 +0.23
+12-08 18:25:10 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:25:16 持仓 1 个，浮动盈亏合计 +0.23 USDT | BEAMXUSDT 空 +0.23
+12-08 18:25:22 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:25:27 持仓 1 个，浮动盈亏合计 +0.20 USDT | BEAMXUSDT 空 +0.20
+12-08 18:25:32 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:25:37 持仓 1 个，浮动盈亏合计 +0.23 USDT | BEAMXUSDT 空 +0.23
+12-08 18:25:43 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:25:48 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:25:54 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:00 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:05 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:11 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:16 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:21 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:27 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:26:33 持仓 1 个，浮动盈亏合计 +0.21 USDT | BEAMXUSDT 空 +0.21
+12-08 18:26:38 持仓 1 个，浮动盈亏合计 +0.24 USDT | BEAMXUSDT 空 +0.24
+12-08 18:26:42 AINUSDT 挂单成交 (推送): 开空 73 @ 0.07222 (触发价 0.07238)
+12-08 18:26:42 AINUSDT 撤多单 (触发价 0.07091): 已有持仓
+12-08 18:26:42 AINUSDT 挂止损单 BUY STOP_MARKET 触发价 0.07263 数量 73 (只减仓)
+12-08 18:26:43 AINUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.07198 数量 73 (只减仓)
+12-08 18:26:43 AINUSDT 持仓数量 73 → 78710 (以交易所为准，推送)
+12-08 18:26:44 持仓 2 个，浮动盈亏合计 -13.20 USDT | BEAMXUSDT 空 +0.24 | AINUSDT 空 -13.44
+12-08 18:26:50 持仓 2 个，浮动盈亏合计 -13.58 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -13.85
+12-08 18:26:55 持仓 2 个，浮动盈亏合计 -13.58 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -13.85
+12-08 18:27:01 持仓 2 个，浮动盈亏合计 -13.79 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -14.07
+12-08 18:27:07 持仓 2 个，浮动盈亏合计 -14.29 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -14.56
+12-08 18:27:12 持仓 2 个，浮动盈亏合计 -15.97 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -16.25
+12-08 18:27:18 持仓 2 个，浮动盈亏合计 -15.99 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -16.26
+12-08 18:27:24 持仓 2 个，浮动盈亏合计 -16.00 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -16.27
+12-08 18:27:30 持仓 2 个，浮动盈亏合计 -16.25 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -16.52
+12-08 18:27:35 持仓 2 个，浮动盈亏合计 -14.86 USDT | BEAMXUSDT 空 +0.30 | AINUSDT 空 -15.17
+12-08 18:27:41 持仓 2 个，浮动盈亏合计 -14.81 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -15.08
+12-08 18:27:46 持仓 2 个，浮动盈亏合计 -14.81 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -15.08
+12-08 18:27:52 持仓 2 个，浮动盈亏合计 -14.73 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -15.00
+12-08 18:27:57 持仓 2 个，浮动盈亏合计 -13.94 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -14.21
+12-08 18:28:03 持仓 2 个，浮动盈亏合计 -13.88 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -14.16
+12-08 18:28:09 持仓 2 个，浮动盈亏合计 -7.59 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -7.86
+12-08 18:28:14 持仓 2 个，浮动盈亏合计 -7.59 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -7.86
+12-08 18:28:20 持仓 2 个，浮动盈亏合计 -7.58 USDT | BEAMXUSDT 空 +0.28 | AINUSDT 空 -7.86
+12-08 18:28:25 持仓 2 个，浮动盈亏合计 -7.58 USDT | BEAMXUSDT 空 +0.28 | AINUSDT 空 -7.86
+12-08 18:28:31 持仓 2 个，浮动盈亏合计 -6.79 USDT | BEAMXUSDT 空 +0.28 | AINUSDT 空 -7.07
+12-08 18:28:36 持仓 2 个，浮动盈亏合计 -6.79 USDT | BEAMXUSDT 空 +0.29 | AINUSDT 空 -7.07
+12-08 18:28:41 持仓 2 个，浮动盈亏合计 -6.78 USDT | BEAMXUSDT 空 +0.29 | AINUSDT 空 -7.07
+12-08 18:28:47 持仓 2 个，浮动盈亏合计 -6.80 USDT | BEAMXUSDT 空 +0.27 | AINUSDT 空 -7.07
+12-08 18:28:53 持仓 2 个，浮动盈亏合计 -6.78 USDT | BEAMXUSDT 空 +0.29 | AINUSDT 空 -7.07
+12-08 18:28:58 持仓 2 个，浮动盈亏合计 -6.78 USDT | BEAMXUSDT 空 +0.29 | AINUSDT 空 -7.07
+12-08 18:29:04 持仓 2 个，浮动盈亏合计 -6.95 USDT | BEAMXUSDT 空 +0.13 | AINUSDT 空 -7.07
+12-08 18:29:09 持仓 2 个，浮动盈亏合计 +0.15 USDT | BEAMXUSDT 空 +0.14 | AINUSDT 空 +0.01
+12-08 18:29:14 持仓 2 个，浮动盈亏合计 +0.16 USDT | BEAMXUSDT 空 +0.15 | AINUSDT 空 +0.01
+12-08 18:29:20 持仓 2 个，浮动盈亏合计 -0.41 USDT | BEAMXUSDT 空 +0.15 | AINUSDT 空 -0.56
+12-08 18:29:26 持仓 2 个，浮动盈亏合计 -0.39 USDT | BEAMXUSDT 空 +0.17 | AINUSDT 空 -0.56
+12-08 18:29:31 持仓 2 个，浮动盈亏合计 -0.37 USDT | BEAMXUSDT 空 +0.18 | AINUSDT 空 -0.56
+12-08 18:29:37 持仓 2 个，浮动盈亏合计 +1.78 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.19
+12-08 18:29:43 持仓 2 个，浮动盈亏合计 +1.01 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.21
+12-08 18:29:49 持仓 2 个，浮动盈亏合计 +0.98 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.18
+12-08 18:29:54 持仓 2 个，浮动盈亏合计 +1.93 USDT | AINUSDT 空 +1.75 | BEAMXUSDT 空 +0.18
+12-08 18:30:00 持仓 2 个，浮动盈亏合计 +0.98 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.18
+12-08 18:30:00 AINUSDT 止盈跟随中轨 0.07198 → 0.07200
+12-08 18:30:00 AINUSDT    5m 收盘 0.07207    ATR 0.369%✓ 带 0.0716127/0.071997/0.0723813 ADX 13.5 ER 0.14 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 78710 @ 0.07222 止损 0.0726341 止盈 0.071997
+12-08 18:30:01 FIGHTUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022838 数量 98920 (约 2259.13 USDT)，成交后止损 0.0226358 止盈(中轨) 0.0231999
+12-08 18:30:02 SPYUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 721.86 数量 13.85 (约 9997.76 USDT)，成交后止损 721.478 止盈(中轨) 725.189
+12-08 18:30:02 ASTERUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3924 数量 24160 (约 9480.38 USDT)，成交后止损 0.393228 止盈(中轨) 0.388465
+12-08 18:30:02 APTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3565 数量 17597.0 (约 6273.33 USDT)，成交后止损 0.355363 止盈(中轨) 0.362685
+12-08 18:30:03 ETHFIUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3552 数量 18606.2 (约 6608.92 USDT)，成交后止损 0.354125 止盈(中轨) 0.357475
+12-08 18:30:03 ETHFIUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3633 数量 19124.9 (约 6948.08 USDT)，成交后止损 0.364346 止盈(中轨) 0.357475
+12-08 18:30:04 BEAMXUSDT 止盈跟随中轨 0.00345 → 0.003451
+12-08 18:30:04 BEAMXUSDT  5m 收盘 0.003457   ATR 0.200%✓ 带 0.00343395/0.0034507/0.00346745 ADX 13.4 ER 0.10 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.0034507
+12-08 18:30:04 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 2，ATR 不在区间 5，暂停 0，震荡中 16，条件单名额剩 90/100
+12-08 18:30:06 持仓 2 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.18 | AINUSDT 空 +0.01
+12-08 18:30:11 持仓 2 个，浮动盈亏合计 +0.16 USDT | BEAMXUSDT 空 +0.15 | AINUSDT 空 +0.01
+12-08 18:30:17 持仓 2 个，浮动盈亏合计 +0.19 USDT | BEAMXUSDT 空 +0.18 | AINUSDT 空 +0.01
+12-08 18:30:23 持仓 2 个，浮动盈亏合计 +0.95 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.15
+12-08 18:30:29 持仓 2 个，浮动盈亏合计 +0.95 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.15
+12-08 18:30:35 持仓 2 个，浮动盈亏合计 +0.95 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.15
+12-08 18:30:40 持仓 2 个，浮动盈亏合计 +0.92 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.12
+12-08 18:30:46 持仓 2 个，浮动盈亏合计 +2.49 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 +0.12
+12-08 18:30:51 持仓 2 个，浮动盈亏合计 +2.46 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 +0.09
+12-08 18:30:56 持仓 2 个，浮动盈亏合计 +2.46 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 +0.09
+12-08 18:31:02 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:31:07 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:31:13 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:31:18 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:31:23 持仓 2 个，浮动盈亏合计 +2.94 USDT | AINUSDT 空 +2.85 | BEAMXUSDT 空 +0.09
+12-08 18:31:29 持仓 2 个，浮动盈亏合计 +1.68 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.10
+12-08 18:31:35 持仓 2 个，浮动盈亏合计 +1.71 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.12
+12-08 18:31:41 持仓 2 个，浮动盈亏合计 +2.49 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 +0.12
+12-08 18:31:46 持仓 2 个，浮动盈亏合计 +2.49 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 +0.12
+12-08 18:31:51 持仓 2 个，浮动盈亏合计 +2.25 USDT | AINUSDT 空 +2.13 | BEAMXUSDT 空 +0.12
+12-08 18:31:56 持仓 2 个，浮动盈亏合计 +1.66 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.08
+12-08 18:32:02 持仓 2 个，浮动盈亏合计 +1.66 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.08
+12-08 18:32:08 持仓 2 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.08 | AINUSDT 空 +0.01
+12-08 18:32:14 持仓 2 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.08 | AINUSDT 空 +0.01
+12-08 18:32:19 持仓 2 个，浮动盈亏合计 -3.06 USDT | BEAMXUSDT 空 +0.08 | AINUSDT 空 -3.14
+12-08 18:32:25 持仓 2 个，浮动盈亏合计 -4.63 USDT | BEAMXUSDT 空 +0.08 | AINUSDT 空 -4.71
+12-08 18:32:31 持仓 2 个，浮动盈亏合计 +0.89 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.09
+12-08 18:32:37 持仓 2 个，浮动盈亏合计 +0.89 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.09
+12-08 18:32:42 持仓 2 个，浮动盈亏合计 +0.89 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.09
+12-08 18:32:47 持仓 2 个，浮动盈亏合计 +0.88 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.09
+12-08 18:32:52 持仓 2 个，浮动盈亏合计 +0.88 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.09
+12-08 18:32:57 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:33:03 持仓 2 个，浮动盈亏合计 +3.25 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 +0.09
+12-08 18:33:08 持仓 2 个，浮动盈亏合计 +4.01 USDT | AINUSDT 空 +3.94 | BEAMXUSDT 空 +0.06
+12-08 18:33:14 持仓 2 个，浮动盈亏合计 +1.65 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.06
+12-08 18:33:19 持仓 2 个，浮动盈亏合计 +1.66 USDT | AINUSDT 空 +1.58 | BEAMXUSDT 空 +0.07
+12-08 18:33:25 持仓 2 个，浮动盈亏合计 +0.87 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.08
+12-08 18:33:31 持仓 2 个，浮动盈亏合计 +0.81 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 +0.01
+12-08 18:33:36 持仓 2 个，浮动盈亏合计 +0.77 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 -0.03
+12-08 18:33:42 持仓 2 个，浮动盈亏合计 +0.77 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 -0.03
+12-08 18:33:47 持仓 2 个，浮动盈亏合计 -1.60 USDT | BEAMXUSDT 空 -0.03 | AINUSDT 空 -1.56
+12-08 18:33:52 持仓 2 个，浮动盈亏合计 -1.62 USDT | BEAMXUSDT 空 -0.06 | AINUSDT 空 -1.56
+12-08 18:33:57 持仓 2 个，浮动盈亏合计 -1.63 USDT | BEAMXUSDT 空 -0.06 | AINUSDT 空 -1.56
+12-08 18:34:03 持仓 2 个，浮动盈亏合计 -1.63 USDT | BEAMXUSDT 空 -0.06 | AINUSDT 空 -1.56
+12-08 18:34:08 持仓 2 个，浮动盈亏合计 -1.63 USDT | BEAMXUSDT 空 -0.06 | AINUSDT 空 -1.56
+12-08 18:34:14 持仓 2 个，浮动盈亏合计 -1.66 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -1.56
+12-08 18:34:20 持仓 2 个，浮动盈亏合计 -1.66 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -1.56
+12-08 18:34:25 持仓 2 个，浮动盈亏合计 -1.66 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -1.56
+12-08 18:34:30 持仓 2 个，浮动盈亏合计 -1.66 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -1.56
+12-08 18:34:36 持仓 2 个，浮动盈亏合计 -1.66 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -1.56
+12-08 18:34:42 持仓 2 个，浮动盈亏合计 -0.87 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -0.78
+12-08 18:34:47 持仓 2 个，浮动盈亏合计 -0.87 USDT | BEAMXUSDT 空 -0.09 | AINUSDT 空 -0.78
+12-08 18:34:52 持仓 2 个，浮动盈亏合计 -0.08 USDT | AINUSDT 空 +0.01 | BEAMXUSDT 空 -0.09
+12-08 18:34:57 持仓 2 个，浮动盈亏合计 -10.27 USDT | BEAMXUSDT 空 -0.04 | AINUSDT 空 -10.22
+12-08 18:35:00 ASTERUSDT 撤空单 (触发价 0.3924): 价位取消
+12-08 18:35:01 BNBUSDT 撤多单 (触发价 447.57): 价位取消
+12-08 18:35:01 AINUSDT 止盈跟随中轨 0.072 → 0.07201
+12-08 18:35:01 AINUSDT    5m 收盘 0.07211    ATR 0.394%✓ 带 0.0716209/0.0720065/0.0723921 ADX 12.8 ER 0.08 1hADX 10.7 (有持仓)  挂单 多@- 空@-  持仓 空 78710 @ 0.07222 止损 0.0726341 止盈 0.0720065
+12-08 18:35:01 ETHUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 1434.30 数量 6.972 (约 9999.94 USDT)，成交后止损 1432.1 止盈(中轨) 1447
+12-08 18:35:01 ETHUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 1453.83 数量 6.878 (约 9999.44 USDT)，成交后止损 1456.03 止盈(中轨) 1447
+12-08 18:35:02 SPYUSDT 撤多单 (触发价 721.86): 价位取消
+12-08 18:35:02 FIGHTUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022839 数量 99153 (约 2264.56 USDT)，成交后止损 0.0226373 止盈(中轨) 0.0231955
+12-08 18:35:03 ZECUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 752.34 数量 5.625 (约 4231.91 USDT)，成交后止损 748.785 止盈(中轨) 762.866
+12-08 18:35:03 BEAMXUSDT  5m 收盘 0.003466   ATR 0.212%✓ 带 0.00343383/0.00345075/0.00346767 ADX 14.2 ER 0.01 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345075
+12-08 18:35:03 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 2，ATR 不在区间 5，暂停 0，震荡中 15，条件单名额剩 90/100
+12-08 18:35:03 持仓 2 个，浮动盈亏合计 -2.40 USDT | BEAMXUSDT 空 -0.04 | AINUSDT 空 -2.35
+12-08 18:35:08 持仓 2 个，浮动盈亏合计 -2.40 USDT | BEAMXUSDT 空 -0.04 | AINUSDT 空 -2.35
+12-08 18:35:13 持仓 2 个，浮动盈亏合计 -2.40 USDT | BEAMXUSDT 空 -0.04 | AINUSDT 空 -2.35
+12-08 18:35:19 持仓 2 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 +0.01 | BEAMXUSDT 空 -0.04
+12-08 18:35:25 持仓 2 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 +0.01 | BEAMXUSDT 空 -0.04
+12-08 18:35:31 持仓 2 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 +0.01 | BEAMXUSDT 空 -0.03
+12-08 18:35:37 持仓 2 个，浮动盈亏合计 -0.03 USDT | AINUSDT 空 +0.01 | BEAMXUSDT 空 -0.04
+12-08 18:35:42 持仓 2 个，浮动盈亏合计 +0.74 USDT | AINUSDT 空 +0.80 | BEAMXUSDT 空 -0.05
+12-08 18:35:48 持仓 2 个，浮动盈亏合计 +2.31 USDT | AINUSDT 空 +2.37 | BEAMXUSDT 空 -0.06
+12-08 18:35:53 持仓 2 个，浮动盈亏合计 +2.74 USDT | AINUSDT 空 +2.81 | BEAMXUSDT 空 -0.07
+12-08 18:35:59 持仓 2 个，浮动盈亏合计 +2.75 USDT | AINUSDT 空 +2.81 | BEAMXUSDT 空 -0.06
+12-08 18:36:04 持仓 2 个，浮动盈亏合计 +3.03 USDT | AINUSDT 空 +3.11 | BEAMXUSDT 空 -0.08
+12-08 18:36:10 持仓 2 个，浮动盈亏合计 +3.10 USDT | AINUSDT 空 +3.16 | BEAMXUSDT 空 -0.06
+12-08 18:36:10 AINUSDT 持仓数量 78710 → 78638 (以交易所为准，推送)
+12-08 18:36:11 AINUSDT 持仓数量 78638 → 78565 (以交易所为准，推送)
+12-08 18:36:12 AINUSDT 持仓数量 78565 → 78487 (以交易所为准，推送)
+12-08 18:36:13 AINUSDT 持仓数量 78487 → 78413 (以交易所为准，推送)
+12-08 18:36:15 持仓 2 个，浮动盈亏合计 +3.09 USDT | AINUSDT 空 +3.15 | BEAMXUSDT 空 -0.06
+12-08 18:36:21 持仓 2 个，浮动盈亏合计 +3.09 USDT | AINUSDT 空 +3.15 | BEAMXUSDT 空 -0.06
+12-08 18:36:25 AINUSDT 持仓数量 78413 → 78341 (以交易所为准，推送)
+12-08 18:36:26 AINUSDT 持仓已平 (市价平仓: 价格 0.07201 已到止盈 0.07201): 空 78341，开仓 0.07222，约 0.07201 平出，盈亏约 +16.45 USDT (未计手续费，以交易所为准)
+12-08 18:36:26 AINUSDT 交易所上有不是本程序开的持仓 -78268 @ 0.07208013: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:36:27 AINUSDT 交易所上有不是本程序开的持仓 -78192 @ 0.07208013: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:36:27 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:36:27 AINUSDT 交易所上有不是本程序开的持仓 -78114 @ 0.07208013: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:36:27 AINUSDT 交易所上有不是本程序开的持仓 -76733 @ 0.07208013: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:36:27 AINUSDT 交易所上有不是本程序开的持仓 -74621 @ 0.07208013: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:36:27 AINUSDT 外部持仓已平，恢复交易 (下一根 K 线挂单)
+12-08 18:36:32 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:36:37 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:36:43 持仓 1 个，浮动盈亏合计 -0.07 USDT | BEAMXUSDT 空 -0.07
+12-08 18:36:49 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:36:55 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:37:00 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:37:06 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:37:11 持仓 1 个，浮动盈亏合计 -0.04 USDT | BEAMXUSDT 空 -0.04
+12-08 18:37:17 持仓 1 个，浮动盈亏合计 -0.05 USDT | BEAMXUSDT 空 -0.05
+12-08 18:37:23 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:37:29 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:37:34 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:37:40 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:37:45 持仓 1 个，浮动盈亏合计 -0.06 USDT | BEAMXUSDT 空 -0.06
+12-08 18:37:50 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:37:56 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:38:01 持仓 1 个，浮动盈亏合计 -0.02 USDT | BEAMXUSDT 空 -0.02
+12-08 18:38:07 持仓 1 个，浮动盈亏合计 -0.03 USDT | BEAMXUSDT 空 -0.03
+12-08 18:38:12 持仓 1 个，浮动盈亏合计 +0.04 USDT | BEAMXUSDT 空 +0.04
+12-08 18:38:18 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:38:23 持仓 1 个，浮动盈亏合计 +0.02 USDT | BEAMXUSDT 空 +0.02
+12-08 18:38:29 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:38:34 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:38:40 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:38:46 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:38:52 退出: 撤掉 8 张入场挂单，止损/止盈单保留在交易所
+===== 2026-12-08 18:38:59 启动 goldline swing -config config/meanrev.yaml -live (pid 53565)
+12-08 18:38:59 币安环境: demo/testnet  REST https://demo-fapi.binance.com  WS wss://fstream.binancefuture.com/market
+12-08 18:39:02 撤掉上次运行留下的 1 张限价单，按最新 K 线重新挂
+12-08 18:39:02 品种较多 (200 个)，断线重连时不用 REST 补回断线期间的逐笔 (避免超出币安频率限制)
+12-08 18:39:02 拉取 200 个品种的历史 K 线…
+12-08 18:39:03 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 18:39:10 历史 K 线拉取完成，用时 7s
+12-08 18:39:10 STRKUSDT 不交易: 价格跳动 0.0001000 是价格的 0.186%，超过 max_tick_pct 0.030%
+12-08 18:39:10 CKBUSDT 不交易: 价格跳动 0.0000010 是价格的 0.067%，超过 max_tick_pct 0.030%
+12-08 18:39:10 NEARUSDT 不交易: 价格跳动 0.0010 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ADAUSDT 不交易: 价格跳动 0.00010 是价格的 0.077%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ENAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:39:10 KORUUSDT 不交易: 价格跳动 0.01000 是价格的 0.134%，超过 max_tick_pct 0.030%
+12-08 18:39:10 WLDUSDT 不交易: 价格跳动 0.0001000 是价格的 0.049%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MEMEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.263%，超过 max_tick_pct 0.030%
+12-08 18:39:10 TRUMPUSDT 不交易: 价格跳动 0.001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ARBUSDT 不交易: 价格跳动 0.000100 是价格的 0.094%，超过 max_tick_pct 0.030%
+12-08 18:39:10 WLFIUSDT 不交易: 价格跳动 0.0001000 是价格的 1.389%，超过 max_tick_pct 0.030%
+12-08 18:39:10 AVAAIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.118%，超过 max_tick_pct 0.030%
+12-08 18:39:10 XPLUSDT 不交易: 价格跳动 0.0001000 是价格的 0.382%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ZKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.151%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BULLAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.157%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ONDOUSDT 不交易: 价格跳动 0.0001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:39:10 RIVERUSDT 不交易: 价格跳动 0.001000 是价格的 0.154%，超过 max_tick_pct 0.030%
+12-08 18:39:10 1000SHIBUSDT 不交易: 价格跳动 0.000001 是价格的 0.030%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BLESSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.058%，超过 max_tick_pct 0.030%
+12-08 18:39:10 FETUSDT 不交易: 价格跳动 0.0001000 是价格的 0.111%，超过 max_tick_pct 0.030%
+12-08 18:39:10 EULUSDT 不交易: 价格跳动 0.001000 是价格的 0.140%，超过 max_tick_pct 0.030%
+12-08 18:39:10 COMPUSDT 不交易: 价格跳动 0.01 是价格的 0.089%，超过 max_tick_pct 0.030%
+12-08 18:39:10 IDOLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:39:10 CRVUSDT 不交易: 价格跳动 0.000100 是价格的 0.075%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BIGTIMEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.231%，超过 max_tick_pct 0.030%
+12-08 18:39:10 OPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.151%，超过 max_tick_pct 0.030%
+12-08 18:39:10 FARTCOINUSDT 不交易: 价格跳动 0.0001000 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:39:10 USELESSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.119%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ACTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.086%，超过 max_tick_pct 0.030%
+12-08 18:39:10 METUSDT 不交易: 价格跳动 0.0001000 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 18:39:10 JUPUSDT 不交易: 价格跳动 0.0001000 是价格的 0.050%，超过 max_tick_pct 0.030%
+12-08 18:39:10 TIAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:39:10 XVGUSDT 不交易: 价格跳动 0.0000010 是价格的 0.066%，超过 max_tick_pct 0.030%
+12-08 18:39:10 DASHUSDT 不交易: 价格跳动 0.01 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ESPORTSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.136%，超过 max_tick_pct 0.030%
+12-08 18:39:10 VANAUSDT 不交易: 价格跳动 0.001000 是价格的 0.166%，超过 max_tick_pct 0.030%
+12-08 18:39:10 1000BONKUSDT 不交易: 价格跳动 0.0000010 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:39:10 JCTUSDT 不交易: 价格跳动 0.0000010 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:39:10 WIFUSDT 不交易: 价格跳动 0.0001000 是价格的 0.080%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ZETAUSDT 不交易: 价格跳动 0.000100 是价格的 0.116%，超过 max_tick_pct 0.030%
+12-08 18:39:10 RENDERUSDT 不交易: 价格跳动 0.0010000 是价格的 0.090%，超过 max_tick_pct 0.030%
+12-08 18:39:10 KAVAUSDT 不交易: 价格跳动 0.000010 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:39:10 INITUSDT 不交易: 价格跳动 0.0001000 是价格的 0.080%，超过 max_tick_pct 0.030%
+12-08 18:39:10 APEUSDT 不交易: 价格跳动 0.0001 是价格的 0.226%，超过 max_tick_pct 0.030%
+12-08 18:39:10 AEROUSDT 不交易: 价格跳动 0.0001000 是价格的 0.032%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MERLUSDT 不交易: 价格跳动 0.0000100 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:39:10 EIGENUSDT 不交易: 价格跳动 0.0001000 是价格的 0.143%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MONUSDT 不交易: 价格跳动 0.0000100 是价格的 0.129%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SEIUSDT 不交易: 价格跳动 0.0001000 是价格的 0.312%，超过 max_tick_pct 0.030%
+12-08 18:39:10 LDOUSDT 不交易: 价格跳动 0.000100 是价格的 0.051%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ATOMUSDT 不交易: 价格跳动 0.001 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:39:10 VIRTUALUSDT 不交易: 价格跳动 0.0001000 是价格的 0.037%，超过 max_tick_pct 0.030%
+12-08 18:39:10 NAORISUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:39:10 STABLEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MAGICUSDT 不交易: 价格跳动 0.000100 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ZEREBROUSDT 不交易: 价格跳动 0.0000100 是价格的 0.043%，超过 max_tick_pct 0.030%
+12-08 18:39:10 LABUSDT 不交易: 价格跳动 0.0000100 是价格的 0.045%，超过 max_tick_pct 0.030%
+12-08 18:39:10 FHEUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:39:10 STXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ORDIUSDT 不交易: 价格跳动 0.001000 是价格的 0.044%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BERAUSDT 不交易: 价格跳动 0.001000 是价格的 1.515%，超过 max_tick_pct 0.030%
+12-08 18:39:10 IOTAUSDT 不交易: 价格跳动 0.000010 是价格的 0.038%，超过 max_tick_pct 0.030%
+12-08 18:39:10 GALAUSDT 不交易: 价格跳动 0.0000010 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:39:10 GRASSUSDT 不交易: 价格跳动 0.0001000 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SAHARAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.262%，超过 max_tick_pct 0.030%
+12-08 18:39:10 JTOUSDT 不交易: 价格跳动 0.000100 是价格的 0.062%，超过 max_tick_pct 0.030%
+12-08 18:39:10 AZTECUSDT 不交易: 价格跳动 0.0000100 是价格的 0.115%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SUSDT 不交易: 价格跳动 0.0001000 是价格的 0.379%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BSVUSDT 不交易: 价格跳动 0.01000 是价格的 0.071%，超过 max_tick_pct 0.030%
+12-08 18:39:10 HOTUSDT 不交易: 价格跳动 0.0000001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SANDUSDT 不交易: 价格跳动 0.00001 是价格的 0.034%，超过 max_tick_pct 0.030%
+12-08 18:39:10 KASUSDT 不交易: 价格跳动 0.0000100 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ZAMAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.219%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ARUSDT 不交易: 价格跳动 0.001 是价格的 0.052%，超过 max_tick_pct 0.030%
+12-08 18:39:10 PARTIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.033%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SWARMSUSDT 不交易: 价格跳动 0.0000100 是价格的 0.167%，超过 max_tick_pct 0.030%
+12-08 18:39:10 PORTALUSDT 不交易: 价格跳动 0.0000100 是价格的 0.078%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MVLLUSDT 不交易: 价格跳动 0.01000 是价格的 0.114%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ONEUSDT 不交易: 价格跳动 0.0000010 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:39:10 LINEAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.559%，超过 max_tick_pct 0.030%
+12-08 18:39:10 PNUTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.041%，超过 max_tick_pct 0.030%
+12-08 18:39:10 MUBARAKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.040%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BUSDT 不交易: 价格跳动 0.0001000 是价格的 0.112%，超过 max_tick_pct 0.030%
+12-08 18:39:10 1000FLOKIUSDT 不交易: 价格跳动 0.0000100 是价格的 0.069%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BANKUSDT 不交易: 价格跳动 0.0000100 是价格的 0.087%，超过 max_tick_pct 0.030%
+12-08 18:39:10 CCUSDT 不交易: 价格跳动 0.0001000 是价格的 0.145%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SENTUSDT 不交易: 价格跳动 0.0000100 是价格的 0.042%，超过 max_tick_pct 0.030%
+12-08 18:39:10 GIGGLEUSDT 不交易: 价格跳动 0.01000 是价格的 0.061%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ICNTUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:39:10 PIPPINUSDT 不交易: 价格跳动 0.0000100 是价格的 0.096%，超过 max_tick_pct 0.030%
+12-08 18:39:10 SPXUSDT 不交易: 价格跳动 0.0001000 是价格的 0.039%，超过 max_tick_pct 0.030%
+12-08 18:39:10 WUSDT 不交易: 价格跳动 0.0000100 是价格的 0.135%，超过 max_tick_pct 0.030%
+12-08 18:39:10 WOOUSDT 不交易: 价格跳动 0.00001 是价格的 0.113%，超过 max_tick_pct 0.030%
+12-08 18:39:10 HUSDT 不交易: 价格跳动 0.0000100 是价格的 0.164%，超过 max_tick_pct 0.030%
+12-08 18:39:10 NEIROUSDT 不交易: 价格跳动 0.00000010 是价格的 0.245%，超过 max_tick_pct 0.030%
+12-08 18:39:10 LISTAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.126%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ERAUSDT 不交易: 价格跳动 0.0001000 是价格的 0.205%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ACEUSDT 不交易: 价格跳动 0.0001000 是价格的 0.132%，超过 max_tick_pct 0.030%
+12-08 18:39:10 KOMAUSDT 不交易: 价格跳动 0.0000100 是价格的 0.105%，超过 max_tick_pct 0.030%
+12-08 18:39:10 AXSUSDT 不交易: 价格跳动 0.0010 是价格的 0.188%，超过 max_tick_pct 0.030%
+12-08 18:39:10 POLYXUSDT 不交易: 价格跳动 0.0000100 是价格的 0.046%，超过 max_tick_pct 0.030%
+12-08 18:39:10 KAITOUSDT 不交易: 价格跳动 0.000100 是价格的 0.082%，超过 max_tick_pct 0.030%
+12-08 18:39:10 ENSUSDT 不交易: 价格跳动 0.001 是价格的 0.035%，超过 max_tick_pct 0.030%
+12-08 18:39:10 EDUUSDT 不交易: 价格跳动 0.0001000 是价格的 0.324%，超过 max_tick_pct 0.030%
+12-08 18:39:10 LSKUSDT 不交易: 价格跳动 0.000100 是价格的 0.089%，超过 max_tick_pct 0.030%
+12-08 18:39:10 INXUSDT 不交易: 价格跳动 0.0000010 是价格的 0.031%，超过 max_tick_pct 0.030%
+12-08 18:39:10 CHZUSDT 不交易: 价格跳动 0.00001 是价格的 0.137%，超过 max_tick_pct 0.030%
+12-08 18:39:10 BEAMXUSDT 接管持仓: 空 30418 @ 0.003463, 止损 0.00347
+12-08 18:39:11 BEAMXUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.003451 数量 30418 (只减仓)
+12-08 18:39:11 ETHUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 1434.30 数量 6.972 (约 9999.94 USDT)，成交后止损 1432.1 止盈(中轨) 1447
+12-08 18:39:11 ETHUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 1453.83 数量 6.878 (约 9999.44 USDT)，成交后止损 1456.03 止盈(中轨) 1447
+12-08 18:39:11 ZECUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 752.34 数量 5.625 (约 4231.91 USDT)，成交后止损 748.785 止盈(中轨) 762.866
+12-08 18:39:12 ZECUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 769.95 数量 5.634 (约 4337.90 USDT)，成交后止损 773.499 止盈(中轨) 762.866
+12-08 18:39:12 FIGHTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.022839 数量 99153 (约 2264.56 USDT)，成交后止损 0.0226373 止盈(中轨) 0.0231955
+12-08 18:39:12 FIGHTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.023665 数量 99205 (约 2347.69 USDT)，成交后止损 0.0238666 止盈(中轨) 0.0231955
+12-08 18:39:12 APTUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3565 数量 18986.3 (约 6768.62 USDT)，成交后止损 0.355447 止盈(中轨) 0.36254
+12-08 18:39:13 APTUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3645 数量 18616.3 (约 6785.64 USDT)，成交后止损 0.365574 止盈(中轨) 0.36254
+12-08 18:39:13 ETHFIUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3552 数量 19396.1 (约 6889.49 USDT)，成交后止损 0.354169 止盈(中轨) 0.35748
+12-08 18:39:13 ETHFIUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3633 数量 20652.2 (约 7502.94 USDT)，成交后止损 0.364268 止盈(中轨) 0.35748
+12-08 18:39:13 AINUSDT 挂多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07091 数量 70708 (约 5013.90 USDT)，成交后止损 0.0706271 止盈(中轨) 0.0720065
+12-08 18:39:14 AINUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07239 数量 69834 (约 5055.28 USDT)，成交后止损 0.0726764 止盈(中轨) 0.0720065
+12-08 18:39:14 BEAMXUSDT  5m 收盘 0.003466   ATR 0.212%✓ 带 0.00343383/0.00345075/0.00346767 ADX 14.2 ER 0.01 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345075
+12-08 18:39:14 5m 收盘汇总 (200 个品种): 挂单 多 6 / 空 6，持仓 1，ATR 不在区间 5，暂停 0，震荡中 16，条件单名额剩 87/100
+12-08 18:39:15 账户推送: 该环境不支持 ?listenKey= 形式，改用 /ws/<listenKey>
+12-08 18:39:15 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:39:15 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 18:39:20 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:39:26 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:39:31 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:39:37 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:39:42 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:39:44 FIGHTUSDT 挂单成交 (推送): 开空 99205 @ 0.023662 (触发价 0.023665)
+12-08 18:39:44 FIGHTUSDT 撤多单 (触发价 0.022839): 已有持仓
+12-08 18:39:44 FIGHTUSDT 挂止损单 BUY STOP_MARKET 触发价 0.023867 数量 99205 (只减仓)
+12-08 18:39:44 FIGHTUSDT 挂止盈单 BUY LIMIT 只做maker 价格 0.023196 数量 99205 (只减仓)
+12-08 18:39:48 持仓 2 个，浮动盈亏合计 +3.19 USDT | FIGHTUSDT 空 +3.10 | BEAMXUSDT 空 +0.09
+12-08 18:39:54 持仓 2 个，浮动盈亏合计 +3.20 USDT | FIGHTUSDT 空 +3.08 | BEAMXUSDT 空 +0.12
+12-08 18:40:00 持仓 2 个，浮动盈亏合计 +1.84 USDT | FIGHTUSDT 空 +1.72 | BEAMXUSDT 空 +0.12
+12-08 18:40:00 FIGHTUSDT 止盈跟随中轨 0.023196 → 0.023214
+12-08 18:40:00 FIGHTUSDT  5m 收盘 0.023704   ATR 0.995%✓ 带 0.0227975/0.0232135/0.0236295 ADX 13.2 ER 0.13 1hADX 24.8 (有持仓)  挂单 多@- 空@-  持仓 空 99205 @ 0.023662 止损 0.0238666 止盈 0.0232135
+12-08 18:40:01 ZECUSDT 撤空单 (触发价 769.95): 价位取消
+12-08 18:40:01 APTUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3566 数量 18964.6 (约 6762.78 USDT)，成交后止损 0.355545 止盈(中轨) 0.36247
+12-08 18:40:02 APTUSDT 撤空单 (触发价 0.3645): 价位取消
+12-08 18:40:02 ETHFIUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3553 数量 18188.5 (约 6462.37 USDT)，成交后止损 0.3542 止盈(中轨) 0.35752
+12-08 18:40:03 ETHFIUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.3631 数量 17967.9 (约 6524.14 USDT)，成交后止损 0.364213 止盈(中轨) 0.35752
+12-08 18:40:04 ETHUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 1434.33 数量 6.971 (约 9998.71 USDT)，成交后止损 1432.19 止盈(中轨) 1446.92
+12-08 18:40:05 ETHUSDT 改空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 1453.82 数量 6.878 (约 9999.37 USDT)，成交后止损 1455.95 止盈(中轨) 1446.92
+12-08 18:40:05 BEAMXUSDT  5m 收盘 0.003459   ATR 0.217%✓ 带 0.00343412/0.00345055/0.00346698 ADX 15.0 ER 0.04 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345055
+12-08 18:40:05 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 2，ATR 不在区间 5，暂停 0，震荡中 21，条件单名额剩 90/100
+12-08 18:40:06 持仓 2 个，浮动盈亏合计 +1.64 USDT | FIGHTUSDT 空 +1.52 | BEAMXUSDT 空 +0.12
+12-08 18:40:12 持仓 2 个，浮动盈亏合计 -10.47 USDT | BEAMXUSDT 空 +0.09 | FIGHTUSDT 空 -10.56
+12-08 18:40:18 持仓 2 个，浮动盈亏合计 -13.53 USDT | BEAMXUSDT 空 +0.09 | FIGHTUSDT 空 -13.62
+12-08 18:40:23 持仓 2 个，浮动盈亏合计 -14.20 USDT | BEAMXUSDT 空 +0.09 | FIGHTUSDT 空 -14.29
+12-08 18:40:28 持仓 2 个，浮动盈亏合计 -13.70 USDT | BEAMXUSDT 空 +0.09 | FIGHTUSDT 空 -13.79
+12-08 18:40:33 持仓 2 个，浮动盈亏合计 -14.18 USDT | BEAMXUSDT 空 +0.09 | FIGHTUSDT 空 -14.28
+12-08 18:40:35 FIGHTUSDT 持仓已平 (止损/止盈单成交或被手动平仓，查询): 空 99205，开仓 0.023662，约 0.023867 平出，盈亏约 -20.34 USDT (未计手续费，以交易所为准)
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -98993 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -98778 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -98561 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -98342 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -98129 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -97915 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -97699 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -97485 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -97274 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -97055 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -96843 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 交易所上有不是本程序开的持仓 -96633 @ 0.023662: 不会动它，也暂停这个品种的交易，直到它被平掉
+12-08 18:40:35 FIGHTUSDT 外部持仓已平，恢复交易 (下一根 K 线挂单)
+12-08 18:40:39 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:40:45 持仓 1 个，浮动盈亏合计 -0.01 USDT | BEAMXUSDT 空 -0.01
+12-08 18:40:50 持仓 1 个，浮动盈亏合计 -0.01 USDT | BEAMXUSDT 空 -0.01
+12-08 18:40:55 持仓 1 个，浮动盈亏合计 -0.00 USDT | BEAMXUSDT 空 -0.00
+12-08 18:41:01 持仓 1 个，浮动盈亏合计 +0.01 USDT | BEAMXUSDT 空 +0.01
+12-08 18:41:06 持仓 1 个，浮动盈亏合计 +0.05 USDT | BEAMXUSDT 空 +0.05
+12-08 18:41:11 持仓 1 个，浮动盈亏合计 +0.06 USDT | BEAMXUSDT 空 +0.06
+12-08 18:41:16 持仓 1 个，浮动盈亏合计 +0.07 USDT | BEAMXUSDT 空 +0.07
+12-08 18:41:22 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:41:28 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:41:34 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:41:39 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:41:45 持仓 1 个，浮动盈亏合计 +0.08 USDT | BEAMXUSDT 空 +0.08
+12-08 18:41:50 持仓 1 个，浮动盈亏合计 +0.09 USDT | BEAMXUSDT 空 +0.09
+12-08 18:41:56 持仓 1 个，浮动盈亏合计 +0.11 USDT | BEAMXUSDT 空 +0.11
+12-08 18:42:01 持仓 1 个，浮动盈亏合计 +0.11 USDT | BEAMXUSDT 空 +0.11
+12-08 18:42:06 持仓 1 个，浮动盈亏合计 +0.11 USDT | BEAMXUSDT 空 +0.11
+12-08 18:42:12 持仓 1 个，浮动盈亏合计 +0.11 USDT | BEAMXUSDT 空 +0.11
+12-08 18:42:17 持仓 1 个，浮动盈亏合计 -0.02 USDT | BEAMXUSDT 空 -0.02
+12-08 18:42:22 持仓 1 个，浮动盈亏合计 +0.01 USDT | BEAMXUSDT 空 +0.01
+12-08 18:42:28 持仓 1 个，浮动盈亏合计 +0.01 USDT | BEAMXUSDT 空 +0.01
+12-08 18:42:33 持仓 1 个，浮动盈亏合计 +0.02 USDT | BEAMXUSDT 空 +0.02
+12-08 18:42:39 持仓 1 个，浮动盈亏合计 +0.02 USDT | BEAMXUSDT 空 +0.02
+12-08 18:42:45 持仓 1 个，浮动盈亏合计 +0.01 USDT | BEAMXUSDT 空 +0.01
+12-08 18:42:53 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:42:58 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:44:37 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=c3e14f17c6f3667539ab74ae1ec4dd3d10f3c4d911562780f9c618896f5c8117&timestamp=1796726677647": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:44:37 检查挂单失败: Get "https://demo-fapi.binance.com/fapi/v1/openAlgoOrders?recvWindow=5000&signature=3b81ea34b8f1ee98b6e17040093fc14aaf839e7fe4911f7a5493e1b1f9c5ef77&timestamp=1796726677650": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:44:40 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=953725bf206c5aa6eccdb2122f72d52ecd43dd14b864aca0cada730395469f84&timestamp=1796726680647": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:44:40 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:44:43 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=2a8c2fc5c8d4dda7c080ecb0d8e332e288becd04c78e29ffd5c84b0031113b05&timestamp=1796726683647": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:44:46 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=a102dc44de48197aed050e94798fc5c182c7f425838ce65ff1c6fe486319eb9b&timestamp=1796726686646": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:44:46 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:52:24 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=8e07989e02562187967409c420ee5f74238b42509cfb5c13bb233f7bcb4e675b&timestamp=1796727144941": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:24 ETHUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356498&recvWindow=5000&signature=19afddd9b63ad1df4bdaf3d34f9afe41434063899ddead857c3f13d18c13f3d8&timestamp=1796727144945": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:24 ETHUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356507&recvWindow=5000&signature=56d924fe50930043dcfabfc86038adfa7c237389a9c55e3fdbad44f1302ade38&timestamp=1796727145009": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:24 ZECUSDT 挂空单失败 (6.883 @ 769.93): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 MSTRUSDT 挂空单失败 (121.56 @ 65.80): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 CRCLUSDT 挂空单失败 (215.10 @ 46.49): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 APTUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356467&recvWindow=5000&signature=7e426498b14d135e8d226235cd60a6a5c5386a9bb016ec13678ef1194bb4095e&timestamp=1796727145264": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 ASTERUSDT 挂空单失败 (22244 @ 0.3924): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 ZROUSDT 挂空单失败 (7022.9 @ 0.6688): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 ETHFIUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356489&recvWindow=5000&signature=10ddd1dff35a5ec1297c9e24c157ef07c45f844b087dbab20758287e8a74df0c&timestamp=1796727145465": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 AINUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320355862&recvWindow=5000&signature=a558697cf1acc7e84b2fc500af36f04de00bcf54b90f5796ce7544797853740d&timestamp=1796727145646": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 AINUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320355868&recvWindow=5000&signature=94ebed0aa267c6f7134c7acc71145f213362d61fddf2c0c1109d9e034eca9729&timestamp=1796727145710": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:25 BEAMXUSDT  5m 收盘 0.003462   ATR 0.196%✓ 带 0.00343432/0.00345125/0.00346818 ADX 16.4 ER 0.17 1hADX 21.2 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345125
+12-08 18:52:25 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 1，ATR 不在区间 3，暂停 0，震荡中 17，条件单名额剩 91/100
+12-08 18:52:27 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=0065401a700397edd0814a6d144a4934624a03b7031748dfa3dae723259adc5f&timestamp=1796727147937": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:27 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 18:52:28 检查挂单失败: Get "https://demo-fapi.binance.com/fapi/v1/openAlgoOrders?recvWindow=5000&signature=6003d9b066e31e7ba59c0746d043d89292ce2b37ff4a95c20e7003ee3e9f73d7&timestamp=1796727148937": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 18:52:30 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=7bcd3dcebb38031b421bae10754187e32b49271fd7ac2d3979ce17aa2b305209&timestamp=1796727150937": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=28cce96596da2921fa1de10b8e8758206094a29dd777e8a3955ad7f028fe5451&timestamp=1796728062748": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 ETHUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356498&recvWindow=5000&signature=90221ebe38d29516317cbd0d184cc878c85345c6abf0fec53609494299e0d7ec&timestamp=1796728062822": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 ETHUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356507&recvWindow=5000&signature=fc7fd0eb6964fd9810641b2d975d6dcd3a823c0f8751a8b345dc1b9980048ba1&timestamp=1796728062886": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 ZECUSDT 挂空单失败 (7.823 @ 769.93): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 HYPEUSDT 挂空单失败 (145.42 @ 59.793): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:42 APTUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356467&recvWindow=5000&signature=b22d2c3969ef65866b0cca9963bfeb7a323922d56e2f4123c95138f387c5012e&timestamp=1796728063129": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 ZROUSDT 挂空单失败 (9565.9 @ 0.6671): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 ETHFIUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356479&recvWindow=5000&signature=b4225cfd1d4337f296a049c3975caf386c28a3a5e124bd299824ce6d04ae623b&timestamp=1796728063263": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 ETHFIUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356489&recvWindow=5000&signature=64855db3b3a0ab92ad009bfca7bc186c06043901bfac2fceb5589f64ae1013b1&timestamp=1796728063327": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 AINUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320355862&recvWindow=5000&signature=074742b83ea74884dcee55a8f8b1036752f8d0752d8b46d726d7f60ce296b52b&timestamp=1796728063511": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 BEAMXUSDT 撤旧止盈单失败，5 秒后重试: Delete "https://demo-fapi.binance.com/fapi/v1/order?orderId=264904700&recvWindow=5000&signature=daabcddffdf90e034a411aef5a835e2751fe1879be37a2c5d373e50e9f535aa1&symbol=BEAMXUSDT&timestamp=1796728063576": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:07:43 BEAMXUSDT  5m 收盘 0.003462   ATR 0.165%✓ 带 0.00343714/0.003454/0.00347086 ADX 18.1 ER 0.21 1hADX 21.6 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.003454
+12-08 19:07:43 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 1，ATR 不在区间 7，暂停 0，震荡中 16，条件单名额剩 91/100
+12-08 19:07:44 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 19:07:45 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=f1978b45b04bba4c8394bdbd780f75a4316ffb998edbe880bc39269c055d92e0&timestamp=1796728065746": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=dadc756e685ad1f966e407172c9aa20bf1e1e8ec6a44f01e57abc5f84f37e12f&timestamp=1796729004542": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 ETHUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356498&recvWindow=5000&signature=f962aa6b40c0199f9d51ded61a5bf980f518d337b51f85c7d78085cf13bcf304&timestamp=1796729004555": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 ETHUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356507&recvWindow=5000&signature=15c35ca88c61cbc5f22c39dc44c5af88adab0da78d828bb3933cd6bf7203cd8e&timestamp=1796729004619": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 ZECUSDT 挂空单失败 (10.582 @ 769.93): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 INJUSDT 挂空单失败 (1846.1 @ 5.275): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 APTUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356467&recvWindow=5000&signature=f7d28edf145249ff6caea90ebe70a482fdede89c62b3cb5902217874c38498e5&timestamp=1796729004845": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 ETHFIUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356479&recvWindow=5000&signature=1303f4510c1f32c1e352dcac85661d84916543dada9a73497ebbe69b19d715ff&timestamp=1796729004941": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:24 ETHFIUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356489&recvWindow=5000&signature=df654be2b039aee4895e03fb961c1e4b57793373c32d006e435993730c29f888&timestamp=1796729005006": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:25 AINUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320355862&recvWindow=5000&signature=ac2a9eb2d3154883eab64addcae3515deb88f2e939dbd5ace235f7feae3d225c&timestamp=1796729005192": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:25 BEAMXUSDT  5m 收盘 0.003462   ATR 0.116%✓ 带 0.00344083/0.00345655/0.00347227 ADX 19.5 ER 0.23 1hADX 21.6 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345655
+12-08 19:23:25 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 1，ATR 不在区间 9，暂停 0，震荡中 8，条件单名额剩 91/100
+12-08 19:23:25 BEAMXUSDT 市价平仓失败，3 秒后重试 (时间止损: 持有 14 根 K 线未回到中轨): Post "https://demo-fapi.binance.com/fapi/v1/order": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:26 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 19:23:27 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=e1c43460a8ba55e3b4ee888c54bc445c19e4cd928f5ec6906cbff352981a195e&timestamp=1796729007444": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:23:29 BEAMXUSDT 市价平仓失败，3 秒后重试 (时间止损: 持有 14 根 K 线未回到中轨): Post "https://demo-fapi.binance.com/fapi/v1/order": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:40 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=1b798d7ab5f1019221497aca99086943f4a37622106b89d2be77ce45614fe156&timestamp=1796729560894": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:40 ETHUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356498&recvWindow=5000&signature=35999cf1cd460564c75b9bc3cc171fc815a13dded50bc628305f1847a40fa0cc&timestamp=1796729560898": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:40 ETHUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356507&recvWindow=5000&signature=43646e22d1b3340f171b5ed2c2c8c9c220fcda0650700b6c579ecd69ebd9db3f&timestamp=1796729560962": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:40 ZECUSDT 挂空单失败 (12.988 @ 769.93): Post "https://demo-fapi.binance.com/fapi/v1/algoOrder": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:41 APTUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356467&recvWindow=5000&signature=5b4c9073ed09ef983a9c11f42ac419e6523923c5445fcf2315dcb79d1e3e5bfc&timestamp=1796729561164": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:41 ETHFIUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356479&recvWindow=5000&signature=9dbc8ce8444d0b1ffed9f363404a8f2107f6c548aaee007242aa09ac405a9899&timestamp=1796729561257": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:41 ETHFIUSDT 撤空单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320356489&recvWindow=5000&signature=d95fe19c47c273abfe8087a9ed0e2df3d003c0eaed4e3f997e40c78c41167e1c&timestamp=1796729561321": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:41 AINUSDT 撤多单失败: Delete "https://demo-fapi.binance.com/fapi/v1/algoOrder?algoId=1000000320355862&recvWindow=5000&signature=7d8a706eca265d3d784c5d91970c6e35b086d83d20af488ad02f981dda745f78&timestamp=1796729561508": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:41 BEAMXUSDT  5m 收盘 0.003462   ATR 0.072%✓ 带 0.00344544/0.00345845/0.00347146 ADX 20.2 ER 0.36 1hADX 21.6 (有持仓)  挂单 多@- 空@-  持仓 空 30418 @ 0.003463 止损 0.00347 止盈 0.00345845
+12-08 19:32:41 5m 收盘汇总 (200 个品种): 挂单 多 5 / 空 3，持仓 1，ATR 不在区间 25，暂停 0，震荡中 5，条件单名额剩 91/100
+12-08 19:32:41 检查挂单失败: Get "https://demo-fapi.binance.com/fapi/v1/openAlgoOrders?recvWindow=5000&signature=5e26f4ea0db1e77af4125e8bf56fd1972ecccff07185cea4e5151a220bf9b025&timestamp=1796729561891": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:42 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 19:32:43 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=e4590709e4eddc10fc3bbaadd364c752b3737819829bc4ac9c09d96cafe26f27&timestamp=1796729563891": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:43 BEAMXUSDT 市价平仓失败，3 秒后重试 (时间止损: 持有 16 根 K 线未回到中轨): Post "https://demo-fapi.binance.com/fapi/v1/order": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:32:46 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=f8e51a13082b1980a4f10b7347b599a841262b3ef7272e6281947278265ccf98&timestamp=1796729566891": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:33:34 BEAMXUSDT 市价平仓失败，3 秒后重试 (时间止损: 持有 16 根 K 线未回到中轨): Post "https://demo-fapi.binance.com/fapi/v1/order": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:33:34 持仓 1 个，浮动盈亏合计 +0.03 USDT | BEAMXUSDT 空 +0.03
+12-08 19:33:36 检查持仓失败: Get "https://demo-fapi.binance.com/fapi/v3/positionRisk?recvWindow=5000&signature=fff0b0bc3fe6714a8ec4816fabb31be9e1e7526c682c6b8ea6e74c16fdf8aaee&timestamp=1796729616517": dial tcp: lookup demo-fapi.binance.com: no such host
+12-08 19:33:39 BEAMXUSDT 持仓已平 (交易所上已没有持仓): 空 30418，开仓 0.003463，约 0.003451 平出，盈亏约 +0.37 USDT (未计手续费，以交易所为准)
+12-08 19:33:40 ETHUSDT 挂单成交 (查询): 开空 6.878 @ 1452.836797034 (触发价 1453.82)
+12-08 19:33:40 ETHUSDT 撤多单 (触发价 1434.33): 已有持仓
+12-08 19:33:40 ETHUSDT 持仓已平 (市价平仓: 止损价已被越过): 空 6.878，开仓 1452.836797034，约 1442.54 平出，盈亏约 +70.82 USDT (未计手续费，以交易所为准)
+12-08 19:33:40 ETHFIUSDT 挂单成交 (查询): 开多 18188.5 @ 0.3555 (触发价 0.3553)
+12-08 19:33:40 ETHFIUSDT 撤空单 (触发价 0.3631): 已有持仓
+12-08 19:33:40 ETHFIUSDT 挂止损单 SELL STOP_MARKET 触发价 0.3543 数量 18188.5 (只减仓)
+12-08 19:33:41 ETHFIUSDT 持仓已平 (市价平仓: 止盈价已被越过): 多 18188.5，开仓 0.3555，约 0.3543 平出，盈亏约 -21.83 USDT (未计手续费，以交易所为准)
+12-08 19:33:41 [stream 1] disconnected: read: read tcp 100.96.0.142:49560->175.41.233.67:443: read: connection reset by peer; reconnecting in 1s
+12-08 19:33:41 持仓 2 个，浮动盈亏合计 +3.61 USDT | ETHFIUSDT 多 +60.95 (程序未管理) | ETHUSDT 空 -57.33 (程序未管理)
+12-08 19:33:43 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 19:33:44 BTCUSDT 急涨 (3 根 K 线 +0.00%，本根 +0.75%)，暂停所有品种的空单
+12-08 19:33:44 APTUSDT 撤多单 (触发价 0.3566): 价位取消
+12-08 19:33:44 AINUSDT 改多单 BUY TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07092 数量 141003 (约 9999.93 USDT)，成交后止损 0.0707816 止盈(中轨) 0.0719545
+12-08 19:33:44 AINUSDT 撤空单 (触发价 0.07239): 价位取消
+12-08 19:48:10 检查持仓失败: binance: HTTP 400 code -1021: Timestamp for this request is outside of the recvWindow.
+12-08 19:48:10 ZECUSDT 撤多单 (触发价 752.34): 价位取消
+12-08 19:48:11 5m 收盘汇总 (200 个品种): 挂单 多 1 / 空 0，持仓 0，ATR 不在区间 30，暂停 0，震荡中 2，BTC 异动暂停空单，条件单名额剩 99/100
+12-08 19:48:12 5m 收盘汇总 (200 个品种): 挂单 多 1 / 空 0，持仓 0，ATR 不在区间 52，暂停 0，震荡中 2，BTC 异动暂停空单，条件单名额剩 99/100
+12-08 19:48:17 账户推送断开: read: read tcp 100.96.0.142:49563->175.41.233.67:443: read: connection reset by peer; 1s 后重连
+12-08 19:48:19 账户推送已连接 (wss://fstream.binancefuture.com/private/ws/<listenKey>)
+12-08 19:49:56 [stream 1] disconnected: read: read tcp 100.96.0.142:50000->13.113.0.182:443: i/o timeout; reconnecting in 1s
+12-08 19:49:59 [stream 1] connected wss://fstream.binancefuture.com/market/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade/zecusdt@aggTrade/solusdt@aggTrade/strkusdt@aggTrade/xrpusdt@aggTrade/hypeusdt@aggTrade/ckbusdt@aggTrade/bnbusdt@aggTrade/dogeusdt@aggTrade/nvdausdt@aggTrade/nearusdt@aggTrade/1000pepeusdt@aggTrade/algousdt@aggTrade/mstrusdt@aggTrade/xauusdt@aggTrade/skhynixusdt@aggTrade/suiusdt@aggTrade/adausdt@aggTrade/enausdt@aggTrade/koruusdt@aggTrade/linkusdt@aggTrade/muusdt@aggTrade/uniusdt@aggTrade/qqqusdt@aggTrade/bchusdt@aggTrade/crclusdt@aggTrade/taousdt@aggTrade/wldusdt@aggTrade/fightusdt@aggTrade/memeusdt@aggTrade/trumpusdt@aggTrade/hbarusdt@aggTrade/ltcusdt@aggTrade/injusdt@aggTrade/aaveusdt@aggTrade/xlmusdt@aggTrade/arbusdt@aggTrade/powerusdt@aggTrade/xagusdt@aggTrade/xmrusdt@aggTrade/avaxusdt@aggTrade/wlfiusdt@aggTrade/avaaiusdt@aggTrade/xplusdt@aggTrade/filusdt@aggTrade/trxusdt@aggTrade/spcxusdt@aggTrade/spyusdt@aggTrade/zkusdt@aggTrade/1000xecusdt@aggTrade/aptusdt@aggTrade/googlusdt@aggTrade/vvvusdt@aggTrade/bullausdt@aggTrade/ondousdt@aggTrade/dotusdt@aggTrade/riverusdt@aggTrade/coinusdt@aggTrade/1000shibusdt@aggTrade/akeusdt@aggTrade/paxgusdt@aggTrade/asterusdt@aggTrade/zrousdt@aggTrade/blessusdt@aggTrade/fetusdt@aggTrade/qntusdt@aggTrade/eulusdt@aggTrade/compusdt@aggTrade/idolusdt@aggTrade/crvusdt@aggTrade/bigtimeusdt@aggTrade/opusdt@aggTrade/jellyjellyusdt@aggTrade/penguusdt@aggTrade/etcusdt@aggTrade/fartcoinusdt@aggTrade/samsungusdt@aggTrade/uselessusdt@aggTrade/intcusdt@aggTrade/actusdt@aggTrade/metusdt@aggTrade/jupusdt@aggTrade/tiausdt@aggTrade/tslausdt@aggTrade/xvgusdt@aggTrade/dashusdt@aggTrade/esportsusdt@aggTrade/vanausdt@aggTrade/raysolusdt@aggTrade/ethfiusdt@aggTrade/1000bonkusdt@aggTrade/jctusdt@aggTrade/promusdt@aggTrade/wifusdt@aggTrade/zetausdt@aggTrade/renderusdt@aggTrade/kavausdt@aggTrade/initusdt@aggTrade/apeusdt@aggTrade/aerousdt@aggTrade/merlusdt@aggTrade/eigenusdt@aggTrade/monusdt@aggTrade/morphousdt@aggTrade/seiusdt@aggTrade/hoodusdt@aggTrade/ldousdt@aggTrade/atomusdt@aggTrade/ariausdt@aggTrade/nightusdt@aggTrade/virtualusdt@aggTrade/naorisusdt@aggTrade/stableusdt@aggTrade/magicusdt@aggTrade/pythusdt@aggTrade/牛来usdt@aggTrade/zerebrousdt@aggTrade/labusdt@aggTrade/fheusdt@aggTrade/stxusdt@aggTrade/ordiusdt@aggTrade/berausdt@aggTrade/spaceusdt@aggTrade/metausdt@aggTrade/skyusdt@aggTrade/bomeusdt@aggTrade/iotausdt@aggTrade/galausdt@aggTrade/onusdt@aggTrade/polusdt@aggTrade/agtusdt@aggTrade/zenusdt@aggTrade/grassusdt@aggTrade/pendleusdt@aggTrade/saharausdt@aggTrade/jtousdt@aggTrade/aztecusdt@aggTrade/megausdt@aggTrade/amznusdt@aggTrade/susdt@aggTrade/cakeusdt@aggTrade/bsvusdt@aggTrade/espusdt@aggTrade/hotusdt@aggTrade/sandusdt@aggTrade/kasusdt@aggTrade/币安人生usdt@aggTrade/zamausdt@aggTrade/vetusdt@aggTrade/arusdt@aggTrade/partiusdt@aggTrade/kiteusdt@aggTrade/swarmsusdt@aggTrade/portalusdt@aggTrade/mvllusdt@aggTrade/oneusdt@aggTrade/lineausdt@aggTrade/pnutusdt@aggTrade/mubarakusdt@aggTrade/jstusdt@aggTrade/busdt@aggTrade/1000flokiusdt@aggTrade/bankusdt@aggTrade/ccusdt@aggTrade/gweiusdt@aggTrade/ainusdt@aggTrade/sentusdt@aggTrade/giggleusdt@aggTrade/icntusdt@aggTrade/beamxusdt@aggTrade/1000luncusdt@aggTrade/pippinusdt@aggTrade/humausdt@aggTrade/spxusdt@aggTrade/wusdt@aggTrade/woousdt@aggTrade/husdt@aggTrade/neirousdt@aggTrade/listausdt@aggTrade/erausdt@aggTrade/raveusdt@aggTrade/aceusdt@aggTrade/tagusdt@aggTrade/komausdt@aggTrade/trbusdt@aggTrade/axsusdt@aggTrade/polyxusdt@aggTrade/beatusdt@aggTrade/kaitousdt@aggTrade/skyaiusdt@aggTrade/ensusdt@aggTrade/eduusdt@aggTrade/btrusdt@aggTrade/lskusdt@aggTrade/btcdomusdt@aggTrade/inxusdt@aggTrade/pltrusdt@aggTrade/chzusdt@aggTrade/openaiusdt@aggTrade
+12-08 19:50:00 BTCUSDT 恢复平稳，下一根 K 线起恢复挂单
+12-08 19:50:01 AINUSDT 挂空单 SELL TAKE_PROFIT_MARKET 触到即市价成交 触发价 0.07228 数量 138350 (约 9999.94 USDT)，成交后止损 0.0723173 止盈(中轨) 0.0719065
+12-08 19:50:03 5m 收盘汇总 (200 个品种): 挂单 多 1 / 空 1，持仓 0，ATR 不在区间 69，暂停 0，震荡中 2，条件单名额剩 98/100
+12-08 19:55:01 AINUSDT 撤多单 (触发价 0.07092): 价位取消
+12-08 19:55:01 AINUSDT 撤空单 (触发价 0.07228): 价位取消
+12-08 19:55:03 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 70，暂停 0，震荡中 0，条件单名额剩 100/100
+12-08 20:00:03 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 51，暂停 0，震荡中 0，条件单名额剩 100/100
+12-08 20:05:03 5m 收盘汇总 (200 个品种): 挂单 多 0 / 空 0，持仓 0，ATR 不在区间 15，暂停 0，震荡中 0，条件单名额剩 100/100

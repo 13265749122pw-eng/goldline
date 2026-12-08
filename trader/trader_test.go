@@ -28,13 +28,15 @@ type fakeExchange struct {
 	mu        sync.Mutex
 	nextID    int64
 	algos     map[int64]url.Values // open conditional orders
+	limits    map[int64]url.Values // open limit orders
+	rejectGTX bool                 // the next post-only limit would take: EXPIRED
 	positions map[string][2]float64
 	calls     []string // "PLACE BUY 47360.1 0.004", "CANCEL 3", "MARKET SELL 0.004"
 	failPlace string   // error body for the next algo order
 }
 
 func newFake(t *testing.T) (*fakeExchange, *httptest.Server) {
-	f := &fakeExchange{nextID: 1, algos: map[int64]url.Values{}, positions: map[string][2]float64{}}
+	f := &fakeExchange{nextID: 1, algos: map[int64]url.Values{}, limits: map[int64]url.Values{}, positions: map[string][2]float64{}}
 	srv := httptest.NewServer(http.HandlerFunc(f.serve))
 	t.Cleanup(srv.Close)
 	return f, srv
@@ -85,6 +87,23 @@ func (f *fakeExchange) serve(w http.ResponseWriter, r *http.Request) {
 				id, o.Get("clientAlgoId"), o.Get("symbol"), o.Get("side"), orderType(o), o.Get("triggerPrice"), o.Get("quantity"), o.Get("reduceOnly") == "true"))
 		}
 		io.WriteString(w, "["+strings.Join(parts, ",")+"]")
+	case "DELETE /fapi/v1/order":
+		id, _ := strconv.ParseInt(q.Get("orderId"), 10, 64)
+		f.calls = append(f.calls, fmt.Sprintf("CANCEL-LIMIT %d", id))
+		if _, ok := f.limits[id]; !ok {
+			w.WriteHeader(400)
+			io.WriteString(w, `{"code":-2011,"msg":"Unknown order sent."}`)
+			return
+		}
+		delete(f.limits, id)
+		io.WriteString(w, `{"orderId":1}`)
+	case "GET /fapi/v1/openOrders":
+		var parts []string
+		for id, o := range f.limits {
+			parts = append(parts, fmt.Sprintf(`{"orderId":%d,"clientOrderId":%q,"symbol":%q,"side":%q,"type":"LIMIT","price":%q,"origQty":%q,"executedQty":"0","reduceOnly":%v}`,
+				id, o.Get("newClientOrderId"), o.Get("symbol"), o.Get("side"), o.Get("price"), o.Get("quantity"), o.Get("reduceOnly") == "true"))
+		}
+		io.WriteString(w, "["+strings.Join(parts, ",")+"]")
 	case "GET /fapi/v3/positionRisk":
 		var parts []string
 		for sym, p := range f.positions {
@@ -92,6 +111,23 @@ func (f *fakeExchange) serve(w http.ResponseWriter, r *http.Request) {
 		}
 		io.WriteString(w, "["+strings.Join(parts, ",")+"]")
 	case "POST /fapi/v1/order":
+		if q.Get("type") == "LIMIT" {
+			id := f.nextID
+			f.nextID++
+			ro := ""
+			if q.Get("reduceOnly") == "true" {
+				ro = " reduceOnly"
+			}
+			f.calls = append(f.calls, fmt.Sprintf("LIMIT %s %s %s%s %s", q.Get("side"), q.Get("price"), q.Get("quantity"), ro, q.Get("timeInForce")))
+			status := "NEW"
+			if f.rejectGTX && q.Get("timeInForce") == "GTX" {
+				status, f.rejectGTX = "EXPIRED", false
+			} else {
+				f.limits[id] = q
+			}
+			fmt.Fprintf(w, `{"orderId":%d,"clientOrderId":%q,"status":%q,"avgPrice":"0","executedQty":"0"}`, id, q.Get("newClientOrderId"), status)
+			return
+		}
 		f.calls = append(f.calls, fmt.Sprintf("MARKET %s %s", q.Get("side"), q.Get("quantity")))
 		delete(f.positions, q.Get("symbol"))
 		fmt.Fprintf(w, `{"orderId":1,"status":"FILLED","avgPrice":"0","executedQty":%q}`, q.Get("quantity"))
@@ -118,15 +154,23 @@ func (f *fakeExchange) fill(t *testing.T, side string, price float64) {
 	for id := range f.algos {
 		ids = append(ids, id)
 	}
+	for id := range f.limits {
+		ids = append(ids, id)
+	}
 	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
 	for _, id := range ids {
-		if o := f.algos[id]; o.Get("side") == side && o.Get("reduceOnly") != "true" {
+		o, ok := f.algos[id]
+		if !ok {
+			o = f.limits[id]
+		}
+		if o.Get("side") == side && o.Get("reduceOnly") != "true" {
 			qty, _ := strconv.ParseFloat(o.Get("quantity"), 64)
 			if side == "SELL" {
 				qty = -qty
 			}
 			f.positions[o.Get("symbol")] = [2]float64{qty, price}
 			delete(f.algos, id)
+			delete(f.limits, id)
 			return
 		}
 	}

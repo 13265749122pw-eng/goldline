@@ -1,0 +1,6 @@
+# API key and secret: never commit
+.env.local
+.env
+
+.idea/
+.DS_Store

@@ -66,7 +66,7 @@ func (t *Trader) setupAccountOrders(ctx context.Context) error {
 		if m := t.markets[sym]; m != nil {
 			m.swing.UsedHigh, m.swing.UsedLow = s.UsedHigh, s.UsedLow
 			m.swing.Pos = s.Position
-			if p := s.Position; p != nil { // the take profit follows the current config
+			if p := s.Position; p != nil && !t.meanRev() { // the take profit follows the current config
 				p.Target = m.swing.TargetFor(p.Side, p.Entry)
 			}
 		}
@@ -110,6 +110,9 @@ func (t *Trader) setupAccountOrders(ctx context.Context) error {
 	if cancelled > 0 {
 		t.logf("撤掉上次运行留下的 %d 张挂单，按最新 K 线重新挂", cancelled)
 	}
+	if t.meanRev() {
+		return t.cancelOurLimits(ctx)
+	}
 	return nil
 }
 
@@ -128,6 +131,17 @@ func (m *market) holdsSlots() bool {
 func (t *Trader) slotsFree() int {
 	used := t.foreignAlgo
 	for _, m := range t.markets {
+		if t.meanRev() { // the entries and the stop (the take profit is a limit)
+			for _, o := range m.entry {
+				if o != nil && !o.Limit {
+					used++
+				}
+			}
+			if m.swing.Pos != nil || m.stop != nil {
+				used++
+			}
+			continue
+		}
 		if m.holdsSlots() {
 			used += slotsPerSymbol
 		}
@@ -183,6 +197,21 @@ func (t *Trader) syncEntries(ctx context.Context, m *market) {
 	switch {
 	case m.blocked != "" || m.swing.Pos != nil || t.Cfg.resting(time.Now()):
 		// no entries
+	case t.meanRev():
+		if m.swing.ATROK { // levels already gated by the portfolio limits
+			want = [2]strategy.Level{m.swing.BuyStop, m.swing.SellStop}
+		}
+		// room for the entries not placed yet, plus the stop a fill needs
+		need := 1
+		for i, w := range want {
+			if w.Armed() && m.entry[i] == nil {
+				need++
+			}
+		}
+		if need > 1 && t.slotsFree() < need {
+			m.noSlot = true
+			want = [2]strategy.Level{}
+		}
 	case !m.swing.ATROK:
 		return // like the EA: outside the ATR band orders are left as they are
 	default:
@@ -198,6 +227,10 @@ func (t *Trader) syncEntries(ctx context.Context, m *market) {
 }
 
 func (t *Trader) syncEntry(ctx context.Context, m *market, side strategy.Side, want strategy.Level) {
+	if t.meanRev() {
+		t.syncTouchEntry(ctx, m, side, want)
+		return
+	}
 	i := sideIndex(side)
 	cur := m.entry[i]
 	if !want.Armed() {
@@ -256,7 +289,7 @@ func (t *Trader) cancelEntry(ctx context.Context, m *market, side strategy.Side,
 	if o == nil {
 		return true
 	}
-	err := t.client.CancelAlgo(ctx, o.ID)
+	err := t.cancelRaw(ctx, m, o)
 	switch {
 	case binance.Code(err) == errUnknownOrder:
 		t.pollSoon = true // keep the reference: the poll tells a fill from a cancel
@@ -284,7 +317,7 @@ func (t *Trader) cancelAllEntries(ctx context.Context) {
 	n := 0
 	for _, m := range t.markets {
 		for _, side := range bothSides {
-			if o := m.entry[sideIndex(side)]; o != nil && t.cancel(ctx, o.ID) == nil {
+			if o := m.entry[sideIndex(side)]; o != nil && t.cancelOrder(ctx, m, o) == nil {
 				m.entry[sideIndex(side)] = nil
 				n++
 			}
@@ -380,7 +413,7 @@ func (t *Trader) syncSymbol(ctx context.Context, m *market, ex binance.Position,
 	case has: // a position without a record
 		if o := m.entry[sideIndex(exSide)]; o != nil {
 			m.entry[sideIndex(exSide)] = nil
-			m.swing.OpenedAt(exSide, math.Abs(ex.Amount), ex.EntryPrice, strategy.Level{Pivot: o.Pivot, Stop: o.Stop}, time.Now())
+			m.swing.OpenedAt(exSide, math.Abs(ex.Amount), ex.EntryPrice, strategy.Level{Pivot: o.Pivot, Stop: o.Stop, Target: o.Target}, time.Now())
 			t.dirty = true
 			t.logf("%s 挂单成交 (%s): 开%s %g @ %g (触发价 %g)", sym, via, sideName(exSide), math.Abs(ex.Amount), ex.EntryPrice, o.Trigger)
 			t.cancelEntries(ctx, m, "已有持仓")
@@ -416,6 +449,7 @@ func (t *Trader) onClosed(ctx context.Context, m *market, why string) {
 	pnl := (exit - pos.Entry) * pos.Qty * float64(pos.Side)
 	t.logf("%s 持仓已平 (%s): %s %g，开仓 %g，约 %g 平出，盈亏约 %+.2f USDT (未计手续费，以交易所为准)",
 		m.symbol, why, sideName(pos.Side), pos.Qty, pos.Entry, exit, pnl)
+	defer t.recordExit(ctx, pnl)
 	if m.stop != nil {
 		if err := t.cancel(ctx, m.stop.ID); err != nil {
 			t.logf("%s 撤止损单失败: %v", m.symbol, err)
@@ -423,7 +457,7 @@ func (t *Trader) onClosed(ctx context.Context, m *market, why string) {
 		m.stop = nil
 	}
 	if m.tp != nil {
-		if err := t.cancel(ctx, m.tp.ID); err != nil {
+		if err := t.cancelOrder(ctx, m, m.tp); err != nil {
 			t.logf("%s 撤止盈单失败: %v", m.symbol, err)
 		}
 		m.tp = nil
@@ -474,6 +508,10 @@ func (t *Trader) placeStop(ctx context.Context, m *market) {
 // the previous one only once the new one is in place. Nothing when the config
 // has no take profit.
 func (t *Trader) placeTP(ctx context.Context, m *market) {
+	if t.meanRev() {
+		t.placeLimitTP(ctx, m)
+		return
+	}
 	pos := m.swing.Pos
 	if pos == nil || pos.Target <= 0 {
 		return
@@ -538,12 +576,22 @@ func (t *Trader) liveTick(ctx context.Context, m *market) {
 	pos := m.swing.Pos
 	if pos == nil {
 		for _, side := range bothSides {
-			if o := m.entry[sideIndex(side)]; o != nil &&
-				((side == strategy.Buy && m.price >= o.Trigger) || (side == strategy.Sell && m.price <= o.Trigger)) {
+			o := m.entry[sideIndex(side)]
+			if o == nil {
+				continue
+			}
+			dir := float64(side) // a stop entry fills when the price reaches it from below (buy)
+			if o.Limit || t.meanRev() {
+				dir = -dir // a limit or meanrev buy from above
+			}
+			if dir*(m.price-o.Trigger) >= 0 {
 				t.pollSoon = true
 			}
 		}
 		return
+	}
+	if m.swing.ExitNow != "" {
+		return // closed at market (everySecond retries)
 	}
 	if _, crossed := m.swing.OnPrice(m.price, false); crossed {
 		t.pollSoon = true // the stop or take-profit order should be firing
@@ -569,9 +617,25 @@ func (t *Trader) syncOrders(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	isOpen := map[int64]bool{}
+	isOpenAlgo := map[int64]bool{}
 	for _, o := range open {
-		isOpen[o.AlgoID] = true
+		isOpenAlgo[o.AlgoID] = true
+	}
+	isOpenLimit := map[int64]bool{}
+	if t.meanRev() {
+		limits, err := t.client.OpenOrders(ctx)
+		if err != nil {
+			return err
+		}
+		for _, o := range limits {
+			isOpenLimit[o.OrderID] = true
+		}
+	}
+	isOpen := func(o *order) bool {
+		if o.Limit {
+			return isOpenLimit[o.ID]
+		}
+		return isOpenAlgo[o.ID]
 	}
 	t.countForeign(open)
 	// fills first, so that a triggered entry is not taken for a cancelled one
@@ -580,17 +644,17 @@ func (t *Trader) syncOrders(ctx context.Context) error {
 	}
 	for _, m := range t.markets {
 		for _, side := range bothSides {
-			if o := m.entry[sideIndex(side)]; o != nil && o.Placed.Before(snapshot) && !isOpen[o.ID] {
+			if o := m.entry[sideIndex(side)]; o != nil && o.Placed.Before(snapshot) && !isOpen(o) {
 				t.logf("%s %s单 (触发价 %g) 已不在交易所 (被手动撤销或触发后未成交)", m.symbol, sideName(side), o.Trigger)
 				m.entry[sideIndex(side)] = nil
 			}
 		}
-		if o := m.stop; o != nil && m.swing.Pos != nil && o.Placed.Before(snapshot) && !isOpen[o.ID] {
+		if o := m.stop; o != nil && m.swing.Pos != nil && o.Placed.Before(snapshot) && !isOpen(o) {
 			t.logf("%s 止损单已不在交易所，重新挂", m.symbol)
 			m.stop = nil
 			t.placeStop(ctx, m)
 		}
-		if o := m.tp; o != nil && m.swing.Pos != nil && o.Placed.Before(snapshot) && !isOpen[o.ID] {
+		if o := m.tp; o != nil && m.swing.Pos != nil && o.Placed.Before(snapshot) && !isOpen(o) {
 			t.logf("%s 止盈单已不在交易所，重新挂", m.symbol)
 			m.tp = nil
 			t.placeTP(ctx, m)
