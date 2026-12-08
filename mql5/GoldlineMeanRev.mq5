@@ -8,17 +8,17 @@
 // "基于真实报价的每个报价"，日期范围至少几个月。
 //
 // 规则和 goldline 一致 (指标算法是逐行移植的):
-//   1. 每根 InpTF (默认 M5) K 线收盘时判断是不是震荡，全部满足才准备入场:
-//      ADX < 20 且 3 根内没升超过 1 点、效率比 < 0.3、大周期 (H1) ADX < 25、
-//      布林带宽不在最近 100 根里最窄的 10%、3 根内没扩张超过 20%、成交量 z 值 <= 3、
+//   1. 每根 InpTF (默认 M1) K 线收盘时判断是不是震荡，全部满足才准备入场:
+//      ADX < 20 且 3 根内没升超过 1 点、效率比 < 0.3、大周期 (默认 M5) ADX < 25、
+//      布林带宽不在最近 400 根里最窄的 10%、3 根内没扩张超过 20%、成交量 z 值 <= 3、
 //      最后一根振幅 <= 2 倍 ATR、不在资金费率结算前后、平仓后已过冷却期、
 //      ATR/价格 在 [InpATRMinPct, InpATRMaxPct] 内。
 //   2. 入场价: 买 = min(布林下轨, VWAP - 1σ, 收盘价 × (1 - 0.05%))，卖反过来；
-//      到中轨不足 min_edge (0.4%) 不做。价格一碰到入场价就市价成交 (和 goldline 的
+//      到中轨不足 InpMinEdge (默认 0.05%) 不做。价格一碰到入场价就市价成交 (和 goldline 的
 //      TAKE_PROFIT_MARKET 入场一样)，买看 Ask，卖看 Bid。
 //   3. 止损: 入场价外 1 倍 ATR，作为持仓的 SL 挂在服务器上。
 //      止盈: 中轨 (至少离开仓价 min_tp)，作为持仓的 TP，每根 K 线跟着中轨移动。
-//      时间止损: 持有 12 根 K 线还没回到中轨，收盘市价平仓。
+//      时间止损: 持有 InpMaxHoldBars (默认 45) 根 K 线还没回到中轨，收盘市价平仓。
 //      震荡结束: ADX > 25 或收盘越过 3σ (对持仓不利的方向)，收盘市价平仓。
 //   4. 风控: 当天 (UTC) 亏损平仓 InpDailyMaxLosses 次后不再开仓；
 //      可选 BTC 过滤: InpBTCSymbol 在 InpBTCBars 根内 (或本根内) 跌超 InpBTCMove 时不开多，
@@ -29,8 +29,11 @@
 //     (多个品种合计) 在这里没有意义。
 //   - 成交量默认用 tick 成交量 (CFD 品种一般没有真实成交量)，VWAP 和成交量过滤会和
 //     币安的数据有出入。
-//   - 资金费率时间按 UTC 0/8/16 点算，需要 InpServerUTCOffset 填对；
-//     黄金等没有资金费率的品种把 InpFundingAvoidMin 设 0。
+//   - 默认参数是按黄金 M1 交易、M5 做大周期调的 (goldline 是币安 M5/H1)：
+//     InpMinEdge、InpATRMinPct、InpEntryOffset、InpMinTP 按黄金的点差缩小，
+//     按根数算的 InpBWLookback、InpMaxHoldBars、InpCooldownBars 相应放大。
+//     资金费率过滤默认关闭；交易永续合约时把 InpFundingAvoidMin 设 10，
+//     并把 InpServerUTCOffset 填对。
 //   - 手数按 InpRiskMoney / (止损距离的亏损/手) 算，名义价值按 合约大小 × 价格，
 //     假设账户货币就是报价货币 (USD 账户交易 XXXUSD 品种)。
 //   - 每日亏损次数按平仓成交的 盈亏 + 手续费 + 隔夜利息 算。
@@ -42,8 +45,8 @@
 #include <Trade/Trade.mqh>
 
 input group "周期"
-input ENUM_TIMEFRAMES InpTF      = PERIOD_M5; // 交易周期
-input ENUM_TIMEFRAMES InpHTF     = PERIOD_H1; // 大周期 (只用来算 ADX)
+input ENUM_TIMEFRAMES InpTF      = PERIOD_M1; // 交易周期
+input ENUM_TIMEFRAMES InpHTF     = PERIOD_M5; // 大周期 (只用来算 ADX)
 input int             InpHistory = 499;       // 每次计算用多少根已收盘 K 线 (和 goldline 的 history 一致)
 
 input group "方向与仓位"
@@ -56,8 +59,8 @@ input double InpFallbackSL  = 0.004;  // 算不出止损距离时，按这个比
 
 input group "ATR 过滤"
 input int    InpATRPeriod = 14;
-input double InpATRMinPct = 0.0005;   // ATR/价格 低于它不开新仓
-input double InpATRMaxPct = 0.02;     // ATR/价格 高于它不开新仓
+input double InpATRMinPct = 0.0001;   // ATR/价格 低于它不开新仓 (M1 黄金的 ATR 常在 0.01%~0.03%)
+input double InpATRMaxPct = 0.005;    // ATR/价格 高于它不开新仓
 
 input group "布林带"
 input int    InpBBPeriod = 20;
@@ -71,25 +74,25 @@ input double InpADXRise         = 1;    // ADX 在 InpADXRiseBars 根内最多�
 input int    InpERPeriod        = 20;
 input double InpERMax           = 0.3;
 input double InpHTFADXMax       = 25;   // 0 = 不检查大周期
-input int    InpBWLookback      = 100;
+input int    InpBWLookback      = 400;  // 约 6.7 小时 (M1)
 input double InpBWMinPct        = 0.1;  // 带宽排在最窄的这个比例里不做
 input int    InpBWExpandBars    = 3;
 input double InpBWExpandMax     = 0.2;  // 带宽在 InpBWExpandBars 根内扩张超过这个比例不做
 input double InpVolZMax         = 3;    // 0 = 不检查成交量
 input double InpKnifeATR        = 2;    // 0 = 不检查振幅
-input int    InpFundingAvoidMin = 10;   // 资金费率结算前后几分钟不开仓，0 = 不检查
-input int    InpCooldownBars    = 6;    // 平仓后几根 K 线不开仓
+input int    InpFundingAvoidMin = 0;    // 资金费率结算前后几分钟不开仓，0 = 不检查 (黄金没有资金费率；永续合约设 10)
+input int    InpCooldownBars    = 15;   // 平仓后几根 K 线不开仓
 
 input group "入场"
 input bool   InpVWAP        = true;
 input double InpVWAPMult    = 1;
-input double InpEntryOffset = 0.0005; // 入场价至少离收盘价这么远
-input double InpMinEdge     = 0.004;  // 入场价到中轨至少这么远 (占价格的比例)
+input double InpEntryOffset = 0.0001; // 入场价至少离收盘价这么远
+input double InpMinEdge     = 0.0005; // 入场价到中轨至少这么远 (占价格的比例)，至少是点差+手续费的 3 倍
 
 input group "出场"
 input double InpStopATR     = 1;      // 止损 = 入场价外几倍 ATR
-input double InpMinTP       = 0.001;  // 止盈至少离开仓价这么远
-input int    InpMaxHoldBars = 12;     // 0 = 不做时间止损
+input double InpMinTP       = 0.0002; // 止盈至少离开仓价这么远
+input int    InpMaxHoldBars = 45;     // 0 = 不做时间止损
 input double InpExitADX     = 25;     // 0 = 不检查
 input double InpExitSigma   = 3;      // 0 = 不检查
 
