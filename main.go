@@ -29,6 +29,7 @@ const usage = `goldline — 黄金趋势策略回测
   go run . swing [参数]      多品种摆动突破策略，实时交易币安 U 本位合约 (默认模拟，-live 才真实下单)
   go run . hltrack [参数]    只读分析 Hyperliquid 某地址的下单习惯 (-watch 实时跟踪)
   go run . pullback [参数]   结构回抽: 5 分钟定结构、1 分钟等回抽出信号，只打印不下单 (-replay 用本地数据回放)
+  go run . scalp [参数]      RSI 剥头皮 (mql5/grid1.mq5): 默认模拟，-live 真实下单，-replay 用本地数据回测
 
 用 -h 查看每个命令的参数，例如: go run . backtest -h
 `
@@ -55,6 +56,8 @@ func main() {
 		err = runHLTrack(os.Args[2:])
 	case "pullback":
 		err = runPullback(os.Args[2:])
+	case "scalp":
+		err = runScalp(os.Args[2:])
 	default:
 		fmt.Print(usage)
 		os.Exit(2)

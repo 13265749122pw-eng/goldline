@@ -35,6 +35,7 @@ strategy/chan.go     缠论结构 (包含处理、分型、笔、中枢) 和三�
 strategy/meanrev.go  区间均值回归: 布林带、ADX、效率比、VWAP、震荡过滤、入场和出场
 trader/meanrev.go    均值回归的下单方式 (触价市价入场、maker 止盈) 和组合风控 (每边上限、BTC 过滤、每日熔断)
 pullback/            结构回抽: 摆动点 (ZigZag)、结构趋势、回抽信号 (pullback.go 是命令入口)
+scalp/               RSI 剥头皮 (mql5/grid1.mq5 的 Go 版): MT5 同算法的指标、信号和过滤、回测 (scalp.go / scalp_live.go 是命令入口和下单)
 mql5/                MT5 EA (GoldlineSwingPullback.mq5 是结构回抽的 MT5 版本)
 strategy/indicators.go  cinar/indicator 的 ATR、EMA 封装 (切片进、切片出)
 stream/              币安实时逐笔 (WebSocket): 多品种一条连接、自动重连、按 ID 补齐缺口
@@ -240,8 +241,30 @@ go run . pullback -replay -from 2026-12-01 -quiet   # 只看信号和结果
 
 日志里: `摆动高点确认` / `结构变化` / `[状态]` (每根结构 K 线收盘) / `[信号]` / `[结果]`，时间都是 UTC。
 
+## RSI 剥头皮 (`scalp`，mql5/grid1.mq5 的 Go 版)
+
+参数在 `config/scalp.yaml`，默认值取自 `mql5/xauusdm1.set`。可以同时跑多个品种 (`symbols`)，每个品种各自出信号、
+各自持仓、各自计当天的止损次数，`max_positions` 限制所有品种合计的持仓数。每单是固定 USDT (`order_usdt`)。止损止盈是成交价的固定比例
+(`sl_frac: 0.01`、`tp_price_frac: 0.007`)，每单 10000 USDT 时就是止损亏 100、止盈赚 70 (不含手续费)。
+
+```bash
+go run . scalp                          # 模拟: 接实时行情，只打印，不下单
+go run . scalp -live                    # 真实下单 (默认 Demo 环境，见配置的 binance 段)
+go run . scalp -replay -data ../../goldline/testdata/XAUUSDT/1m           # 用本地 1 分钟 K 线回测 (含手续费)
+go run . scalp -replay -from 2026-06-01 -quiet -trades var/scalp.csv      # 只看统计，逐笔写 CSV
+go run . scalp -replay -symbol BTCUSDT  # 回测一次一个品种 (先 go run . download -symbol BTCUSDT 下载数据)
+```
+
+1. **信号** (信号周期 `interval` 收盘时): RSI(14) 到过 70 以上、再回到 70 以下，且收盘高于 EMA50: 做空；到过 30 以下、再回到 30 以上，且收盘低于 EMA50: 做多。
+2. **过滤**: 15 分钟 EMA50 的斜率 (不逆势)；ADX(14, Wilder) ≥ 45 或任一 DI ≥ 42 时两边都不开 (同 EA；`adx_directional: true` 只挡逆势一边)；ATR/价格 在 0.05%~0.15%；一天连续止损 6 次停到第二天 (止盈清零，"每天"按 `server_utc_offset` 划分)；止损/超时平仓后 60 秒内不开；同一时间只有一单。
+3. **下单** (`-live`): 市价开仓；按成交均价挂只减仓的 STOP_MARKET 止损 (成交价的 `sl_frac`) 和止盈 (成交价的 `tp_price_frac`，`tp_order: limit` 为限价挂单、`market` 为 TAKE_PROFIT_MARKET)；每 2 秒查持仓，平掉后根据哪张单成交判断止损还是止盈、撤掉另一张，盈亏和手续费从币安成交记录读；持仓满 120 分钟市价平掉。
+4. **重启**: 每个品种的持仓、当天止损次数写在 `var/scalp-state.json`。退出时止损止盈单留在币安上，下次启动接着管；停机期间已平仓的会补结算。账户里有不是本程序开的同品种仓位时不开新仓。
+
+和 EA 的不同: 按收盘 K 线判断 (EA 每个 tick 看未收盘的 K 线)；去掉了点差过滤、休息时段和新闻过滤，任何时间都可以开仓；仓位是固定 USDT。
+**注意**: 单向持仓模式下同一品种只有一个仓位，不要和 `meanrev` 等其他程序在同一账户同时交易 XAUUSDT，否则仓位会互相抵消。
+
 ## 日志文件
 
-`swing`、`live`、`hltrack`、`pullback` 的日志在控制台输出的同时，追加写入 `var/log/goldline-YYYY-MM-DD.log`
+`swing`、`live`、`hltrack`、`pullback`、`scalp` 的日志在控制台输出的同时，追加写入 `var/log/goldline-YYYY-MM-DD.log`
 (按本地日期每天一个文件，每次启动先写一行 `===== 时间 启动 goldline 参数`)。程序崩溃 (panic) 的信息也会写进启动当天的文件。
 `GOLDLINE_LOG_DIR=其他目录` 改目录，`GOLDLINE_LOG_DIR=off` 不写文件。`backtest` 等命令的结果仍只输出到控制台。

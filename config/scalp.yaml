@@ -1,0 +1,72 @@
+# RSI 剥头皮 (mql5/grid1.mq5 的 Go 版)，参数取自 mql5/xauusdm1.set。
+#   go run . scalp                 模拟: 接实时行情，只打印，不下单
+#   go run . scalp -live           真实下单 (按下面 binance 段的环境)
+#   go run . scalp -replay -data ../../goldline/testdata/XAUUSDT/1m   用本地 1 分钟 K 线回测 (一次一个品种，-symbol 选)
+#
+# 和 EA 的不同:
+#   - 按 K 线收盘判断信号 (EA 每个 tick 都看没收盘的 K 线)，回测和实盘一致
+#   - 仓位是固定 USDT (order_usdt)，不是按余额倍数
+#   - 去掉了 EA 的点差过滤、休息时段和新闻过滤: 任何时间都可以开仓
+#   - 止盈止损是单独挂在币安上的两张只减仓单，一张成交后程序撤掉另一张
+
+# 交易的品种: 每个品种各自出信号、各自持仓、各自计当天的止损次数
+# 写法: symbols: [XAUUSDT, BTCUSDT, ETHUSDT] 或者每行一个 "- BTCUSDT"
+symbols: [XAUUSDT]
+max_positions: 10         # 所有品种合计最多同时持仓几个，满了新信号跳过；0 = 不限
+position_log: 1m          # 每隔多久打印一次当前持仓和浮盈；0 = 不打印
+order_usdt: 10000         # 每单固定金额 (USDT)，数量 = 这个 / 价格，按交易对步长向下取整
+leverage: 0               # 启动时给 symbol 设的杠杆；0 = 不改
+order_prefix: sc          # 本程序订单 client id 的前缀，同一账户多个实例要不同
+tp_order: limit           # limit: 只减仓限价单挂在盘口 (maker 费率)；market: TAKE_PROFIT_MARKET (taker)
+
+interval: 1m              # [InpTF] 信号周期
+trend_interval: 15m       # [lt_ema_tf] 趋势 EMA 的周期
+history: 1000             # 启动时从 REST 拉多少根信号周期 K 线预热指标
+bar_log: false            # true: 每个品种每根信号 K 线收盘都打印一行状态 (品种多时很长)
+
+ema_period: 50            # [InpEMAPeriod] 做空要收盘在它上面，做多要在它下面
+rsi_period: 14            # [InpRSIPeriod]
+rsi_buy_below: 30         # [InpRSI_BuyBelow] 到过它以下、再回到它以上: 做多
+rsi_sell_above: 70        # [InpRSI_SellAbove] 到过它以上、再回到它以下: 做空
+rsi_return_buffer: 0      # [InpRSI_ReturnBuffer]
+
+trend_filter: true        # [InpUseEMADirFilter] 不逆着趋势 EMA 的斜率开仓
+trend_ema_period: 50      # [lt_ema_period]
+trend_slope_bars: 3       # [lt_ema_slope_bars]
+flat_eps: 0.00015         # [InpFlatEpsFrac] 斜率小于 价格×它 算走平，两边都能开
+
+# 止损止盈按成交价的固定比例: 每单金额固定时，就是固定的 USDT 盈亏 (不含手续费)
+#   order_usdt 10000: 止损亏 10000 × 1% = 100，止盈赚 10000 × 0.7% = 70
+atr_stop: false           # [use_atr_sl] true: sl_frac 是 ATR 的倍数；false: 是价格的比例
+sl_frac: 0.01             # [InpSL_Frac] 止损距离 = 成交价 × 1%   (EA 的 set 文件是 0.002)
+tp_price_frac: 0.007      # 止盈距离 = 成交价 × 0.7%；设为 0 时改用 tp_frac
+tp_frac: 0.55             # [InpTP_Frac] tp_price_frac 为 0 时: 止盈距离 = 止损距离 × 0.55
+atr_period: 14            # [InpATRPeriod] 信号周期上的 ATR (MT5 iATR: TR 的简单平均)
+atr_min_frac: 0.0005      # [InpATRMinFrac] ATR / 价格 低于它不开仓 (0 = 不限)
+atr_max_frac: 0.0015      # [InpATRMaxFrac] 高于它不开仓 (0 = 不限)
+
+adx_period: 14            # [InpADXPeriod] 信号周期上的 ADX
+adx_wilder: true          # [InpUseADXWilder] true: iADXWilder；false: iADX
+adx_max: 45               # [InpADXMax] 0 = 不用 ADX 过滤
+di_max: 42                # [di_diff]
+adx_directional: false    # false (同 EA): ADX ≥ adx_max 或 +DI/-DI 任一 ≥ di_max 时两边都不开
+                          # true: 只挡逆势的一边 (EA 里被注释掉的写法)
+
+max_sl_per_day: 6         # [InpMaxSLPerDay] 一天连续止损这么多次就停到第二天 (止盈清零)
+min_gap: 60s              # [InpMinSecondsBetweenTrades] 止损/超时平仓后至少隔这么久
+max_hold: 120m            # [InpMaxHoldingMinutes] 持仓满这么久市价平掉；0 = 不限
+server_utc_offset: 2h     # "每天"从 UTC+这个 的 0 点算 (连续止损次数在这时清零)，同 MT5 服务器时间
+
+fees:                     # 回测和模拟用的费率 (实盘以币安成交记录为准)
+  taker: 0.0005           # 市价开仓、止损、超时平仓
+  maker: 0.0002           # 止盈 (tp_order: limit 时)
+  slippage: 0             # 回测: 市价成交额外滑点，价格的比例
+
+state_file: var/scalp-state.json   # 实盘: 持仓和当天止损次数，重启后接着用
+
+binance:
+  rest: https://demo-fapi.binance.com
+  ws: wss://fstream.binancefuture.com/market
+  env_file: .env.local
+  api_key_env: BINANCE_API_KEY
+  api_secret_env: BINANCE_API_SECRET
