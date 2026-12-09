@@ -34,6 +34,8 @@ strategy/swing.go    摆动突破策略 (思路来自 Swing_Breakout_30min.mq5)
 strategy/chan.go     缠论结构 (包含处理、分型、笔、中枢) 和三买三卖 (思路来自 chan.py)
 strategy/meanrev.go  区间均值回归: 布林带、ADX、效率比、VWAP、震荡过滤、入场和出场
 trader/meanrev.go    均值回归的下单方式 (触价市价入场、maker 止盈) 和组合风控 (每边上限、BTC 过滤、每日熔断)
+pullback/            结构回抽: 摆动点 (ZigZag)、结构趋势、回抽信号 (pullback.go 是命令入口)
+mql5/                MT5 EA (GoldlineSwingPullback.mq5 是结构回抽的 MT5 版本)
 strategy/indicators.go  cinar/indicator 的 ATR、EMA 封装 (切片进、切片出)
 stream/              币安实时逐笔 (WebSocket): 多品种一条连接、自动重连、按 ID 补齐缺口
 data/series.go       由历史 K 线 + 实时逐笔流式合成任意周期的 K 线
@@ -219,8 +221,27 @@ go run . swing -config config/meanrev.yaml -live    # 真实下单
 
 没有做的: 分两档挂单、盘口买卖量过滤、美国数据公布时间表 (可以用 `rest` 时段手动避开)。每日亏损次数只记在内存里，重启后从 0 开始。
 
+## 结构回抽 (`pullback`，只出信号，不下单)
+
+5 分钟定结构趋势，1 分钟等价格回抽到前方摆动点的高位 (低位)、动能变弱时出信号。和
+`mql5/GoldlineSwingPullback.mq5` 的规则一样，只打印，不向币安发送任何订单，不需要 API key:
+
+```bash
+go run . pullback                                   # 实时 XAUUSDT (Ctrl+C 退出时打印统计)
+go run . pullback -symbol BTCUSDT -for 2h           # 其他品种，运行 2 小时
+go run . pullback -replay -from 2026-12-01          # 用本地 1 分钟 K 线回放 (testdata/<symbol>/1m，先 download)
+go run . pullback -replay -from 2026-12-01 -quiet   # 只看信号和结果
+```
+
+1. **摆动点** (结构周期，已收盘 K 线): ZigZag，价格从极值反向走 `-zz` (2) 倍 ATR(14) 才确认为摆动高点 / 低点，确认后不再变。
+2. **结构**: 最近 3 个高点和 3 个低点都依次降低 (每个至少低 `-tol` 倍 ATR) 为下跌，都升高为上涨；价格涨破最近的高点 (跌破最近的低点) 时结构被破坏。
+3. **逢高做空** (入场周期每根收盘): 结构下跌；这根最高价进入回抽区间 [这段下跌的最低点 + `-zone` × (最近高点 − 最低点), 最近高点]；最近 `-lookback` 根里 RSI(14) 到过 `-peak` (60) 以上、这根 RSI 比上一根低、这根收阴。逢低做多对称。每段走势同一方向只出一次 (`-one`)。
+4. 参考止损 = 摆动点外 `-slbuf` 倍 ATR，目标 = 这段走势的最低点 (最高点)。之后跟踪每个信号先到止损还是目标，退出时打印胜率和平均 R (没算点差和手续费，只用来判断结构准不准)。
+
+日志里: `摆动高点确认` / `结构变化` / `[状态]` (每根结构 K 线收盘) / `[信号]` / `[结果]`，时间都是 UTC。
+
 ## 日志文件
 
-`swing`、`live`、`hltrack` 的日志在控制台输出的同时，追加写入 `var/log/goldline-YYYY-MM-DD.log`
+`swing`、`live`、`hltrack`、`pullback` 的日志在控制台输出的同时，追加写入 `var/log/goldline-YYYY-MM-DD.log`
 (按本地日期每天一个文件，每次启动先写一行 `===== 时间 启动 goldline 参数`)。程序崩溃 (panic) 的信息也会写进启动当天的文件。
 `GOLDLINE_LOG_DIR=其他目录` 改目录，`GOLDLINE_LOG_DIR=off` 不写文件。`backtest` 等命令的结果仍只输出到控制台。
