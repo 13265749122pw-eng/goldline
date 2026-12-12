@@ -1,37 +1,25 @@
 #property strict
 // eurusd_grid.mq5 — grid1.mq5 (M1 RSI 回穿剥头皮) 的 EURUSD 版。
 //
-// 信号逻辑和 grid1 完全一样 (RSI 到过超买/超卖再回穿 + 价格在 EMA 另一侧
-// + M15 EMA 斜率过滤 + ATR 区间 + ADX/DI 过滤 + 每天连续止损上限)。
-// 改动只在"和品种有关"的地方:
-//   1. 距离类参数改成点 (pip)，不再用价格的比例:
-//      止损、ATR 区间、走平阈值、最大点差、滑点。黄金按比例算的数值
-//      (0.002 / 0.0005 / 0.00015) 套到 1.1x 的 EURUSD 上会差几倍。
-//   2. 手数换算走 tick value，账户币种不是 USD 也对；新增按风险百分比算手数，
-//      以及开仓前的保证金检查和最小止损距离 (stops level) 检查。
-//   3. 新闻过滤加了欧元区关键字 (ECB/Lagarde/HICP/PMI/ZEW/IFO)。
-//   4. 休息时段内可平掉持仓，避免 23:59 换日时点差放大把紧止损扫掉、以及隔夜利息。
-//   5. 独立的 magic number，和 grid1 同账户运行互不干扰；日志按品种小数位打印。
-// 所有默认值只是起点，需要用 "每个 tick 基于真实 tick" 模式在策略测试器里重新优化。
+// 交易逻辑和 grid1 一样: 开仓条件、止损止盈、手数 (余额 × 倍数 ÷ 每手名义价值，
+// 不足最小手数按最小手数)、每天连续止损上限、最长持仓、休息时段、新闻过滤、滑点 50 point。
+// 不同的只有:
+//   1. 距离类参数用点 (pip) 写，不用价格比例: 止损、ATR 区间、走平阈值、最大点差。
+//      黄金的比例值 (0.002 / 0.0005 / 0.00015) 套到 1.1x 的 EURUSD 上会差好几倍。
+//   2. 大部分参数是代码里的常量，只开放下面几个。
+//   3. 下单成交方式按品种设置 (CTrade 默认 FOK，部分经纪商的外汇品种不支持)。
+//   4. 独立的 magic number；多了 [STATS] / [SIGNAL_SKIP] 诊断日志。
 
 #include <Trade/Trade.mqh>
 CTrade trade;
 
-enum ENUM_LOT_MODE
-{
-   LOT_BALANCE_NOTIONAL = 0, // 名义价值 = 余额 × InpBaseLotBalanceFrac (同 grid1)
-   LOT_RISK_PERCENT     = 1  // 止损时亏损 = 余额 × InpRiskPercent%
-};
-
 // ==================== 可修改的参数 ====================
-input double InpSL_Pips             = 8.0;    // 止损 (点)
+input double InpSL_Pips             = 8.0;    // 止损 (点, 0 = 不设止损止盈)
 input double InpTP_Frac             = 0.7;    // 止盈 = 止损 × 这个
 input double InpATRMinPips          = 0.8;    // M1 ATR 低于它不开仓 (点, 0=off)
 input double InpATRMaxPips          = 3.0;    // M1 ATR 高于它不开仓 (点, 0=off)
-input double InpMaxSpreadPips       = 1.0;    // 点差超过它不开仓 (点)；ECN 可设 0.5
-input ENUM_LOT_MODE InpLotMode      = LOT_BALANCE_NOTIONAL; // 手数算法
-input double InpBaseLotBalanceFrac  = 1;      // 按名义价值: 1 = 名义价值等于余额
-input double InpRiskPercent         = 0.5;    // 按风险: 每单止损亏余额的百分之几
+input double InpMaxSpreadPips       = 1.0;    // 点差超过它不开仓 (点)
+input double InpBaseLotBalanceFrac  = 1;      // 名义价值 = 余额 × 这个 (同 grid1)
 input bool   InpUseNewsFilter       = true;   // 重要新闻前后不开仓
 input double InpADXMax              = 45;     // M1 ADX 达到它两边都不开 (0 = 关掉 ADX/DI 过滤)
 input int    di_diff                = 42;     // M1 +DI 或 -DI 达到它两边都不开 (InpADXMax=0 时不起作用)
@@ -59,13 +47,10 @@ const ENUM_TIMEFRAMES adx_tf        = PERIOD_M1;
 const int    InpADXPeriod           = 14;
 const bool   InpUseADXWilder        = true;
 const int    InpMaxSLPerDay         = 6;
-const double InpMaxMarginUse        = 0.5;    // 单笔保证金最多占可用保证金的比例 (0=不检查)
 // 时间和成本
 const int    InpMinSecondsBetweenTrades = 60;
 const string rest_start             = "23:00"; // 服务器时间；覆盖 23:59 换日
 const string rest_end               = "06:00";
-const bool   InpCloseInRest         = true;   // 进入休息时段时平掉本 EA 的持仓
-const double InpDeviationPips       = 1.0;    // 市价单允许滑点 (点)
 const int    InpMaxHoldingMinutes   = 120;    // 0=off
 // 新闻
 const string InpNewsCurrenciesOverride = "";  // 空 = 用品种的两个币种 (EUR,USD)
@@ -120,16 +105,6 @@ double Pip()
 }
 
 string Px(double v) { return DoubleToString(v, (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS)); }
-
-// 每手、价格每变动 1.0 时的盈亏 (账户币种)。EURUSD + USD 账户 = 100000。
-double MoneyPerPriceUnitPerLot()
-{
-   double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS);
-   if(tv <= 0.0) tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
-   double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
-   if(tv <= 0.0 || ts <= 0.0) return 0.0;
-   return tv / ts;
-}
 
 bool IsBacktest()
 {
@@ -228,12 +203,6 @@ bool IsHighNewsBlockEvent(string name)
    if(StringFind(n, "RETAIL SALES") >= 0) return true;
    if(StringFind(n, "UNEMPLOYMENT") >= 0) return true;
    if(StringFind(n, "JOBLESS") >= 0) return true;
-   // EUR: 欧央行决议、行长讲话、欧元区通胀
-   if(StringFind(n, "ECB") >= 0) return true;
-   if(StringFind(n, "LAGARDE") >= 0) return true;
-   if(StringFind(n, "DEPOSIT FACILITY") >= 0) return true;
-   if(StringFind(n, "REFINANCING RATE") >= 0) return true;
-   if(StringFind(n, "HICP") >= 0) return true;
    return false;
 }
 
@@ -244,10 +213,6 @@ bool IsMediumNewsBlockEvent(string name)
    if(StringFind(n, "ADP") >= 0) return true;
    if(StringFind(n, "ISM") >= 0) return true;
    if(StringFind(n, "GDP") >= 0) return true;
-   // EUR: 德国/欧元区 PMI 初值、ZEW、IFO 对 EURUSD 影响明显
-   if(StringFind(n, "PMI") >= 0) return true;
-   if(StringFind(n, "ZEW") >= 0) return true;
-   if(StringFind(n, "IFO") >= 0) return true;
    return false;
 }
 
@@ -311,8 +276,7 @@ bool NewsBlockActive()
          continue;
 
       bool isHighKeyword    = IsHighNewsBlockEvent(ev.name);
-      // grid1 只认 MODERATE；欧元区 PMI 常被标成 HIGH，所以这里是 >= MODERATE
-      bool isSelectedMedium = (ev.importance >= CALENDAR_IMPORTANCE_MODERATE && IsMediumNewsBlockEvent(ev.name));
+      bool isSelectedMedium = (ev.importance == CALENDAR_IMPORTANCE_MODERATE && IsMediumNewsBlockEvent(ev.name));
 
       int block_min = 0;
       if(isHighKeyword)
@@ -598,11 +562,7 @@ bool HaveMyPosition()
    return false;
 }
 
-int DeviationPoints()
-{
-   int pts = (int)MathRound(InpDeviationPips * Pip() / Pt());
-   return MathMax(pts, 1);
-}
+int DeviationPoints() { return 50; } // 同 grid1
 
 void CloseMyPositions(const string why, bool onlyExpired)
 {
@@ -641,66 +601,36 @@ void EnforceMaxHoldingTime()
    CloseMyPositions("MAX_HOLD", true);
 }
 
-// 止损距离 (价格单位)；0 = 算不出来
-double StopDistance()
+// 同 grid1 BaseLotFromBalanceFrac: 名义价值 = 余额 × InpBaseLotBalanceFrac
+double BaseLotFromBalanceFrac()
 {
-   if(use_atr_sl)
-   {
-      double atr = ATR();
-      if(atr <= 0.0 || InpSL_ATRMult <= 0.0) return 0.0;
-      return atr * InpSL_ATRMult;
-   }
-   if(InpSL_Pips <= 0.0) return 0.0;
-   return InpSL_Pips * Pip();
-}
-
-double LotForEntry(double sl_dist)
-{
-   if(g_slCountToday >= InpMaxSLPerDay) return 0.0;
+   double frac = InpBaseLotBalanceFrac;
+   if(frac <= 0.0) return MinLot();
 
    double bal = AccountInfoDouble(ACCOUNT_BALANCE);
-   double perUnit = MoneyPerPriceUnitPerLot();   // 账户币种
-   if(bal <= 0.0 || perUnit <= 0.0) return 0.0;
+   if(bal <= 0.0) return MinLot();
 
-   double lot = 0.0;
-   switch(InpLotMode)
-   {
-      case LOT_RISK_PERCENT:
-         if(sl_dist <= 0.0 || InpRiskPercent <= 0.0) return 0.0;
-         lot = bal * InpRiskPercent / 100.0 / (sl_dist * perUnit);
-         break;
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   if(bid <= 0.0 || ask <= 0.0) return MinLot();
 
-      default: // LOT_BALANCE_NOTIONAL
-      {
-         if(InpBaseLotBalanceFrac <= 0.0) return 0.0;
-         double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-         double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
-         if(bid <= 0.0 || ask <= 0.0) return 0.0;
-         // 每手名义价值 (账户币种) = 价格 × 每价格单位的价值；EURUSD/USD 账户 = 价格 × 100000
-         double notionalPerLot = 0.5 * (bid + ask) * perUnit;
-         lot = bal * InpBaseLotBalanceFrac / notionalPerLot;
-         break;
-      }
-   }
-   return FloorLot(lot);
+   double price = 0.5 * (bid + ask);
+
+   double cs = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE);
+   if(cs <= 0.0) cs = 1.0;
+
+   double notionalPerLot = cs * price;
+   if(notionalPerLot <= 0.0) return MinLot();
+
+   return FloorLot(bal * frac / notionalPerLot);
 }
 
-// 保证金不够时把手数缩到能开的量；返回 0 表示开不了
-double FitMargin(long dir, double lot, double price)
+// 同 grid1 LadderLot (倍增已注释掉，就是基础手数)
+double LadderLot()
 {
-   if(InpMaxMarginUse <= 0.0 || lot <= 0.0) return lot;
-
-   double margin = 0.0;
-   ENUM_ORDER_TYPE type = (dir > 0) ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
-   if(!OrderCalcMargin(type, _Symbol, lot, price, margin) || margin <= 0.0)
-      return lot;
-
-   double budget = AccountInfoDouble(ACCOUNT_MARGIN_FREE) * InpMaxMarginUse;
-   if(margin <= budget) return lot;
-
-   double fitted = FloorLot(lot * budget / margin);
-   PrintFormat("[MARGIN] lot %.2f needs margin %.2f > budget %.2f -> %.2f", lot, margin, budget, fitted);
-   return fitted;
+   if(g_slCountToday >= InpMaxSLPerDay)
+      return 0.0;
+   return FloorLot(BaseLotFromBalanceFrac());
 }
 
 bool TimeGateOk()
@@ -710,9 +640,10 @@ bool TimeGateOk()
    return true;
 }
 
-bool OpenWithSLTP(long dir)
+// 同 grid1 OpenWithSLTP；只是固定止损用点 (InpSL_Pips) 而不是价格比例
+bool OpenWithSLTP(long dir, double lot)
 {
-   if(dir == 0) return false;
+   if(dir == 0 || lot <= 0.0) return false;
    if(!DirectionAllowed(dir)) return false;
 
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
@@ -720,33 +651,33 @@ bool OpenWithSLTP(long dir)
    if(ask <= 0.0 || bid <= 0.0) return false;
 
    double entry = (dir > 0) ? ask : bid;
+   double sl = 0.0, tp = 0.0;
+   double sl_dist = 0.0, tp_dist = 0.0;
 
-   double sl_dist = StopDistance();
-   if(sl_dist <= 0.0)
+   if(use_atr_sl)
    {
-      Print("[OPEN_FAIL] stop distance unavailable");
-      return false;
+      if(InpSL_ATRMult > 0.0)
+      {
+         double a = ATR();
+         if(a <= 0.0)
+         {
+            Print("[OPEN_FAIL] ATR unavailable -> cannot compute ATR SL");
+            return false;
+         }
+         sl_dist = a * InpSL_ATRMult;
+      }
    }
-   double tp_dist = (InpTP_Frac > 0.0) ? sl_dist * InpTP_Frac : 0.0;
+   else if(InpSL_Pips > 0.0)
+      sl_dist = InpSL_Pips * Pip();
 
-   // 经纪商的最小止损距离 (从市价算)；EURUSD 很多账户是 0，但有的是几十个 point
-   double min_dist = (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) * Pt();
-   if(min_dist > 0.0 && (sl_dist < min_dist || (tp_dist > 0.0 && tp_dist < min_dist)))
+   if(sl_dist > 0.0)
+      sl = NormalizePrice((dir > 0) ? entry - sl_dist : entry + sl_dist);
+
+   if(InpTP_Frac > 0.0 && sl_dist > 0.0)
    {
-      PrintFormat("[OPEN_SKIP] sl %.1f / tp %.1f pips below stops level %.1f pips",
-                  sl_dist / Pip(), tp_dist / Pip(), min_dist / Pip());
-      return false;
+      tp_dist = sl_dist * InpTP_Frac;
+      tp = NormalizePrice((dir > 0) ? entry + tp_dist : entry - tp_dist);
    }
-
-   double lot = FitMargin(dir, LotForEntry(sl_dist), entry);
-   if(lot <= 0.0)
-   {
-      PrintFormat("[OPEN_SKIP] 手数不到最小手数 %.2f: 余额 %.2f %s, 每手每 1.0 价格 %.2f, mode=%d frac=%.2f risk=%.2f%% sl=%.1f 点", MinLot(), AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoString(ACCOUNT_CURRENCY), MoneyPerPriceUnitPerLot(), (int)InpLotMode, InpBaseLotBalanceFrac, InpRiskPercent, sl_dist / Pip());
-      return false;
-   }
-
-   double sl = NormalizePrice((dir > 0) ? entry - sl_dist : entry + sl_dist);
-   double tp = (tp_dist > 0.0) ? NormalizePrice((dir > 0) ? entry + tp_dist : entry - tp_dist) : 0.0;
 
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetDeviationInPoints(DeviationPoints());
@@ -899,13 +830,12 @@ int OnInit()
       Print("[INIT][NEWS] disabled in Strategy Tester");
    }
 
-   PrintFormat("[INIT] %s TF=%d Magic=%I64u pip=%s digits=%d contract=%.0f perUnitPerLot=%.2f %s stopsLevel=%d pts | SL=%s TPx%.2f ATR=[%.2f, %.2f] pips flatEps=%.2f pips maxSpread=%.2f pips lotMode=%d rest=%s-%s closeInRest=%d news=%d",
+   PrintFormat("[INIT] %s TF=%d Magic=%I64u pip=%s digits=%d contract=%.0f %s | SL=%s TPx%.2f ATR=[%.2f, %.2f] pips flatEps=%.2f pips maxSpread=%.2f pips BaseFrac=%.4f ADXmax=%.1f di=%d rest=%s-%s news=%d",
                _Symbol, (int)InpTF, InpMagic, Px(Pip()), (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS),
-               SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), MoneyPerPriceUnitPerLot(),
-               AccountInfoString(ACCOUNT_CURRENCY), (int)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL),
+               SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), AccountInfoString(ACCOUNT_CURRENCY),
                use_atr_sl ? StringFormat("ATRx%.2f", InpSL_ATRMult) : StringFormat("%.1f pips", InpSL_Pips),
                InpTP_Frac, InpATRMinPips, InpATRMaxPips, InpFlatEpsPips, InpMaxSpreadPips,
-               (int)InpLotMode, rest_start, rest_end, (int)InpCloseInRest, (int)InpUseNewsFilter);
+               InpBaseLotBalanceFrac, InpADXMax, di_diff, rest_start, rest_end, (int)InpUseNewsFilter);
 
    return INIT_SUCCEEDED;
 }
@@ -965,20 +895,13 @@ void OnTick()
    double atrNow = ATR() / Pip();
    if(atrNow > 0.0) { g_atrMin = MathMin(g_atrMin, atrNow); g_atrMax = MathMax(g_atrMax, atrNow); }
 
-   bool resting = restrict_trading();
-   if(resting && InpCloseInRest && HaveMyPosition())
-      CloseMyPositions("REST", false);
-
    if(g_haltedToday) { Block(BLK_HALTED); return; }
    if(!SpreadOk())   { Block(BLK_SPREAD); return; }
-   if(resting)       { Block(BLK_REST); return; }
+   if(restrict_trading()) { Block(BLK_REST); return; }
    if(HaveMyPosition()) { Block(BLK_HAVEPOS); return; }
    if(!RegimeOK())
    {
       Block((InpATRMinPips > 0.0 && atrNow < InpATRMinPips) ? BLK_ATR_LOW : BLK_ATR_HIGH);
-      // 仍然跟踪 RSI，避免 ATR 回到区间后用很旧的 prevRSI 判断回穿
-      double r = RSI();
-      if(r > 0.0) g_prevRSI = r;
       return;
    }
    if(NewsBlockActiveCached()) { Block(BLK_NEWS); return; }
@@ -1018,6 +941,9 @@ void OnTick()
       return;
    }
 
+   double lot = LadderLot();
+   if(lot <= 0.0) return;
+
    long dir = 0;
    if(buySignal && bid < ema)       dir = +1;
    else if(sellSignal && ask > ema) dir = -1;
@@ -1039,7 +965,7 @@ void OnTick()
    else
    {
       PrintFormat("prev rsi %.2f current rsi %.2f ema %s", g_prevRSI, rsi, Px(ema));
-      if(OpenWithSLTP(dir))
+      if(OpenWithSLTP(dir, lot))
       {
          Block(BLK_OPENED);
          g_waitSignalAfterSL = false;
