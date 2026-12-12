@@ -427,13 +427,13 @@ double MaxLot()
    return v;
 }
 
-// 按步长向下取整；不会把不足最小手数的值抬到最小手数 (那样会放大风险)，不足时返回 0
+// 按步长向下取整；不足最小手数时按最小手数 (同 grid1 的 NormalizeLot)
 double FloorLot(double lot)
 {
    lot = MathMin(lot, MaxLot());
    double step = LotStep();
    double rounded = MathFloor((lot + 1e-12) / step) * step;
-   if(rounded < MinLot() - 1e-12) return 0.0;
+   if(rounded < MinLot() - 1e-12) rounded = MinLot();
    return NormalizeDouble(rounded, 8);
 }
 
@@ -741,7 +741,7 @@ bool OpenWithSLTP(long dir)
    double lot = FitMargin(dir, LotForEntry(sl_dist), entry);
    if(lot <= 0.0)
    {
-      PrintFormat("[OPEN_SKIP] lot below min %.2f (mode=%d)", MinLot(), (int)InpLotMode);
+      PrintFormat("[OPEN_SKIP] 手数不到最小手数 %.2f: 余额 %.2f %s, 每手每 1.0 价格 %.2f, mode=%d frac=%.2f risk=%.2f%% sl=%.1f 点", MinLot(), AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoString(ACCOUNT_CURRENCY), MoneyPerPriceUnitPerLot(), (int)InpLotMode, InpBaseLotBalanceFrac, InpRiskPercent, sl_dist / Pip());
       return false;
    }
 
