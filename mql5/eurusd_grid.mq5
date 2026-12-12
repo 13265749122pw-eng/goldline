@@ -33,6 +33,8 @@ input ENUM_LOT_MODE InpLotMode      = LOT_BALANCE_NOTIONAL; // 手数算法
 input double InpBaseLotBalanceFrac  = 1;      // 按名义价值: 1 = 名义价值等于余额
 input double InpRiskPercent         = 0.5;    // 按风险: 每单止损亏余额的百分之几
 input bool   InpUseNewsFilter       = true;   // 重要新闻前后不开仓
+input double InpADXMax              = 45;     // M1 ADX 达到它两边都不开 (0 = 关掉 ADX/DI 过滤)
+input int    di_diff                = 42;     // M1 +DI 或 -DI 达到它两边都不开 (InpADXMax=0 时不起作用)
 
 // ==================== 固定参数 (改代码才能改) ====================
 // M1 信号 (同 grid1；RSI/ADX 是无量纲的，不用按品种调整)
@@ -56,8 +58,6 @@ const int    InpATRPeriod           = 14;
 const ENUM_TIMEFRAMES adx_tf        = PERIOD_M1;
 const int    InpADXPeriod           = 14;
 const bool   InpUseADXWilder        = true;
-const double InpADXMax              = 45;
-const int    di_diff                = 42;
 const int    InpMaxSLPerDay         = 6;
 const double InpMaxMarginUse        = 0.5;    // 单笔保证金最多占可用保证金的比例 (0=不检查)
 // 时间和成本
@@ -855,6 +855,13 @@ int OnInit()
       PrintFormat("[INIT][WARN] %s is %s/%s; pip-based defaults are tuned for EURUSD", _Symbol, base, profit);
 
    SetupMagicAndComment();
+   // CTrade 默认用 FOK 成交方式；很多经纪商的外汇品种只支持 IOC 或 RETURN，
+   // 用 FOK 会被拒 (retcode 10030 Unsupported filling mode)。按品种实际支持的设置。
+   trade.SetTypeFillingBySymbol(_Symbol);
+   PrintFormat("[INIT] filling modes allowed=%d (1=FOK 2=IOC 4=BOC) exec mode=%d trade mode=%d",
+               (int)SymbolInfoInteger(_Symbol, SYMBOL_FILLING_MODE),
+               (int)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_EXEMODE),
+               (int)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_MODE));
    g_dayKey = DayKey(TimeCurrent());
 
    handle_rsi_m1 = iRSI(_Symbol, InpTF, InpRSIPeriod, PRICE_CLOSE);
@@ -908,22 +915,73 @@ double OnTester()
    return -TesterStatistics(STAT_BALANCE_DDREL_PERCENT);
 }
 
+// -------------------- 诊断: 每 15 分钟打印一次各道关卡挡掉了多少个 tick --------------------
+enum ENUM_BLOCK
+{
+   BLK_HALTED = 0, BLK_SPREAD, BLK_REST, BLK_HAVEPOS, BLK_ATR_LOW, BLK_ATR_HIGH, BLK_NEWS,
+   BLK_NO_SIGNAL, BLK_WAIT_AFTER_SL, BLK_TIME_GAP, BLK_EMA_SIDE, BLK_DIRECTION, BLK_OPEN_FAIL,
+   BLK_OPENED, BLK_COUNT
+};
+string   g_blkNames[BLK_COUNT] = {"已停(当日止损满)", "点差", "休息时段", "已有持仓", "ATR太小", "ATR太大", "新闻",
+                                  "无RSI回穿", "止损后等信号", "平仓间隔", "价格在EMA错的一侧", "趋势/ADX过滤", "下单失败/手数不足",
+                                  "开仓"};
+long     g_blk[BLK_COUNT];
+long     g_ticks = 0;
+double   g_spreadMin = DBL_MAX, g_spreadMax = 0, g_atrMin = DBL_MAX, g_atrMax = 0;
+datetime g_statsAt = 0;
+
+void Block(int k) { g_blk[k]++; }
+
+void PrintStats(bool force)
+{
+   datetime now = TimeCurrent();
+   if(g_statsAt == 0) g_statsAt = now;
+   if(!force && now - g_statsAt < 900) return; // 每 15 分钟
+
+   string s = "";
+   for(int k = 0; k < BLK_COUNT; k++)
+      if(g_blk[k] > 0) s += StringFormat(" %s=%I64d", g_blkNames[k], g_blk[k]);
+   PrintFormat("[STATS] %s ~ %s ticks=%I64d |%s | 点差 %.2f~%.2f 点 (上限 %.2f) | M1 ATR %.2f~%.2f 点 (区间 %.2f~%.2f)",
+               TimeToString(g_statsAt, TIME_DATE | TIME_MINUTES), TimeToString(now, TIME_DATE | TIME_MINUTES), g_ticks, s,
+               g_spreadMin == DBL_MAX ? 0.0 : g_spreadMin, g_spreadMax, InpMaxSpreadPips,
+               g_atrMin == DBL_MAX ? 0.0 : g_atrMin, g_atrMax, InpATRMinPips, InpATRMaxPips);
+
+   ArrayInitialize(g_blk, 0);
+   g_ticks = 0;
+   g_spreadMin = DBL_MAX; g_spreadMax = 0; g_atrMin = DBL_MAX; g_atrMax = 0;
+   g_statsAt = now;
+}
+
 void OnTick()
 {
    ResetDailyIfNeeded();
    UpdateFromHistory();
    EnforceMaxHoldingTime();
+   PrintStats(false);
+   g_ticks++;
+
+   double sp = SpreadPips();
+   if(sp >= 0.0) { g_spreadMin = MathMin(g_spreadMin, sp); g_spreadMax = MathMax(g_spreadMax, sp); }
+   double atrNow = ATR() / Pip();
+   if(atrNow > 0.0) { g_atrMin = MathMin(g_atrMin, atrNow); g_atrMax = MathMax(g_atrMax, atrNow); }
 
    bool resting = restrict_trading();
    if(resting && InpCloseInRest && HaveMyPosition())
       CloseMyPositions("REST", false);
 
-   if(g_haltedToday) return;
-   if(!SpreadOk()) return;
-   if(resting) return;
-   if(HaveMyPosition()) return;
-   if(!RegimeOK()) return;
-   if(NewsBlockActiveCached()) return;
+   if(g_haltedToday) { Block(BLK_HALTED); return; }
+   if(!SpreadOk())   { Block(BLK_SPREAD); return; }
+   if(resting)       { Block(BLK_REST); return; }
+   if(HaveMyPosition()) { Block(BLK_HAVEPOS); return; }
+   if(!RegimeOK())
+   {
+      Block((InpATRMinPips > 0.0 && atrNow < InpATRMinPips) ? BLK_ATR_LOW : BLK_ATR_HIGH);
+      // 仍然跟踪 RSI，避免 ATR 回到区间后用很旧的 prevRSI 判断回穿
+      double r = RSI();
+      if(r > 0.0) g_prevRSI = r;
+      return;
+   }
+   if(NewsBlockActiveCached()) { Block(BLK_NEWS); return; }
 
    double ema = EMA();
    double rsi = RSI();
@@ -946,37 +1004,50 @@ void OnTick()
    bool sellSignal = (g_seenOverbought && g_prevRSI >= sellReturnLevel && rsi < sellReturnLevel);
    bool buySignal  = (g_seenOversold   && g_prevRSI <= buyReturnLevel  && rsi > buyReturnLevel);
 
-   if(g_waitSignalAfterSL && !(buySignal || sellSignal))
+   if(!(buySignal || sellSignal))
    {
+      Block(g_waitSignalAfterSL ? BLK_WAIT_AFTER_SL : BLK_NO_SIGNAL);
       g_prevRSI = rsi;
       return;
    }
 
    if(!TimeGateOk())
    {
+      Block(BLK_TIME_GAP);
       g_prevRSI = rsi;
       return;
    }
 
-   if(bid < ema && buySignal && DirectionAllowed(+1))
+   long dir = 0;
+   if(buySignal && bid < ema)       dir = +1;
+   else if(sellSignal && ask > ema) dir = -1;
+
+   if(dir == 0)
    {
-      PrintFormat("prev rsi %.2f current rsi %.2f ema %s", g_prevRSI, rsi, Px(ema));
-      if(OpenWithSLTP(+1))
-      {
-         g_waitSignalAfterSL = false;
-         g_seenOversold = false;
-         g_seenOverbought = false;
-      }
+      Block(BLK_EMA_SIDE);
+      PrintFormat("[SIGNAL_SKIP] %s 回穿但价格在 EMA 错的一侧: bid=%s ema=%s rsi %.2f→%.2f",
+                  buySignal ? "BUY" : "SELL", Px(bid), Px(ema), g_prevRSI, rsi);
    }
-   else if(ask > ema && sellSignal && DirectionAllowed(-1))
+   else if(!DirectionAllowed(dir))
+   {
+      Block(BLK_DIRECTION);
+      double adx = 0, pdi = 0, ndi = 0;
+      ADX(adx, pdi, ndi);
+      PrintFormat("[SIGNAL_SKIP] %s 被趋势/ADX 过滤: ema_dir=%d adx=%.1f +di=%.1f -di=%.1f (adx上限 %.0f, di上限 %d)",
+                  dir > 0 ? "BUY" : "SELL", EMADirection(), adx, pdi, ndi, InpADXMax, di_diff);
+   }
+   else
    {
       PrintFormat("prev rsi %.2f current rsi %.2f ema %s", g_prevRSI, rsi, Px(ema));
-      if(OpenWithSLTP(-1))
+      if(OpenWithSLTP(dir))
       {
+         Block(BLK_OPENED);
          g_waitSignalAfterSL = false;
          g_seenOversold = false;
          g_seenOverbought = false;
       }
+      else
+         Block(BLK_OPEN_FAIL);
    }
 
    g_prevRSI = rsi;
@@ -984,6 +1055,7 @@ void OnTick()
 
 void OnDeinit(const int reason)
 {
+   PrintStats(true);
    if(handle_atr    != INVALID_HANDLE) IndicatorRelease(handle_atr);
    if(handle_rsi_m1 != INVALID_HANDLE) IndicatorRelease(handle_rsi_m1);
    if(handle_rsi_lt != INVALID_HANDLE) IndicatorRelease(handle_rsi_lt);
