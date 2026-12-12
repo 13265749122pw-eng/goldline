@@ -1,11 +1,12 @@
 #property strict
 // eurusd_grid.mq5 — grid1.mq5 (M1 RSI 回穿剥头皮) 的 EURUSD 版。
 //
-// 交易逻辑和 grid1 一样: 开仓条件、止损止盈、手数 (余额 × 倍数 ÷ 每手名义价值，
-// 不足最小手数按最小手数)、每天连续止损上限、最长持仓、休息时段、新闻过滤、滑点 50 point。
-// 不同的只有:
-//   1. 距离类参数用点 (pip) 写，不用价格比例: 止损、ATR 区间、走平阈值、最大点差。
-//      黄金的比例值 (0.002 / 0.0005 / 0.00015) 套到 1.1x 的 EURUSD 上会差好几倍。
+// 开仓条件、每天连续止损上限、最长持仓、休息时段、新闻过滤、滑点 50 point 和 grid1 一样。
+// 不同的是:
+//   1. 固定手数 (InpLots)；止损止盈是固定金额 (InpSLMoney / InpTPMoney)，按品种的
+//      tick value 换算成价格距离。EURUSD、USD 账户、0.1 手: 1 点 = 1 美元，5 美元 = 5 点。
+//   2. 其他距离类参数用点 (pip) 写，不用价格比例: ATR 区间、走平阈值、最大点差。
+//      黄金的比例值 (0.0005 / 0.00015) 套到 1.1x 的 EURUSD 上会差好几倍。
 //   2. 大部分参数是代码里的常量，只开放下面几个。
 //   3. 下单成交方式按品种设置 (CTrade 默认 FOK，部分经纪商的外汇品种不支持)。
 //   4. 独立的 magic number；多了 [STATS] / [SIGNAL_SKIP] 诊断日志。
@@ -14,12 +15,12 @@
 CTrade trade;
 
 // ==================== 可修改的参数 ====================
-input double InpSL_Pips             = 8.0;    // 止损 (点, 0 = 不设止损止盈)
-input double InpTP_Frac             = 0.7;    // 止盈 = 止损 × 这个
+input double InpLots                = 0.1;    // 每单固定手数
+input double InpSLMoney             = 5.0;    // 止损金额 (账户币种，不含手续费；0 = 不设止损)
+input double InpTPMoney             = 5.0;    // 止盈金额 (账户币种，不含手续费；0 = 不设止盈)
 input double InpATRMinPips          = 0.8;    // M1 ATR 低于它不开仓 (点, 0=off)
 input double InpATRMaxPips          = 3.0;    // M1 ATR 高于它不开仓 (点, 0=off)
 input double InpMaxSpreadPips       = 1.0;    // 点差超过它不开仓 (点)
-input double InpBaseLotBalanceFrac  = 1;      // 名义价值 = 余额 × 这个 (同 grid1)
 input bool   InpUseNewsFilter       = true;   // 重要新闻前后不开仓
 input double InpADXMax              = 45;     // M1 ADX 达到它两边都不开 (0 = 关掉 ADX/DI 过滤)
 input int    di_diff                = 42;     // M1 +DI 或 -DI 达到它两边都不开 (InpADXMax=0 时不起作用)
@@ -38,9 +39,6 @@ const ENUM_TIMEFRAMES lt_ema_tf     = PERIOD_M15;
 const int    lt_ema_period          = 50;
 const int    lt_ema_slope_bars      = 3;
 const double InpFlatEpsPips         = 0.6;    // 斜率小于这么多点算走平，两边都能开
-// 止损方式: false = InpSL_Pips 点；true = ATR × InpSL_ATRMult
-const bool   use_atr_sl             = false;
-const double InpSL_ATRMult          = 5.0;
 const ENUM_TIMEFRAMES atr_tf        = PERIOD_M1;
 const int    InpATRPeriod           = 14;
 const ENUM_TIMEFRAMES adx_tf        = PERIOD_M1;
@@ -601,36 +599,31 @@ void EnforceMaxHoldingTime()
    CloseMyPositions("MAX_HOLD", true);
 }
 
-// 同 grid1 BaseLotFromBalanceFrac: 名义价值 = 余额 × InpBaseLotBalanceFrac
-double BaseLotFromBalanceFrac()
-{
-   double frac = InpBaseLotBalanceFrac;
-   if(frac <= 0.0) return MinLot();
-
-   double bal = AccountInfoDouble(ACCOUNT_BALANCE);
-   if(bal <= 0.0) return MinLot();
-
-   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
-   if(bid <= 0.0 || ask <= 0.0) return MinLot();
-
-   double price = 0.5 * (bid + ask);
-
-   double cs = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE);
-   if(cs <= 0.0) cs = 1.0;
-
-   double notionalPerLot = cs * price;
-   if(notionalPerLot <= 0.0) return MinLot();
-
-   return FloorLot(bal * frac / notionalPerLot);
-}
-
-// 同 grid1 LadderLot (倍增已注释掉，就是基础手数)
+// 固定手数 (按交易品种的步长取整，不足最小手数按最小手数)；当天止损满了返回 0
 double LadderLot()
 {
    if(g_slCountToday >= InpMaxSLPerDay)
       return 0.0;
-   return FloorLot(BaseLotFromBalanceFrac());
+   return FloorLot(InpLots);
+}
+
+// 1 手、价格变动 1.0 时的盈亏 (账户币种)。EURUSD + USD 账户 = 100000，
+// 即 0.1 手每点 (0.0001) 1 美元。loss=true 用亏损方向的 tick value (非 USD 账户两者略有差别)。
+double MoneyPerPriceUnitPerLot(bool loss)
+{
+   double tv = SymbolInfoDouble(_Symbol, loss ? SYMBOL_TRADE_TICK_VALUE_LOSS : SYMBOL_TRADE_TICK_VALUE_PROFIT);
+   if(tv <= 0.0) tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+   double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+   if(tv <= 0.0 || ts <= 0.0) return 0.0;
+   return tv / ts;
+}
+
+// 固定金额 → 价格距离: money / (手数 × 每手每 1.0 价格的盈亏)；0 = 算不出来
+double MoneyToDistance(double money, double lot, bool loss)
+{
+   double per = MoneyPerPriceUnitPerLot(loss);
+   if(money <= 0.0 || lot <= 0.0 || per <= 0.0) return 0.0;
+   return money / (lot * per);
 }
 
 bool TimeGateOk()
@@ -640,7 +633,7 @@ bool TimeGateOk()
    return true;
 }
 
-// 同 grid1 OpenWithSLTP；只是固定止损用点 (InpSL_Pips) 而不是价格比例
+// 同 grid1 OpenWithSLTP；止损止盈按固定金额换算成价格距离
 bool OpenWithSLTP(long dir, double lot)
 {
    if(dir == 0 || lot <= 0.0) return false;
@@ -654,28 +647,27 @@ bool OpenWithSLTP(long dir, double lot)
    double sl = 0.0, tp = 0.0;
    double sl_dist = 0.0, tp_dist = 0.0;
 
-   if(use_atr_sl)
+   // 多单: 止损在 entry 下方，按 bid 触发；亏损 = (entry - sl) × 手数 × 每手价值，正好是设定金额
+   // (不含手续费和滑点)。空单对称。
+   if(InpSLMoney > 0.0)
    {
-      if(InpSL_ATRMult > 0.0)
+      sl_dist = MoneyToDistance(InpSLMoney, lot, true);
+      if(sl_dist <= 0.0)
       {
-         double a = ATR();
-         if(a <= 0.0)
-         {
-            Print("[OPEN_FAIL] ATR unavailable -> cannot compute ATR SL");
-            return false;
-         }
-         sl_dist = a * InpSL_ATRMult;
+         Print("[OPEN_FAIL] tick value unavailable -> cannot convert SL money to price");
+         return false;
       }
-   }
-   else if(InpSL_Pips > 0.0)
-      sl_dist = InpSL_Pips * Pip();
-
-   if(sl_dist > 0.0)
       sl = NormalizePrice((dir > 0) ? entry - sl_dist : entry + sl_dist);
+   }
 
-   if(InpTP_Frac > 0.0 && sl_dist > 0.0)
+   if(InpTPMoney > 0.0)
    {
-      tp_dist = sl_dist * InpTP_Frac;
+      tp_dist = MoneyToDistance(InpTPMoney, lot, false);
+      if(tp_dist <= 0.0)
+      {
+         Print("[OPEN_FAIL] tick value unavailable -> cannot convert TP money to price");
+         return false;
+      }
       tp = NormalizePrice((dir > 0) ? entry + tp_dist : entry - tp_dist);
    }
 
@@ -830,12 +822,16 @@ int OnInit()
       Print("[INIT][NEWS] disabled in Strategy Tester");
    }
 
-   PrintFormat("[INIT] %s TF=%d Magic=%I64u pip=%s digits=%d contract=%.0f %s | SL=%s TPx%.2f ATR=[%.2f, %.2f] pips flatEps=%.2f pips maxSpread=%.2f pips BaseFrac=%.4f ADXmax=%.1f di=%d rest=%s-%s news=%d",
+   double lot0 = FloorLot(InpLots);
+   double slD = MoneyToDistance(InpSLMoney, lot0, true), tpD = MoneyToDistance(InpTPMoney, lot0, false);
+   PrintFormat("[INIT] %s TF=%d Magic=%I64u pip=%s digits=%d contract=%.0f %s | lot=%.2f SL %.2f = %.1f pips TP %.2f = %.1f pips | ATR=[%.2f, %.2f] pips flatEps=%.2f pips maxSpread=%.2f pips ADXmax=%.1f di=%d rest=%s-%s news=%d",
                _Symbol, (int)InpTF, InpMagic, Px(Pip()), (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS),
                SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), AccountInfoString(ACCOUNT_CURRENCY),
-               use_atr_sl ? StringFormat("ATRx%.2f", InpSL_ATRMult) : StringFormat("%.1f pips", InpSL_Pips),
-               InpTP_Frac, InpATRMinPips, InpATRMaxPips, InpFlatEpsPips, InpMaxSpreadPips,
-               InpBaseLotBalanceFrac, InpADXMax, di_diff, rest_start, rest_end, (int)InpUseNewsFilter);
+               lot0, InpSLMoney, slD / Pip(), InpTPMoney, tpD / Pip(),
+               InpATRMinPips, InpATRMaxPips, InpFlatEpsPips, InpMaxSpreadPips,
+               InpADXMax, di_diff, rest_start, rest_end, (int)InpUseNewsFilter);
+   if(MathAbs(lot0 - InpLots) > 1e-8)
+      PrintFormat("[INIT][WARN] InpLots %.4f 按品种步长/最小手数调整为 %.2f", InpLots, lot0);
 
    return INIT_SUCCEEDED;
 }
